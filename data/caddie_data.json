@@ -1,0 +1,4414 @@
+{
+ "built_from": [
+  "config/caddie_config.json",
+  "config/phase_plan.json",
+  "config/calendar.json",
+  "config/insights_benchmarks.json",
+  "drills/drills_merged_v1.json",
+  "courses/beau_chene_magnolia.json",
+  "courses/beau_chene_oak.json",
+  "caddie/back_protocol.py (read-only)",
+  "../PERSONA_VOICE.md"
+ ],
+ "player": {
+  "name": "Thad Vorozilchak",
+  "handedness": "left",
+  "handicap_index_start": 23.0,
+  "timezone": "America/Chicago",
+  "home_courses": [
+   "beau_chene_oak",
+   "beau_chene_magnolia"
+  ],
+  "default_tees": {
+   "beau_chene_oak": "White",
+   "beau_chene_magnolia": "White (unconfirmed - one-tap confirm)"
+  }
+ },
+ "day_one": "2027-01-11",
+ "flags": {
+  "live_cues_enabled": false,
+  "live_cues_enable_on": "2027-02-10"
+ },
+ "schedule": {
+  "morning_brief_weekday": "06:30",
+  "morning_brief_weekend": "07:30",
+  "nightly_batch": "02:00",
+  "sunday_scoreboard": "Sunday 19:00",
+  "health_export_evening": "21:00 (iPhone automation; Thad sets, Open Decision 3)",
+  "screenshot_nudge_cutoff": "20:00",
+  "quiet_hours": {
+   "start": "21:30",
+   "end": "06:00",
+   "status": "proposed"
+  }
+ },
+ "month_one_limits": {
+  "until": "2027-02-09",
+  "max_proactive_per_day_beyond_brief_and_scoreboard": 1,
+  "status": "proposed, adopted for v1"
+ },
+ "feels": {
+  "match_window_seconds": 90,
+  "retire_after": 3
+ },
+ "flow": {
+  "min_good_in_a_row": 4,
+  "max_replays_per_week": 1,
+  "shaky_range_sd_ratio": 1.3,
+  "shaky_range_smash_drop": 0.03,
+  "status": "proposed"
+ },
+ "cues": {
+  "max_per_stretch": 1,
+  "stretch_len": 3,
+  "max_per_round": 4,
+  "silent_holes_after_cue": 2,
+  "swing_cue_off_holes_after_blowup": 2,
+  "cue_type_drop_rule": {
+   "wrong": 3,
+   "of_last": 5
+  },
+  "known_side_min_share": 0.6,
+  "known_side_min_misses": 8,
+  "drill_cue_min_sessions": 3,
+  "status": "proposed"
+ },
+ "voice": {
+  "rate": 0.8,
+  "sample": "Hey, that seven iron's just wandering a bit today. You know the one I mean. Not the aggressive left, just that little push that takes the distance with it. You've hit this club a thousand times and it never needed you to help it. Whatever you felt when it was pure \u2014 that low, easy release, hands soft through the ball \u2014 that's still in there. Don't go looking for a new swing. Just go find the old one."
+ },
+ "drills": [
+  {
+   "id": "D01",
+   "drill_name": "Anti-cast trail-arm slide drill",
+   "fault_id": "F01",
+   "fault_name": "Casting / early release",
+   "what_it_fixes": "Casting caused by lowering/pulling the trail arm in the backswing.",
+   "steps_summary": "Make a backswing keeping the trail arm lifted (hands outside the head, not behind it); from the top slide the trail hand down the grip as you unwind; chip foam balls into a net; film face-on before/after.",
+   "finish_position": "Short finish: hands left of the clubhead well past impact, shaft leaning toward target. Lefty cue: chest and belt buckle facing the target, weight on RIGHT foot, LEFT heel up; your LEFT hand is the one that slides.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Half swings with foam balls; minimal rotation load."
+   },
+   "video_url": "https://www.youtube.com/watch?v=-6OfKwJywfI",
+   "video_title": "Here's Why You Keep Casting the Club! (Try This \"Anti-Casting\" Move To Fix It)",
+   "channel": "Athletic Motion Golf",
+   "instructor": "Mike Granato & Shaun Webb",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "ProSENDR",
+    "note": "ProSENDR on the LEFT (trail) wrist reinforces trail-wrist extension and keeping the set longer; ProSENDR sells a left-handed fit."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Driver < 1.42 or 7-iron < 1.28 (approx; tour 1.48 / 1.33)",
+    "7-iron spin loft rising above your own baseline with VLA > ~19\u00b0 (approx)",
+    "Pro Package only: 7-iron dynamic loft above static loft (no delofting)"
+   ]
+  },
+  {
+   "id": "D02",
+   "drill_name": "Chair anti-casting drill",
+   "fault_id": "F01",
+   "fault_name": "Casting / early release",
+   "what_it_fixes": "Throwing the clubhead from the top; poor contact.",
+   "steps_summary": "Stand beside a chair; swing to the top; start down with the hips until hands reach the trail thigh and shaft is parallel; shuffle so the clubhead is over the cushion; rotate pelvis toward target while the trail arm folds in and the handle slides toward target; blend into a short swing that misses the chair and brushes the ground.",
+   "finish_position": "Hips open to target, handle ahead, clubhead never drops into the chair. Lefty: set the chair on your LEFT (trail) side; your RIGHT hip leads open; your LEFT arm folds in.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Slow, segmented; little speed."
+   },
+   "video_url": "https://www.youtube.com/watch?v=VA8XkpBL2ic",
+   "video_title": "Titleist Tips: How to Stop Casting the Golf Club",
+   "channel": "Titleist",
+   "instructor": "Trillium Rose (Titleist staff)",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG glove/band 'distance' setup (band on middle-finger D-ring per PHG) keeps arms connected while the pelvis leads; use light band."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Driver < 1.42 or 7-iron < 1.28 (approx; tour 1.48 / 1.33)",
+    "7-iron spin loft rising above your own baseline with VLA > ~19\u00b0 (approx)",
+    "Pro Package only: 7-iron dynamic loft above static loft (no delofting)"
+   ]
+  },
+  {
+   "id": "D03",
+   "drill_name": "Face-check then short forward-shaft punch",
+   "fault_id": "F01",
+   "fault_name": "Casting / early release",
+   "what_it_fixes": "Casting/scooping used as a squaring move because the face is open.",
+   "steps_summary": "First check face position (open face causes the cast); then hit short, aggressive body-led punch shots (~120 yd 7-iron) feeling knuckles down and shaft forward; build to full swing with feedback.",
+   "finish_position": "Low punch finish: arms short, shaft forward, chest past the ball. Lefty: RIGHT-side posted, LEFT knuckles feel 'down' through impact.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Short, low-speed swings."
+   },
+   "video_url": "https://www.youtube.com/watch?v=3Hd1kevQh2I",
+   "video_title": "Why You Keep Casting the Golf Club (Even When You\u2019re Trying Not To)",
+   "channel": "Meandmygolf",
+   "instructor": "Andy Proudman & Piers Ward (Me and My Golf)",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "ProSENDR",
+    "note": "ProSENDR (LEFT wrist for Thad) for trail-wrist extension and handle-ahead chips/pitches, which ProSENDR lists as a use."
+   },
+   "rank_score": 4,
+   "mevo_rules": [
+    "Driver < 1.42 or 7-iron < 1.28 (approx; tour 1.48 / 1.33)",
+    "7-iron spin loft rising above your own baseline with VLA > ~19\u00b0 (approx)",
+    "Pro Package only: 7-iron dynamic loft above static loft (no delofting)"
+   ]
+  },
+  {
+   "id": "D04",
+   "drill_name": "Hands-left-of-clubhead drill (wall / shaft-plane variations)",
+   "fault_id": "F02",
+   "fault_name": "Flip / scoop at impact",
+   "what_it_fixes": "Flip: hands stop and clubhead passes them through impact; lack of compression.",
+   "steps_summary": "Learn that hands stay ahead (target side) of the clubhead into and past impact; rehearse 'hands to the wall, hands left, club head right'; variation with a noodle/shaft-plane in front, hands pass on the target side of it.",
+   "finish_position": "Hands past the lead thigh while the clubhead is still behind them; shaft still leaning forward at hip height after impact. Lefty: your hands stay RIGHT (target side) of the clubhead; 'hands right, club left'.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Mostly slow rehearsals."
+   },
+   "video_url": "https://www.youtube.com/watch?v=BKDFRCPd2yM",
+   "video_title": "The #1 Drill To Stop Flipping And Start Compressing Your Irons",
+   "channel": "Eric Cogorno Golf",
+   "instructor": "Eric Cogorno",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "ProSENDR",
+    "note": "ProSENDR on LEFT wrist (trail for a lefty) to keep trail-wrist extension through impact."
+   },
+   "rank_score": 4,
+   "mevo_rules": [
+    "7-iron AoA shallower than -1\u00b0 or positive (tour -4.3\u00b0)",
+    "7-iron VLA > ~20\u00b0 with low ball speed for your club speed",
+    "7-iron < 1.28 (approx)"
+   ]
+  },
+  {
+   "id": "D05",
+   "drill_name": "4-step deloft-and-roll progression",
+   "fault_id": "F02",
+   "fault_name": "Flip / scoop at impact",
+   "what_it_fixes": "Early flip; adding loft at impact.",
+   "steps_summary": "Lead-hand only with 3/4-iron: deloft to ~0\u00b0 and roll balls along the ground, 20-30 reps; trail-hand only, same; both hands; then 7-iron punches ~10 ft high / 50-60 yd; keep ball just ahead of center, shallow divot; gradually speed up.",
+   "finish_position": "Low, held finish with lead wrist bowed/flat and hips open. Lefty: the 'lead-hand only' rep is your RIGHT hand; RIGHT wrist bowed, LEFT wrist extended (cupped) through.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Tiny swings; some single-arm wrist load."
+   },
+   "video_url": "https://www.youtube.com/watch?v=ojrQzHWAvho",
+   "video_title": "4 Drills to Stop Your Flip in Golf",
+   "channel": "Top Speed Golf - Clay Ballard",
+   "instructor": "Clay Ballard",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "ProSENDR",
+    "note": "ProSENDR fits: it trains flat lead wrist / trail-wrist extension (worn on Thad's LEFT wrist)."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "7-iron AoA shallower than -1\u00b0 or positive (tour -4.3\u00b0)",
+    "7-iron VLA > ~20\u00b0 with low ball speed for your club speed",
+    "7-iron < 1.28 (approx)"
+   ]
+  },
+  {
+   "id": "D06",
+   "drill_name": "Impact-bag smash + angled-bag + ball-back 'power drill'",
+   "fault_id": "F03",
+   "fault_name": "Over-the-top / out-to-in path",
+   "what_it_fixes": "Over-the-top downswing (hands/club move out first).",
+   "steps_summary": "1) Impact bag a foot behind trail foot: from the top shift toward target and work the club down into the bag (no ball). 2) Bag in front of ball angled out: hit without spinning it. 3) Ball way back off the trail heel: to make contact you must swing down and in-to-out; ball should start right of target (RH) and draw.",
+   "finish_position": "Finish after a ball-back shot: arms extended out toward the target-right (RH) side, balanced on lead side. Lefty: ball back means off your LEFT heel; the start direction is LEFT of target and curves back right; finish on RIGHT foot.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "moderate",
+    "note": "Hitting an impact bag jars the wrists and spine; keep bag reps slow; ball-back shots are fine."
+   },
+   "video_url": "https://www.youtube.com/watch?v=luELmi2f4fw",
+   "video_title": "This Drill Has Never Failed To Fix This Really Common Downswing Fault",
+   "channel": "ChrisRyanGolf",
+   "instructor": "Chris Ryan",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG band on the index-finger D-ring is PHG's stated anti-slice / anti-over-the-top setting."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Pro Package only: path more than ~3\u00b0 out-to-in (approx)",
+    "Base proxy: shots start on the pull side and curve away (pull-slice) or straight pulls",
+    "Driver AoA more negative than -3\u00b0 often accompanies out-to-in (Chris Ryan cites path/AoA link)"
+   ]
+  },
+  {
+   "id": "D07",
+   "drill_name": "Club-across-shoulders turn + body-led takeaway",
+   "fault_id": "F03",
+   "fault_name": "Over-the-top / out-to-in path",
+   "what_it_fixes": "Arm-dominated backswing that can only return steep and over the top.",
+   "steps_summary": "Square up alignment; posture with a club across the shoulders and turn until back faces target; then swing with arms and torso moving together ('body, body, body'), face showing loft going back, paused/slow swings; build to normal.",
+   "finish_position": "Balanced, full turn-through. Lefty: RIGHT side posted, belt buckle at target, LEFT heel up; in the backswing your back faces the target (turn to your LEFT).",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "In the video the student with hip surgeries felt it less in the lower back; body-led turn spreads rotation into hips and upper back."
+   },
+   "video_url": "https://www.youtube.com/watch?v=9VjTm9vsmd0",
+   "video_title": "EFFORTLESSLY Fix Your Over The Top Golf Swing",
+   "channel": "Meandmygolf",
+   "instructor": "Andy Proudman (Me and My Golf)",
+   "tags": [
+    "alignment_sticks"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "GolfForever",
+    "note": "GolfForever thoracic/hip mobility and its Swing Trainer rotation work build the turn this drill asks for."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Pro Package only: path more than ~3\u00b0 out-to-in (approx)",
+    "Base proxy: shots start on the pull side and curve away (pull-slice) or straight pulls",
+    "Driver AoA more negative than -3\u00b0 often accompanies out-to-in (Chris Ryan cites path/AoA link)"
+   ]
+  },
+  {
+   "id": "D08",
+   "drill_name": "Three-shot face-control + 'tee to thigh' driver drill",
+   "fault_id": "F04",
+   "fault_name": "Open face at impact (slice / push)",
+   "what_it_fixes": "Open face; lack of face control; iron vs driver release.",
+   "steps_summary": "7-iron 60-70 yd: hit left, right and straight shots by controlling toe vs heel in the follow-through; checkpoints: leading edge matches spine angle in takeaway, lead wrist flat at top; driver: tee in the grip end, choke down, tee goes from pointing at target to pointing at the trail thigh through the hit.",
+   "finish_position": "Neutral finish: toe roughly matches spine angle past impact, 'handshake' trail hand. Lefty: trail hand = LEFT hand; driver feel is grip-tee pointing to your LEFT thigh.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Short controlled swings."
+   },
+   "video_url": "https://www.youtube.com/watch?v=wUheFSOBpi8",
+   "video_title": "#1 Way To FIX Your Open Club Face FOR GOOD",
+   "channel": "ChrisRyanGolf",
+   "instructor": "Chris Ryan",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "ProSENDR",
+    "note": "ProSENDR (on LEFT wrist) keeps flat lead wrist / trail extension at the top, which Chris Ryan uses as the face checkpoint."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Pro Package only: face open to path > ~+3\u00b0 (approx)",
+    "Base proxy: spin axis tilted > ~5\u00b0 to the slice side with lateral landing > ~15 yd slice side on driver",
+    "Dispersion pattern skewed to slice side"
+   ]
+  },
+  {
+   "id": "D09",
+   "drill_name": "Slow-motion practice-swing face-awareness drill",
+   "fault_id": "F04",
+   "fault_name": "Open face at impact (slice / push)",
+   "what_it_fixes": "Open clubface rehearsed in practice swings; slice/two-way miss.",
+   "steps_summary": "Film practice swing in slow-mo and freeze at impact to see the face; rehearse seeing the 'black' (closed-ish face) at halfway down and impact; then hit shots trying to finish just left of target (RH).",
+   "finish_position": "Face toward the ground at hip height past impact, no chicken wing. Lefty: aim the 'miss' just RIGHT of target.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Slow rehearsals."
+   },
+   "video_url": "https://www.youtube.com/watch?v=u0N6YLHmhyk",
+   "video_title": "This One Club Face Mistake is Ruining Your Golf Swing",
+   "channel": "Meandmygolf",
+   "instructor": "Andy Proudman & Piers Ward (Me and My Golf)",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG index-finger D-ring setting is PHG's anti-slice/open-face setup."
+   },
+   "rank_score": 4,
+   "mevo_rules": [
+    "Pro Package only: face open to path > ~+3\u00b0 (approx)",
+    "Base proxy: spin axis tilted > ~5\u00b0 to the slice side with lateral landing > ~15 yd slice side on driver",
+    "Dispersion pattern skewed to slice side"
+   ]
+  },
+  {
+   "id": "D10",
+   "drill_name": "Hank Haney clockwise-loop slice drill",
+   "fault_id": "F04",
+   "fault_name": "Open face at impact (slice / push)",
+   "what_it_fixes": "Counter-clockwise (over-the-top) loop that causes slices.",
+   "steps_summary": "Rehearse a clockwise loop (club up, then down flatter from inside); turn back to target; hands turn over at 3 o'clock; stronger grip and soft grip pressure; progress from small loops to a normal swing curving right-to-left (RH).",
+   "finish_position": "Full release, hands rolled over, draw. Lefty: your loop is COUNTER-clockwise as seen by you and the draw curves LEFT-to-RIGHT; strengthen the grip by turning hands to the LEFT.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Rehearsal swings."
+   },
+   "video_url": "https://www.youtube.com/watch?v=ziKwS6Dve0M",
+   "video_title": "Hank Haney's Simple Slice Fix | Golf Digest",
+   "channel": "Golf Digest",
+   "instructor": "Hank Haney",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG anti-slice setting (band on index-finger D-ring)."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Pro Package only: face open to path > ~+3\u00b0 (approx)",
+    "Base proxy: spin axis tilted > ~5\u00b0 to the slice side with lateral landing > ~15 yd slice side on driver",
+    "Dispersion pattern skewed to slice side"
+   ]
+  },
+  {
+   "id": "D11",
+   "drill_name": "Bucket / stick path stations for hooks",
+   "fault_id": "F05",
+   "fault_name": "Closed face to path (hook)",
+   "what_it_fixes": "Hook: face closed to an overly in-to-out path.",
+   "steps_summary": "Check grip strength and ball position; Station 1: range bucket between trail foot and ball, keep clubhead outside it; Station 2: add an alignment rod in the bucket; Station 3: bucket+stick in front to the right of target so the club exits left; exaggerate cuts.",
+   "finish_position": "Club exits low and left past impact (RH), abbreviated around-the-body finish. Lefty: bucket goes between your LEFT foot and the ball; club exits low and to the RIGHT.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Path drills at moderate speed."
+   },
+   "video_url": "https://www.youtube.com/watch?v=BKrxVvyp0_A",
+   "video_title": "GOLF: How To Cure Your Hook For Good - Drills",
+   "channel": "Eric Cogorno Golf",
+   "instructor": "Eric Cogorno",
+   "tags": [
+    "alignment_sticks"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG band on the pinky-finger D-ring is PHG's stated anti-hook setting."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Pro Package only: face closed to path < ~-3\u00b0",
+    "Pro Package only: path > ~+4\u00b0 in-to-out",
+    "Base proxy: spin axis tilted > ~5\u00b0 to the hook side; low spin + low launch on driver"
+   ]
+  },
+  {
+   "id": "D12",
+   "drill_name": "Club-box obstruction + hand-path obstruction drill",
+   "fault_id": "F05",
+   "fault_name": "Closed face to path (hook)",
+   "what_it_fixes": "Excessive in-to-out swing direction causing hooks.",
+   "steps_summary": "Place a box just outside/behind the ball line to dodge on the way down; start with slow dry reps; if needed add an obstruction ~2 ft beyond and outside the hands to force a lower, more-left exit with more body rotation.",
+   "finish_position": "Lower, more-left exit with chest open (RH). Lefty: lower exit to the RIGHT, chest fully open to target.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Slow dry reps first."
+   },
+   "video_url": "https://www.youtube.com/watch?v=yZearhfx24I",
+   "video_title": "Drills to Stop Hooking the Golf Ball | Titleist Tips",
+   "channel": "Titleist",
+   "instructor": "Cameron McCormick & Corey Lundberg",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG pinky-finger D-ring anti-hook setup."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Pro Package only: face closed to path < ~-3\u00b0",
+    "Pro Package only: path > ~+4\u00b0 in-to-out",
+    "Base proxy: spin axis tilted > ~5\u00b0 to the hook side; low spin + low launch on driver"
+   ]
+  },
+  {
+   "id": "D13",
+   "drill_name": "'Fishing pole' lead-hand release drill",
+   "fault_id": "F05",
+   "fault_name": "Closed face to path (hook)",
+   "what_it_fixes": "Quick re-hinge release that closes the face; body stays down.",
+   "steps_summary": "Lead hand only (trail hand holds lead upper arm), pivot, let club swing down as if heavy into the ground about a foot behind the trail foot while the body comes up ('reeling in a big fish').",
+   "finish_position": "Chest high, club still pointing down/low after impact; club reaches parallel late (mid-body). Lefty: drill hand is your RIGHT hand; LEFT hand holds the right upper arm.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "moderate",
+    "note": "Body rises out of posture while swinging one-handed; keep it slow and short."
+   },
+   "video_url": "https://www.youtube.com/watch?v=lb_phWAN3p4",
+   "video_title": "Why You Keep Hooking the Ball (And How Pros Avoid It) \ud83c\udfcc\ufe0f\u200d\u2642\ufe0f",
+   "channel": "Athletic Motion Golf",
+   "instructor": "Mike Granato & Shaun Webb",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "GolfForever",
+    "note": "GolfForever anti-rotation/core work supports controlled rise-and-rotate; no direct aid match."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Pro Package only: face closed to path < ~-3\u00b0",
+    "Pro Package only: path > ~+4\u00b0 in-to-out",
+    "Base proxy: spin axis tilted > ~5\u00b0 to the hook side; low spin + low launch on driver"
+   ]
+  },
+  {
+   "id": "D14",
+   "drill_name": "Headcover-outside + club-start-behind driver drill",
+   "fault_id": "F06",
+   "fault_name": "Steep / negative driver attack angle",
+   "what_it_fixes": "Negative driver AoA (video: -6\u00b0 to about +6\u00b0) and out-to-in path.",
+   "steps_summary": "Set up: ball well forward of body center, wide stance, ball teed half above crown; headcover just outside the ball; start the club on the ground ~2 ft behind the ball; swing to miss the headcover and feel low point back where the club started.",
+   "finish_position": "Full driver finish, upper body stayed behind the ball, swing out right (RH). Lefty: head stays behind (to the LEFT of) the ball; feel the swing going out to the LEFT of target.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Normal swing; no added rotation."
+   },
+   "video_url": "https://www.youtube.com/watch?v=ECAtLwzOvI0",
+   "video_title": "This Is The MOST COMMON Driver Fault I See!",
+   "channel": "ChrisRyanGolf",
+   "instructor": "Chris Ryan",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "none",
+    "note": "No direct match; this is setup/path work."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Driver AoA < -2\u00b0 (tour -1.3\u00b0; goal for distance is level-to-positive)",
+    "Driver VLA < ~10\u00b0 with spin > ~3000 rpm (approx)",
+    "Carry well below what your ball speed should give"
+   ]
+  },
+  {
+   "id": "D15",
+   "drill_name": "Narrow-stance lead-foot-behind-ball + 'down then up' drill",
+   "fault_id": "F06",
+   "fault_name": "Steep / negative driver attack angle",
+   "what_it_fixes": "Low drives from hitting down with the head moving forward.",
+   "steps_summary": "Test three tee heights; very narrow stance with lead foot behind the ball so you cannot lunge; head stays behind the ball; feel the pelvis drop down in transition then push up out of the lead leg through impact.",
+   "finish_position": "Balanced on a narrow base, lead leg straightened through impact, head behind ball. Lefty: lead leg = RIGHT leg straightens; LEFT foot is the narrow-stance trail foot.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "moderate",
+    "note": "The 'drop then push up' adds vertical force; ease in, avoid jamming the low back."
+   },
+   "video_url": "https://www.youtube.com/watch?v=Z1QbsV7q5VI",
+   "video_title": "How To Hit  Up With The Driver For More Distance - Simple Golf Swing Cheat",
+   "channel": "Mark Crossfield",
+   "instructor": "Mark Crossfield",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG belt + bands (connected to gloves) for posture and ground-up speed feel."
+   },
+   "rank_score": 3,
+   "mevo_rules": [
+    "Driver AoA < -2\u00b0 (tour -1.3\u00b0; goal for distance is level-to-positive)",
+    "Driver VLA < ~10\u00b0 with spin > ~3000 rpm (approx)",
+    "Carry well below what your ball speed should give"
+   ]
+  },
+  {
+   "id": "D16",
+   "drill_name": "Exaggerated flat-shaft shallowing drill",
+   "fault_id": "F06",
+   "fault_name": "Steep / negative driver attack angle",
+   "what_it_fixes": "Steep, over-the-top delivery.",
+   "steps_summary": "Halfway down, exaggerate the shaft all the way flat (parallel to ground) while shoulders stay tilted; make half swings feeling how much the body must open and the legs stay flexed to square it; then hit slow shots and build up.",
+   "finish_position": "Body fully open, still in posture, face squared by rotation not flip. Lefty: RIGHT side open to target, LEFT shoulder lower through impact.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "moderate",
+    "note": "Requires aggressive opening with legs bent; ease rotation speed if the low back or LEFT hip complains."
+   },
+   "video_url": "https://www.youtube.com/watch?v=JtktK2gyBpc",
+   "video_title": "The Best Way To Shallow The Club | Finally!",
+   "channel": "Top Speed Golf - Clay Ballard",
+   "instructor": "Clay Ballard",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "ProSENDR",
+    "note": "ProSENDR's stated purpose includes shallowing the downswing via contact with the back of the trail hand (LEFT hand for Thad)."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Driver AoA < -2\u00b0 (tour -1.3\u00b0; goal for distance is level-to-positive)",
+    "Driver VLA < ~10\u00b0 with spin > ~3000 rpm (approx)",
+    "Carry well below what your ball speed should give"
+   ]
+  },
+  {
+   "id": "D17",
+   "drill_name": "Tailbone alignment-rod drill",
+   "fault_id": "F07",
+   "fault_name": "Early extension (loss of posture)",
+   "what_it_fixes": "Pelvis thrusting toward the ball (early extension).",
+   "steps_summary": "Rod vertical on the tailbone at address; backswing: trail glute goes behind the line; downswing: shift pressure to lead foot then push up so the lead glute goes behind the line; never daylight between you and the rod.",
+   "finish_position": "Lead glute against the line at impact and finish. Lefty: LEFT glute behind the line going back, RIGHT glute behind it coming through.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "TPI drill aimed at keeping the pelvis back; low load."
+   },
+   "video_url": "https://www.youtube.com/watch?v=IbslJLSPA20",
+   "video_title": "Your Cure for Early Extension in the Golf Swing | Titleist Tips",
+   "channel": "Titleist",
+   "instructor": "Dave Phillips (TPI co-founder)",
+   "tags": [
+    "alignment_sticks"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "GolfForever",
+    "note": "GolfForever hip-mobility and anti-rotation core content addresses the physical causes TPI ties to early extension."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Not directly measurable. Proxy: wide two-way dispersion (blocks + hooks)",
+    "Proxy: smash standard deviation high session to session",
+    "Face Impact Location add-on: heel/toe strike scatter"
+   ]
+  },
+  {
+   "id": "D18",
+   "drill_name": "Lead-pocket-to-wall + club-under-trail-heel drill",
+   "fault_id": "F07",
+   "fault_name": "Early extension (loss of posture)",
+   "what_it_fixes": "Early extension caused by the trail hip moving toward the ball.",
+   "steps_summary": "Feel lead hip pulled back in line with trail hip in the backswing; imagine lead pocket on a wall, return it to the wall in transition; place a wedge under the trail heel and keep pressure on it through the downswing.",
+   "finish_position": "Chest stays tipped over the ball into impact, hips back. Lefty: your 'lead pocket' is the RIGHT pocket; the club goes under your LEFT heel.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Slow rehearsal; keeps the pelvis off the ball which reduces lumbar thrust."
+   },
+   "video_url": "https://www.youtube.com/watch?v=Sok_ThSzNxk",
+   "video_title": "DRILLS TO STOP EARLY EXTENSION",
+   "channel": "ChrisRyanGolf",
+   "instructor": "Chris Ryan",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "GolfForever",
+    "note": "GolfForever hip-mobility work supports the hip rotation required."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Not directly measurable. Proxy: wide two-way dispersion (blocks + hooks)",
+    "Proxy: smash standard deviation high session to session",
+    "Face Impact Location add-on: heel/toe strike scatter"
+   ]
+  },
+  {
+   "id": "D19",
+   "drill_name": "Head forward-and-down exaggeration (split-hand rehearsal)",
+   "fault_id": "F07",
+   "fault_name": "Early extension (loss of posture)",
+   "what_it_fixes": "Early extension from the upper body (head coming up and back).",
+   "steps_summary": "Picture lines on forehead and backside against a wall; exaggerate head moving forward and slightly down in early downswing; rehearse with a split-hand grip down to the ball; ~20 reps a day.",
+   "finish_position": "Head and seat stay on their lines through impact. Lefty: same, mirrored.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "moderate",
+    "note": "Rehearse slowly; keep the spine neutral rather than crunching."
+   },
+   "video_url": "https://www.youtube.com/watch?v=mEwbW4qTYR4",
+   "video_title": "Fix Early Extension FAST | Simple Method",
+   "channel": "Eric Cogorno Golf",
+   "instructor": "Eric Cogorno",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "none",
+    "note": "No direct match."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Not directly measurable. Proxy: wide two-way dispersion (blocks + hooks)",
+    "Proxy: smash standard deviation high session to session",
+    "Face Impact Location add-on: heel/toe strike scatter"
+   ]
+  },
+  {
+   "id": "D20",
+   "drill_name": "Two-stick reverse-spine drill",
+   "fault_id": "F08",
+   "fault_name": "Reverse spine angle / reverse pivot",
+   "what_it_fixes": "Reverse spine angle at the top (bump + tilt toward target).",
+   "steps_summary": "Partner holds one rod at your lead ear and one at your trail hip; start with lead hip high and a little trail side bend at address; in the backswing move away from both sticks.",
+   "finish_position": "At the top upper spine farther from target than the pelvis. Lefty: rods at your RIGHT ear and LEFT hip; your LEFT hip is the sore one, so the hip moves away from the rod gently.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Explicitly framed by Titleist as reducing low-back stress."
+   },
+   "video_url": "https://www.youtube.com/watch?v=5Dx1ANCg-tI",
+   "video_title": "Curing a Reverse Spine Angle in the Golf Swing | Titleist Tips",
+   "channel": "Titleist",
+   "instructor": "Jason Baile (Titleist staff)",
+   "tags": [
+    "alignment_sticks"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "GolfForever",
+    "note": "GolfForever thoracic-rotation mobility so the turn comes from the upper back, not the lumbar spine."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Not directly measurable. Proxy: driver AoA steeper than -3\u00b0 plus pull/slice pattern",
+    "Proxy: pulls / out-to-in starts"
+   ]
+  },
+  {
+   "id": "D21",
+   "drill_name": "Stick-station dry pivot drill",
+   "fault_id": "F08",
+   "fault_name": "Reverse spine angle / reverse pivot",
+   "what_it_fixes": "Reverse pivot: hips/knees move away from target, upper body toward it.",
+   "steps_summary": "Rod just inside trail heel and one ~2 in. behind trail butt; club across shoulders; turn so the trail hip moves away from the rear stick and the grip ends over the inside-heel stick; keep shoulder tilt; then add club and hit shots.",
+   "finish_position": "At the top weight loaded into the trail leg with shoulders still tilted. Lefty: trail leg = LEFT leg; load it gently (hip issue).",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Dry, no ball to start."
+   },
+   "video_url": "https://www.youtube.com/watch?v=K1oHjBO9erU",
+   "video_title": "HOW TO STOP THE REVERSE PIVOT IN THE BACKSWING",
+   "channel": "ChrisRyanGolf",
+   "instructor": "Chris Ryan",
+   "tags": [
+    "alignment_sticks"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "GolfForever",
+    "note": "GolfForever hip mobility lets the trail hip rotate instead of sliding."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Not directly measurable. Proxy: driver AoA steeper than -3\u00b0 plus pull/slice pattern",
+    "Proxy: pulls / out-to-in starts"
+   ]
+  },
+  {
+   "id": "D22",
+   "drill_name": "Two-extremes side-bend blend drill",
+   "fault_id": "F09",
+   "fault_name": "Side-bend error (too much / too little / mistimed)",
+   "what_it_fixes": "Side bend kept too long (slice/out-to-in) or added too early (hook/in-to-out).",
+   "steps_summary": "Understand left side bend at top \u2192 right side bend at impact (RH); rehearse holding lead-side bend too long, then adding trail-side bend too early; find the blend between the two extremes.",
+   "finish_position": "Smooth transition from lead-side to trail-side bend; trail shoulder lower than lead at impact. Lefty: at the top you bend to your RIGHT; at impact to your LEFT (LEFT shoulder lower).",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Rehearsals; tilt changes should be small given the TPI back-stress finding."
+   },
+   "video_url": "https://www.youtube.com/watch?v=eAPKdZ5Evuc",
+   "video_title": "STRAIGHTER SHOTS BY CONTROLLING YOUR SIDE BEND",
+   "channel": "ChrisRyanGolf",
+   "instructor": "Chris Ryan",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "GolfForever",
+    "note": "GolfForever side-bend/thoracic mobility."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Too little: iron AoA steeper than ~-6\u00b0, driver < -3\u00b0; too much/early: iron AoA shallower than ~-2\u00b0 with high VLA",
+    "Pro Package: too little \u2192 out-to-in; too much/early \u2192 in-to-out > ~+4\u00b0 (Chris Ryan side-bend/path link)",
+    "Base proxy for the path direction above"
+   ]
+  },
+  {
+   "id": "D23",
+   "drill_name": "Club-across-shoulders side-bend 'straight-line release' drill",
+   "fault_id": "F09",
+   "fault_name": "Side-bend error (too much / too little / mistimed)",
+   "what_it_fixes": "Standing up / flipping instead of side bending to the trail side.",
+   "steps_summary": "Club across shoulders: turn back, legs flex and chest works down in transition, then lead hip turns back as trail shoulder works down; 50-100 reps no club, then with club pausing at the 45\u00b0 'straight-line release', then slow full swings.",
+   "finish_position": "Chest open, shoulders still tilted, club pointing down at ~45\u00b0 past impact. Lefty: RIGHT hip turns back, LEFT shoulder works down.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "moderate",
+    "note": "High rep count of side bend plus rotation; cut reps if the back complains."
+   },
+   "video_url": "https://www.youtube.com/watch?v=cma9hvLFLYs",
+   "video_title": "Side Bend | Missing Piece to a Great Downswing",
+   "channel": "Top Speed Golf - Clay Ballard",
+   "instructor": "Clay Ballard",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG belt for posture plus gloves/bands for arm-body connection through the release."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Too little: iron AoA steeper than ~-6\u00b0, driver < -3\u00b0; too much/early: iron AoA shallower than ~-2\u00b0 with high VLA",
+    "Pro Package: too little \u2192 out-to-in; too much/early \u2192 in-to-out > ~+4\u00b0 (Chris Ryan side-bend/path link)",
+    "Base proxy for the path direction above"
+   ]
+  },
+  {
+   "id": "D24",
+   "drill_name": "Hip-toward-target + shoulder-tilt chip drill",
+   "fault_id": "F09",
+   "fault_name": "Side-bend error (too much / too little / mistimed)",
+   "what_it_fixes": "Too little trail-side tilt at impact and hips hanging back.",
+   "steps_summary": "GOLFTEC data: better players' hips are farther toward target and shoulders tilt ~39\u00b0 vs ~20\u00b0 for high handicaps; drill: push hips and butt end toward target and chip with shoulders tilted to the trail side in the follow-through; then build speed.",
+   "finish_position": "Hips ahead of starting position, trail shoulder low into the follow-through. Lefty: hips move to the RIGHT (target), LEFT shoulder low.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Chip-length swings."
+   },
+   "video_url": "https://www.youtube.com/watch?v=X792msWIk7k",
+   "video_title": "Hip Sway and Shoulder Tilt at Impact Drill",
+   "channel": "GOLFTEC",
+   "instructor": "Nick Clearwater (GOLFTEC VP of Instruction)",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG belt + bands help hold hips/arm connection; no direct tilt aid."
+   },
+   "rank_score": 7,
+   "mevo_rules": [
+    "Too little: iron AoA steeper than ~-6\u00b0, driver < -3\u00b0; too much/early: iron AoA shallower than ~-2\u00b0 with high VLA",
+    "Pro Package: too little \u2192 out-to-in; too much/early \u2192 in-to-out > ~+4\u00b0 (Chris Ryan side-bend/path link)",
+    "Base proxy for the path direction above"
+   ]
+  },
+  {
+   "id": "D25",
+   "drill_name": "Rolling-chair anti-sway drill",
+   "fault_id": "F10",
+   "fault_name": "Hip sway (lateral slide)",
+   "what_it_fixes": "Lateral hip sway away from or toward target.",
+   "steps_summary": "Put a rolling chair against the trail side; turn without bumping it or moving away; keep sternum over the chair (tilt away from target); shifters may start slightly off the chair; then make easy 3/4 swings with the feel.",
+   "finish_position": "Stable lower body, sternum behind the ball at the top, balanced finish. Lefty: chair on your LEFT (trail) side; it directly protects the sore LEFT hip from sliding.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Low-speed turns; anti-sway protects the trail hip."
+   },
+   "video_url": "https://www.youtube.com/watch?v=6dN5cj_AB8I",
+   "video_title": "Hip Sway = Consistency Killer... Simple 1 Drill Fix",
+   "channel": "Top Speed Golf - Clay Ballard",
+   "instructor": "Top Speed Golf instructor (name not stated in video; refers to Clay Ballard in third person)",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "GolfForever",
+    "note": "GolfForever hip-mobility/stability work."
+   },
+   "rank_score": 4,
+   "mevo_rules": [
+    "Not directly measurable. Proxy: iron AoA standard deviation > ~2\u00b0 within a session",
+    "Proxy: fat/thin mix (smash drops on mis-hits)"
+   ]
+  },
+  {
+   "id": "D26",
+   "drill_name": "Belt-buckle plumb-bob pivot drill",
+   "fault_id": "F10",
+   "fault_name": "Hip sway (lateral slide)",
+   "what_it_fixes": "Sway away from or toward the target; over-rotating the pelvis.",
+   "steps_summary": "Straddle an alignment stick at center; hold a club on the belt buckle as a plumb bob; turn so the buckle moves to the inside of the trail ankle (not past it) keeping trail-leg angle; repeat eyes closed, then add arms, then swing.",
+   "finish_position": "At the top buckle over inside of trail ankle, hips ~45\u00b0. Lefty: buckle moves toward the inside of your LEFT ankle; don't push it outside.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Very low load; internal rotation into the trail hip should be pain-free; stop if the LEFT hip pinches."
+   },
+   "video_url": "https://www.youtube.com/watch?v=i_mJli-aXi0",
+   "video_title": "Fix Your Sway & Backswing Rotation FAST! (Make a Tour Level Pivot)",
+   "channel": "Athletic Motion Golf",
+   "instructor": "Mike Granato & Shaun Webb",
+   "tags": [
+    "alignment_sticks"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "GolfForever",
+    "note": "GolfForever hip internal-rotation mobility."
+   },
+   "rank_score": 4,
+   "mevo_rules": [
+    "Not directly measurable. Proxy: iron AoA standard deviation > ~2\u00b0 within a session",
+    "Proxy: fat/thin mix (smash drops on mis-hits)"
+   ]
+  },
+  {
+   "id": "D27",
+   "drill_name": "TPI golf vertical-jump series",
+   "fault_id": "F11",
+   "fault_name": "Low speed from poor rotation / ground-force sequencing",
+   "what_it_fixes": "Ground forces too late; arm-driven speed.",
+   "steps_summary": "Squat as arms rise, jump as arms come down; with golf grip; jump along the 'surf line' from trail toe to lead heel with lead leg doing more; optional non-bouncing medicine ball slam; then swings with the same feel.",
+   "finish_position": "Lead leg posted and straight, arms thrown down/through. Lefty: surf line runs from your LEFT toe to RIGHT heel; RIGHT leg does more of the jump.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "caution",
+    "note": "Jumping and medicine-ball slams are ballistic; Titleist's own disclaimer says not suitable for everyone. Do bodyweight only, small hops, clear with a clinician given the lumbar/hip issue."
+   },
+   "video_url": "https://www.youtube.com/watch?v=8R9jWDGCQH4",
+   "video_title": "Boost Your Clubhead Speed with this Vertical Jump Drill | Titleist Tips",
+   "channel": "Titleist",
+   "instructor": "Dr. Greg Rose (TPI co-founder)",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "GolfForever",
+    "note": "GolfForever Swing Trainer overload ball (+40 g) and its speed/strength programs; PHG bands are an alternative speed tool."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Driver club speed > 3 mph under Thad's own 30-day median with normal smash (personal baseline; no age norm used)",
+    "Pro Package: speed peaks early / before impact"
+   ]
+  },
+  {
+   "id": "D28",
+   "drill_name": "Elevated-driver 'swoosh' speed drill",
+   "fault_id": "F11",
+   "fault_name": "Low speed from poor rotation / ground-force sequencing",
+   "what_it_fixes": "Arms-only power; not using legs/hips.",
+   "steps_summary": "Old driver held knee-high (never lowered, so nothing to hit); load onto trail instep; replant lead foot and uncoil; listen to the swoosh and drive the legs harder to make it louder while staying balanced; 5-10 min daily.",
+   "finish_position": "Balanced full finish facing target. Lefty: load into LEFT instep (go easy on the sore hip), replant RIGHT foot.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "moderate",
+    "note": "Repeated speed swings; keep volume small and stop on any back/LEFT-hip pain."
+   },
+   "video_url": "https://www.youtube.com/watch?v=x1NehGi8tyI",
+   "video_title": "MY FAVORITE DRILL FOR MORE CLUBHEAD SPEED (Do It Anywhere)",
+   "channel": "Paul Wilson Golf",
+   "instructor": "Paul Wilson",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG system is built for speed (middle-finger D-ring 'distance' setting) with bands and belt."
+   },
+   "rank_score": 5,
+   "mevo_rules": [
+    "Driver club speed > 3 mph under Thad's own 30-day median with normal smash (personal baseline; no age norm used)",
+    "Pro Package: speed peaks early / before impact"
+   ]
+  },
+  {
+   "id": "D29",
+   "drill_name": "In-line (trail-foot-behind) balance strike drill",
+   "fault_id": "F12",
+   "fault_name": "Poor low-point control (fat / thin)",
+   "what_it_fixes": "Hitting the ground behind the ball; hips driving forward and flicking.",
+   "steps_summary": "Stand with trail foot directly behind lead foot (in line) so balance forces body alignment; hit shots holding balance; 'throw' the club on an arc toward the ball (handle to body) rather than steering down the line.",
+   "finish_position": "Balanced on the lead foot, chest, navel and pelvis stacked. Lefty: LEFT foot behind RIGHT foot; finish stacked on RIGHT foot.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Narrow base means slower, smaller swings; low lumbar load."
+   },
+   "video_url": "https://www.youtube.com/watch?v=rbID2C3C2zY",
+   "video_title": "How To Hit the Ball Then The Turf With Your Irons - Magic Drill",
+   "channel": "Danny Maude",
+   "instructor": "Danny Maude",
+   "tags": [
+    "alignment_sticks"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "No direct match."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Pro Package: low point behind the ball with irons",
+    "Base proxy: 7-iron AoA shallower than -2\u00b0 or positive",
+    "Ball speed > ~5% below your normal for the club speed (approx)"
+   ]
+  },
+  {
+   "id": "D30",
+   "drill_name": "Towel low-point drill",
+   "fault_id": "F12",
+   "fault_name": "Poor low-point control (fat / thin)",
+   "what_it_fixes": "Fat contact; low point behind the ball.",
+   "steps_summary": "Ball position for 7-iron between sternum and lead chest; towel a few inches behind the ball; centered backswing, small bump to lead side then turn; never touch the towel; divot should start after the ball; move towel closer as you improve.",
+   "finish_position": "Weight on lead side, divot ahead of ball. Lefty: lead side = RIGHT side; towel sits on the LEFT (behind) the ball.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Normal iron swing; no added strain."
+   },
+   "video_url": "https://www.youtube.com/watch?v=VpySB09vqRE",
+   "video_title": "Golf Swing Fundamentals: Controlling Low Point and Making Solid Contact | Titleist Tips",
+   "channel": "Titleist",
+   "instructor": "Tom Patri (Titleist staff)",
+   "tags": [],
+   "equipment": [],
+   "pairs_with": {
+    "system": "Perfect Hands Golf",
+    "note": "PHG gloves/bands help keep hands ahead through the strike; optional."
+   },
+   "rank_score": 6,
+   "mevo_rules": [
+    "Pro Package: low point behind the ball with irons",
+    "Base proxy: 7-iron AoA shallower than -2\u00b0 or positive",
+    "Ball speed > ~5% below your normal for the club speed (approx)"
+   ]
+  },
+  {
+   "id": "D31",
+   "drill_name": "Shaft-parallel impact-to-strike drill",
+   "fault_id": "F12",
+   "fault_name": "Poor low-point control (fat / thin)",
+   "what_it_fixes": "Hanging back because of an open face; poor low point.",
+   "steps_summary": "Alignment sticks for target line and ball position; build impact with club parallel to ground and toe tipped slightly down; unwind shoulders from there into a short crisp shot; then start from the ball and pass through the same positions.",
+   "finish_position": "Short finish, rotated onto lead foot, face controlled. Lefty: rotate onto RIGHT foot.",
+   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "back_safety": {
+    "level": "low",
+    "note": "Short swings."
+   },
+   "video_url": "https://www.youtube.com/watch?v=zFbVxjkQDoI",
+   "video_title": "Low Point Control Drill | Martin Chuck | Tour Striker Golf Academy",
+   "channel": "Tour Striker Golf",
+   "instructor": "Martin Chuck (description: Golf Digest '50 Best Teachers' #7)",
+   "tags": [
+    "alignment_sticks"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "ProSENDR",
+    "note": "ProSENDR's stated P6 clubhead position / square strike purpose fits this impact build."
+   },
+   "rank_score": 7,
+   "mevo_rules": [
+    "Pro Package: low point behind the ball with irons",
+    "Base proxy: 7-iron AoA shallower than -2\u00b0 or positive",
+    "Ball speed > ~5% below your normal for the club speed (approx)"
+   ]
+  },
+  {
+   "id": "AS01",
+   "drill_name": "Alignment-stick setup station",
+   "fault_id": "SETUP",
+   "fault_name": "Setup / aim / ball position",
+   "steps_summary": "Lay one stick on the target line just outside the ball, one parallel along the toe line, and one perpendicular pointing at the ball position (7-iron: center; driver: inside the RIGHT heel for a lefty). Hit the 5 check shots from this station before the drill block.",
+   "finish_position": "Lefty: balanced on RIGHT (lead) foot, LEFT heel up, belt buckle to target.",
+   "cue_phrase": "the station setup",
+   "back_safety": {
+    "level": "low",
+    "note": "Setup only."
+   },
+   "tags": [
+    "alignment_sticks",
+    "setup",
+    "ball_position",
+    "lefty"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Use with any range session; zero cost."
+   },
+   "mevo_rules": []
+  },
+  {
+   "id": "AS02",
+   "drill_name": "Alignment-stick start-line gate",
+   "fault_id": "F04",
+   "fault_name": "Open face at impact (slice / push)",
+   "steps_summary": "Push two sticks upright about 10 ft ahead, a little wider than a ball-flight window on the target line. Start the ball through the gate; face controls start line. Alternate targets each shot in the test block (random, not blocked).",
+   "finish_position": "Lefty: chest to target, weight on RIGHT foot.",
+   "cue_phrase": "the gate",
+   "back_safety": {
+    "level": "low",
+    "note": "Normal swings at 75-80%."
+   },
+   "tags": [
+    "alignment_sticks",
+    "start_line",
+    "face_control",
+    "lefty"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Pairs with D08/D10 sessions."
+   },
+   "mevo_rules": []
+  },
+  {
+   "id": "AS03",
+   "drill_name": "Alignment-stick path rail (with D11)",
+   "fault_id": "F05",
+   "fault_name": "Closed face to path (hook)",
+   "steps_summary": "One stick on the ground just outside the ball pointing at the target, one angled from inside behind the ball. Swing so the club stays between them; complements D11 bucket/stick stations.",
+   "finish_position": "Lefty: hands finish high on the RIGHT side of the head.",
+   "cue_phrase": "the rail",
+   "back_safety": {
+    "level": "low",
+    "note": "Rehearsal + 75% swings."
+   },
+   "tags": [
+    "alignment_sticks",
+    "path",
+    "lefty"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": ""
+   },
+   "mevo_rules": []
+  },
+  {
+   "id": "WG01",
+   "drill_name": "WhyGolf Green Reader calibration (practice green only)",
+   "fault_id": "PUTT_READ",
+   "fault_name": "Green reading",
+   "steps_summary": "On the practice green pick 6 putts (two each uphill, downhill, sidehill). Read each by eye first and say your read, then check it in WhyGolf's Green Reader (slope, up/down, length, stimp). Hit it on the tool's line. Log the result with Log putts on the watch or screenshot the Green Reader result to the golf inbox. NEVER use it in a posted/competitive round (Rule 4.3a).",
+   "finish_position": "Hold the finish until the ball stops.",
+   "cue_phrase": "your read",
+   "back_safety": {
+    "level": "low",
+    "note": "Putting."
+   },
+   "tags": [
+    "whygolf",
+    "green_reading",
+    "practice_green",
+    "putting"
+   ],
+   "equipment": [
+    "whygolf_green_reader",
+    "apple_watch_log_putts"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Free app. Practice-only."
+   },
+   "mevo_rules": []
+  },
+  {
+   "id": "PT01",
+   "drill_name": "Lag ladder on the putting mat",
+   "fault_id": "PUTT_PACE",
+   "fault_name": "Lag pace",
+   "steps_summary": "Putt to stop in successive zones; score how many in a row finish in the zone. Score is logged with Log putts (lag ladder). PB tracked.",
+   "finish_position": "Quiet head, hold finish.",
+   "cue_phrase": "pace",
+   "back_safety": {
+    "level": "low",
+    "note": "Putting."
+   },
+   "tags": [
+    "putting",
+    "lag_ladder",
+    "home"
+   ],
+   "equipment": [
+    "putting_mat",
+    "apple_watch_log_putts"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": ""
+   },
+   "mevo_rules": []
+  },
+  {
+   "id": "PT02",
+   "drill_name": "Perfect Practice mirror start-line set",
+   "fault_id": "PUTT_START",
+   "fault_name": "Start line / setup",
+   "steps_summary": "Eyes, shoulders and putter face checked on the mirror; 20 short putts through the mirror gate.",
+   "finish_position": "Hold finish.",
+   "cue_phrase": "the mirror",
+   "back_safety": {
+    "level": "low",
+    "note": "Putting."
+   },
+   "tags": [
+    "putting",
+    "start_line",
+    "home"
+   ],
+   "equipment": [
+    "putting_mirror"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": ""
+   },
+   "mevo_rules": []
+  }
+ ],
+ "phases": [
+  {
+   "id": 1,
+   "name": "23 to 18: blow-ups",
+   "exit_all": [
+    {
+     "metric": "double_plus_per_round",
+     "op": "<",
+     "value": 3
+    },
+    {
+     "metric": "penalty_strokes_per_round",
+     "op": "<=",
+     "value": 1.5
+    },
+    {
+     "metric": "double_chips_per_round",
+     "op": "<=",
+     "value": 0.3333,
+     "note": "no more than one double chip every three rounds"
+    },
+    {
+     "metric": "index",
+     "op": "<=",
+     "value": 19.5
+    },
+    {
+     "metric": "index_lower_than_3_months_ago",
+     "op": "==",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "18 to 14: short game",
+   "handoff_start": [
+    {
+     "metric": "double_plus_per_round",
+     "op": "<=",
+     "value": 4
+    }
+   ],
+   "exit_all": [
+    {
+     "metric": "three_putt_pct",
+     "op": "<=",
+     "value": 4.0
+    },
+    {
+     "metric": "up_and_down_pct",
+     "op": ">=",
+     "value": 37.0,
+     "min_attempts": 40
+    },
+    {
+     "metric": "index",
+     "op": "<=",
+     "value": 15.0
+    },
+    {
+     "metric": "index_falling",
+     "op": "==",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "14 to single digits: precision",
+   "handoff_start_any": [
+    {
+     "metric": "index",
+     "op": "<=",
+     "value": 16.0
+    },
+    {
+     "metric": "three_putt_pct",
+     "op": "<=",
+     "value": 6.0
+    }
+   ],
+   "exit_all": [
+    {
+     "metric": "index",
+     "op": "<=",
+     "value": 9.9
+    },
+    {
+     "metric": "index_under_10_next_quarterly",
+     "op": "==",
+     "value": true
+    }
+   ]
+  }
+ ],
+ "safety_net": "If blow-ups climb back above the Phase 1 line (>=3 double+/round) for 10 rounds, Phase 1 drills return as maintenance.",
+ "phase_targets": {
+  "three_putt_pct": [
+   13,
+   3
+  ],
+  "up_and_down_pct": [
+   31,
+   39
+  ],
+  "gir_pct": [
+   16,
+   46
+  ]
+ },
+ "calendar": {
+  "day_one": "2027-01-11",
+  "onboarding": [
+   {
+    "date": "2027-01-11",
+    "kind": "range",
+    "text": "Day 1 baseline session in the garage: calibration shots, then your normal swing, no drill",
+    "duration": "45 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-01-12",
+    "kind": "range",
+    "text": "Targeted session 1: drill chosen from Day 1 (D10 if slice side dominates, D11 if hook side).",
+    "duration": "40 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-01-13",
+    "kind": "equipment",
+    "text": "Equipment S1 cross-club check: driver, 3-wood, 7-iron alternating shot by shot; only shots within 3 mph of normal speed count. Keep it compact.",
+    "duration": "35 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-14",
+    "kind": "range",
+    "text": "Targeted session 2 (counts toward week-one win test block).",
+    "duration": "40 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-15",
+    "kind": "rest",
+    "text": "Mobility only (Golf Forever, 10 min). Planned rest keeps the streak.",
+    "duration": "10 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-16",
+    "kind": "equipment",
+    "text": "Equipment S2 loft test: current loft vs one setting higher (or driver vs 3-wood if head not adjustable). A round instead if weather is perfect - S2 then moves to Sun.",
+    "duration": "35 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-17",
+    "kind": "range",
+    "text": "Day 7 test block: 20 shots to confirm the week-one win (7-iron face-to-path spread >=15% tighter than Day 1 at matched speed), then scoreboard reveal.",
+    "duration": "25 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-18",
+    "kind": "mobility",
+    "text": "Mobility + first Perfect Hands session (lightest band, GREEN back days only, non-range day). Log feel goes live this week.",
+    "duration": "20 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-19",
+    "kind": "equipment",
+    "text": "Equipment S3: full length vs choked down an inch, alternating.",
+    "duration": "35 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-20",
+    "kind": "range",
+    "text": "Targeted session (face control). Threshold tightens if week one cleared easily.",
+    "duration": "40 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-21",
+    "kind": "equipment",
+    "text": "Equipment S4: 80% effort vs full effort, alternating.",
+    "duration": "35 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-22",
+    "kind": "rest",
+    "text": "Mobility only.",
+    "duration": "10 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-23",
+    "kind": "equipment",
+    "text": "Equipment S5 FITTING DAY - PLACEHOLDER: [fitter and date, booked by Thad; confirm left-handed demo heads/shafts first]. Bring the Mevo; fitter alternates clubs shot by shot.",
+    "duration": "fitting",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-24",
+    "kind": "light",
+    "text": "Light day: putting mirror + lag ladder on the mat. Sunday scoreboard.",
+    "duration": "15 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-25",
+    "kind": "mobility",
+    "text": "Mobility + Perfect Hands (green only).",
+    "duration": "20 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-26",
+    "kind": "equipment",
+    "text": "Equipment S6 home confirmation: buy only if home test agrees with the fitting. (If S5 isn't booked yet, S6 moves to within 3 days after fitting.)",
+    "duration": "35 min",
+    "block": "Equipment experiment (inside onboarding)"
+   },
+   {
+    "date": "2027-01-27",
+    "kind": "range",
+    "text": "Transfer test #1: Perfect Hands in the morning (green only), range session later. Compare speed, smash, face-to-path spread.",
+    "duration": "40 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-01-28",
+    "kind": "mobility",
+    "text": "Mobility and a walk. Golf Forever power bands may start if back green 5 of last 7 days.",
+    "duration": "15 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-01-29",
+    "kind": "range",
+    "text": "Transfer test #2 (same format).",
+    "duration": "40 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-01-30",
+    "kind": "round",
+    "text": "Optional round (silent scoreboard round, Back Tap screenshots at the car) or targeted session.",
+    "duration": "round",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-01-31",
+    "kind": "light",
+    "text": "Light putting/practice-green day (WhyGolf Green Reader calibration if at the club). Sunday scoreboard.",
+    "duration": "20 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-02-01",
+    "kind": "mobility",
+    "text": "Mobility. Per-hole watch taps go live this week (recorded only; cues stay off).",
+    "duration": "10 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-02-02",
+    "kind": "range",
+    "text": "Tilt verdict session A: alternate shot by shot, current setup vs pre-Nov 28 tilt. Next-morning back feel logged.",
+    "duration": "40 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-02-03",
+    "kind": "mobility",
+    "text": "Mobility + Perfect Hands (green only).",
+    "duration": "20 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-02-04",
+    "kind": "range",
+    "text": "Tilt verdict session B (same alternation).",
+    "duration": "40 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-02-05",
+    "kind": "rest",
+    "text": "Mobility only.",
+    "duration": "10 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-02-06",
+    "kind": "round",
+    "text": "First SCOREBOARD ROUND: one tap per hole, end-of-round screenshots, nothing else. Cues are off (shadow log only).",
+    "duration": "round",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-02-07",
+    "kind": "light",
+    "text": "Light day. Sunday scoreboard.",
+    "duration": "15 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-02-08",
+    "kind": "readout",
+    "text": "Day 29: month-one readout prep - short check session.",
+    "duration": "25 min",
+    "block": "Onboarding (30-day game)"
+   },
+   {
+    "date": "2027-02-09",
+    "kind": "readout",
+    "text": "Day 30: month-one readout - one page vs four targets (+2-4 mph club speed, path tightened 1-2 deg, back no worse than Jan 11, tilt call).",
+    "duration": "10 min",
+    "block": "Onboarding (30-day game)"
+   }
+  ],
+  "onboarding_weeks": [
+   {
+    "label": "Week 1",
+    "start": "2027-01-11",
+    "end": "2027-01-17",
+    "summary": "Baseline and the first win (+S1, S2). No Perfect Hands. Daily Golf Forever mobility.",
+    "focus": "the week-one win: a tighter 7-iron face-to-path spread"
+   },
+   {
+    "label": "Week 2",
+    "start": "2027-01-18",
+    "end": "2027-01-24",
+    "summary": "Perfect Hands arrives on non-range green days; S3, S4, S5 placeholder. Log feel starts.",
+    "focus": "keep the 7-iron face quiet while the equipment test runs, and say one feel out loud after your best shot"
+   },
+   {
+    "label": "Week 3",
+    "start": "2027-01-25",
+    "end": "2027-01-31",
+    "summary": "S6 home confirmation, then the transfer test (bands before practice: help, hurt, nothing?).",
+    "focus": "the transfer test: do bands before practice help, hurt or do nothing"
+   },
+   {
+    "label": "Week 4",
+    "start": "2027-02-01",
+    "end": "2027-02-07",
+    "summary": "Tilt verdict and the first scoreboard round. Per-hole taps on, cues off.",
+    "focus": "the tilt verdict, then one honest scoreboard round"
+   },
+   {
+    "label": "Days 29-30",
+    "start": "2027-02-08",
+    "end": "2027-02-09",
+    "summary": "Month-one readout.",
+    "focus": "the month-one readout"
+   }
+  ],
+  "equipment_sessions": [
+   {
+    "id": "S1",
+    "date": "2027-01-13",
+    "name": "Cross-club check (driver, 3-wood, 7-iron)"
+   },
+   {
+    "id": "S2",
+    "date": "2027-01-16",
+    "name": "Loft test (current vs +1 setting, or driver vs 3-wood)"
+   },
+   {
+    "id": "S3",
+    "date": "2027-01-19",
+    "name": "Full length vs choked down an inch"
+   },
+   {
+    "id": "S4",
+    "date": "2027-01-21",
+    "name": "80% vs full effort"
+   },
+   {
+    "id": "S5",
+    "date": "2027-01-23",
+    "name": "Fitting day - PLACEHOLDER [fitter and date, booked by Thad]",
+    "placeholder": true
+   },
+   {
+    "id": "S6",
+    "date": "2027-01-26",
+    "name": "Home confirmation (only after S5)"
+   }
+  ],
+  "blocks": [
+   {
+    "name": "Onboarding (30-day game)",
+    "start": "2027-01-11",
+    "end": "2027-02-09",
+    "was": "Dec 14, 2026-Jan 12, 2027"
+   },
+   {
+    "name": "Equipment experiment (inside onboarding)",
+    "start": "2027-01-13",
+    "end": "2027-01-26",
+    "was": "Jan 13-26, 2027 (unchanged; now overlaps onboarding)"
+   },
+   {
+    "name": "Block 1 Winter Build - build",
+    "start": "2027-02-10",
+    "end": "2027-03-21",
+    "was": "Jan 27-Mar 7"
+   },
+   {
+    "name": "Block 1 Winter Build - sharpen",
+    "start": "2027-03-22",
+    "end": "2027-04-04",
+    "was": "Mar 8-21"
+   },
+   {
+    "name": "Block 1 Q1 proof week",
+    "start": "2027-04-05",
+    "end": "2027-04-11",
+    "was": "Mar 22-28"
+   },
+   {
+    "name": "Block 1 deload",
+    "start": "2027-04-12",
+    "end": "2027-04-18",
+    "was": "Mar 29-Apr 4"
+   },
+   {
+    "name": "Block 2 Spring Scoring - build",
+    "start": "2027-04-19",
+    "end": "2027-05-23",
+    "was": "Apr 5-May 9"
+   },
+   {
+    "name": "Block 2 Spring Scoring - sharpen (RTJ trip falls in May/Jun; light pre-trip week)",
+    "start": "2027-05-24",
+    "end": "2027-06-27",
+    "was": "May 10-Jun 13"
+   },
+   {
+    "name": "Block 2 Q2 proof week",
+    "start": "2027-06-28",
+    "end": "2027-07-04",
+    "was": "Jun 14-20"
+   },
+   {
+    "name": "Block 2 deload",
+    "start": "2027-07-05",
+    "end": "2027-07-11",
+    "was": "Jun 21-27"
+   },
+   {
+    "name": "Block 3 Summer Heat Maintenance (shortened 2 wks)",
+    "start": "2027-07-12",
+    "end": "2027-09-05",
+    "was": "Jun 28-Sep 5"
+   },
+   {
+    "name": "Block 3 mid-block deload",
+    "start": "2027-08-02",
+    "end": "2027-08-08",
+    "was": "Aug 2-8 (unchanged)"
+   },
+   {
+    "name": "Block 3 Q3 proof week",
+    "start": "2027-08-23",
+    "end": "2027-08-29",
+    "was": "Aug 23-29 (unchanged)"
+   },
+   {
+    "name": "Block 3 deload",
+    "start": "2027-08-30",
+    "end": "2027-09-05",
+    "was": "unchanged"
+   },
+   {
+    "name": "Block 4 Fall Scoring - build",
+    "start": "2027-09-06",
+    "end": "2027-10-17",
+    "was": "unchanged"
+   },
+   {
+    "name": "Block 4 Fall Scoring - sharpen",
+    "start": "2027-10-18",
+    "end": "2027-11-07",
+    "was": "unchanged"
+   },
+   {
+    "name": "Block 4 Q4 proof week (Phase 1 exit check)",
+    "start": "2027-11-08",
+    "end": "2027-11-14",
+    "was": "unchanged"
+   },
+   {
+    "name": "Block 4 deload",
+    "start": "2027-11-15",
+    "end": "2027-11-21",
+    "was": "unchanged"
+   },
+   {
+    "name": "Year-end holiday maintenance + annual equipment check (late Dec)",
+    "start": "2027-11-22",
+    "end": "2028-01-02",
+    "was": "unchanged"
+   }
+  ],
+  "milestones": [
+   {
+    "date": "2027-01-11",
+    "what": "Day 1 - check-in, Mevo data path, calibration shots"
+   },
+   {
+    "date": "2027-01-17",
+    "what": "Week-one win test + first Sunday scoreboard"
+   },
+   {
+    "date": "2027-01-18",
+    "what": "Log feel goes live (week two)"
+   },
+   {
+    "date": "2027-02-01",
+    "what": "Per-hole taps go live (week four), recorded only"
+   },
+   {
+    "date": "2027-02-06",
+    "what": "First scoreboard round"
+   },
+   {
+    "date": "2027-02-09",
+    "what": "Month-one readout (Day 30)"
+   },
+   {
+    "date": "2027-02-10",
+    "what": "Live cues ELIGIBLE (flag flips only with Thad's approval); month-one message limits end"
+   },
+   {
+    "date": "2028-01-11",
+    "what": "First-year review (anniversary of Day 1; was Dec 14, 2027)"
+   }
+  ]
+ },
+ "courses": {
+  "beau_chene_magnolia": {
+   "id": "beau_chene_magnolia",
+   "name": "Beau Chene Country Club - Magnolia",
+   "short": "Magnolia",
+   "par": 72,
+   "architect": "Joe Lee",
+   "opened": 1983,
+   "address": "602 N Beau Chene Dr, Mandeville, LA 70471",
+   "verified": false,
+   "thad_tee": "White (ASSUMED - Thad named White only for the Oak; one-tap confirm)",
+   "tees": [
+    {
+     "name": "Black",
+     "yards": 6540,
+     "rating": 71.7,
+     "slope": 136
+    },
+    {
+     "name": "White",
+     "yards": 6338,
+     "rating": 70.1,
+     "slope": 134
+    },
+    {
+     "name": "Green",
+     "yards": 5686,
+     "rating": 68.3,
+     "slope": 120
+    },
+    {
+     "name": "Green/Blue",
+     "yards": 5286,
+     "rating": 66.1,
+     "slope": 111
+    },
+    {
+     "name": "Blue",
+     "yards": 4860,
+     "rating": 63.9,
+     "slope": 107
+    }
+   ],
+   "holes": [
+    {
+     "hole": 1,
+     "par": 4,
+     "hcp": 3,
+     "yards": {
+      "Black": 417,
+      "White": 403,
+      "Green": 387,
+      "Green/Blue": 327,
+      "Blue": 327
+     }
+    },
+    {
+     "hole": 2,
+     "par": 5,
+     "hcp": 15,
+     "yards": {
+      "Black": 503,
+      "White": 488,
+      "Green": 402,
+      "Green/Blue": 402,
+      "Blue": 369
+     }
+    },
+    {
+     "hole": 3,
+     "par": 3,
+     "hcp": 17,
+     "yards": {
+      "Black": 141,
+      "White": 133,
+      "Green": 118,
+      "Green/Blue": 118,
+      "Blue": 109
+     }
+    },
+    {
+     "hole": 4,
+     "par": 4,
+     "hcp": 9,
+     "yards": {
+      "Black": 367,
+      "White": 342,
+      "Green": 324,
+      "Green/Blue": 324,
+      "Blue": 272
+     }
+    },
+    {
+     "hole": 5,
+     "par": 4,
+     "hcp": 1,
+     "yards": {
+      "Black": 420,
+      "White": 409,
+      "Green": 330,
+      "Green/Blue": 297,
+      "Blue": 297
+     }
+    },
+    {
+     "hole": 6,
+     "par": 4,
+     "hcp": 11,
+     "yards": {
+      "Black": 352,
+      "White": 344,
+      "Green": 317,
+      "Green/Blue": 317,
+      "Blue": 277
+     }
+    },
+    {
+     "hole": 7,
+     "par": 5,
+     "hcp": 7,
+     "yards": {
+      "Black": 540,
+      "White": 512,
+      "Green": 512,
+      "Green/Blue": 430,
+      "Blue": 430
+     }
+    },
+    {
+     "hole": 8,
+     "par": 4,
+     "hcp": 5,
+     "yards": {
+      "Black": 373,
+      "White": 375,
+      "Green": 304,
+      "Green/Blue": 304,
+      "Blue": 272
+     }
+    },
+    {
+     "hole": 9,
+     "par": 3,
+     "hcp": 13,
+     "yards": {
+      "Black": 174,
+      "White": 164,
+      "Green": 151,
+      "Green/Blue": 131,
+      "Blue": 131
+     }
+    },
+    {
+     "hole": 10,
+     "par": 5,
+     "hcp": 18,
+     "yards": {
+      "Black": 490,
+      "White": 490,
+      "Green": 406,
+      "Green/Blue": 406,
+      "Blue": 340
+     }
+    },
+    {
+     "hole": 11,
+     "par": 3,
+     "hcp": 16,
+     "yards": {
+      "Black": 150,
+      "White": 147,
+      "Green": 133,
+      "Green/Blue": 112,
+      "Blue": 112
+     }
+    },
+    {
+     "hole": 12,
+     "par": 4,
+     "hcp": 6,
+     "yards": {
+      "Black": 366,
+      "White": 363,
+      "Green": 332,
+      "Green/Blue": 332,
+      "Blue": 269
+     }
+    },
+    {
+     "hole": 13,
+     "par": 4,
+     "hcp": 2,
+     "yards": {
+      "Black": 364,
+      "White": 357,
+      "Green": 292,
+      "Green/Blue": 292,
+      "Blue": 255
+     }
+    },
+    {
+     "hole": 14,
+     "par": 4,
+     "hcp": 8,
+     "yards": {
+      "Black": 411,
+      "White": 398,
+      "Green": 384,
+      "Green/Blue": 315,
+      "Blue": 315
+     }
+    },
+    {
+     "hole": 15,
+     "par": 3,
+     "hcp": 14,
+     "yards": {
+      "Black": 181,
+      "White": 168,
+      "Green": 160,
+      "Green/Blue": 126,
+      "Blue": 126
+     }
+    },
+    {
+     "hole": 16,
+     "par": 5,
+     "hcp": 10,
+     "yards": {
+      "Black": 536,
+      "White": 505,
+      "Green": 497,
+      "Green/Blue": 416,
+      "Blue": 416
+     }
+    },
+    {
+     "hole": 17,
+     "par": 4,
+     "hcp": 12,
+     "yards": {
+      "Black": 378,
+      "White": 372,
+      "Green": 316,
+      "Green/Blue": 316,
+      "Blue": 281
+     }
+    },
+    {
+     "hole": 18,
+     "par": 4,
+     "hcp": 4,
+     "yards": {
+      "Black": 377,
+      "White": 368,
+      "Green": 321,
+      "Green/Blue": 321,
+      "Blue": 262
+     }
+    }
+   ]
+  },
+  "beau_chene_oak": {
+   "id": "beau_chene_oak",
+   "name": "Beau Chene Country Club - Oak",
+   "short": "Oak",
+   "par": 72,
+   "architect": "Joe Lee",
+   "opened": 1975,
+   "address": "602 N Beau Chene Dr, Mandeville, LA 70471",
+   "verified": false,
+   "thad_tee": "White",
+   "tees": [
+    {
+     "name": "Black",
+     "yards": 6532,
+     "rating": 72.0,
+     "slope": 131
+    },
+    {
+     "name": "White",
+     "yards": 6268,
+     "rating": 70.6,
+     "slope": 129
+    },
+    {
+     "name": "Green",
+     "yards": 6011,
+     "rating": 69.7,
+     "slope": 123
+    },
+    {
+     "name": "Green/Blue",
+     "yards": 5523,
+     "rating": 67.2,
+     "slope": 118
+    },
+    {
+     "name": "Blue",
+     "yards": 4989,
+     "rating": 64.7,
+     "slope": 112
+    }
+   ],
+   "holes": [
+    {
+     "hole": 1,
+     "par": 5,
+     "hcp": 17,
+     "yards": {
+      "Black": 493,
+      "White": 481,
+      "Green": 469,
+      "Green/Blue": 469,
+      "Blue": 409
+     }
+    },
+    {
+     "hole": 2,
+     "par": 3,
+     "hcp": 11,
+     "yards": {
+      "Black": 194,
+      "White": 184,
+      "Green": 165,
+      "Green/Blue": 118,
+      "Blue": 118
+     }
+    },
+    {
+     "hole": 3,
+     "par": 4,
+     "hcp": 7,
+     "yards": {
+      "Black": 379,
+      "White": 366,
+      "Green": 354,
+      "Green/Blue": 295,
+      "Blue": 295
+     }
+    },
+    {
+     "hole": 4,
+     "par": 4,
+     "hcp": 5,
+     "yards": {
+      "Black": 392,
+      "White": 358,
+      "Green": 348,
+      "Green/Blue": 348,
+      "Blue": 275
+     }
+    },
+    {
+     "hole": 5,
+     "par": 3,
+     "hcp": 15,
+     "yards": {
+      "Black": 153,
+      "White": 143,
+      "Green": 130,
+      "Green/Blue": 130,
+      "Blue": 101
+     }
+    },
+    {
+     "hole": 6,
+     "par": 5,
+     "hcp": 13,
+     "yards": {
+      "Black": 505,
+      "White": 494,
+      "Green": 483,
+      "Green/Blue": 409,
+      "Blue": 409
+     }
+    },
+    {
+     "hole": 7,
+     "par": 4,
+     "hcp": 1,
+     "yards": {
+      "Black": 404,
+      "White": 390,
+      "Green": 379,
+      "Green/Blue": 295,
+      "Blue": 295
+     }
+    },
+    {
+     "hole": 8,
+     "par": 4,
+     "hcp": 9,
+     "yards": {
+      "Black": 361,
+      "White": 359,
+      "Green": 336,
+      "Green/Blue": 336,
+      "Blue": 255
+     }
+    },
+    {
+     "hole": 9,
+     "par": 4,
+     "hcp": 3,
+     "yards": {
+      "Black": 411,
+      "White": 403,
+      "Green": 384,
+      "Green/Blue": 331,
+      "Blue": 331
+     }
+    },
+    {
+     "hole": 10,
+     "par": 5,
+     "hcp": 10,
+     "yards": {
+      "Black": 502,
+      "White": 486,
+      "Green": 471,
+      "Green/Blue": 471,
+      "Blue": 405
+     }
+    },
+    {
+     "hole": 11,
+     "par": 4,
+     "hcp": 2,
+     "yards": {
+      "Black": 412,
+      "White": 402,
+      "Green": 384,
+      "Green/Blue": 333,
+      "Blue": 333
+     }
+    },
+    {
+     "hole": 12,
+     "par": 4,
+     "hcp": 8,
+     "yards": {
+      "Black": 355,
+      "White": 336,
+      "Green": 327,
+      "Green/Blue": 327,
+      "Blue": 278
+     }
+    },
+    {
+     "hole": 13,
+     "par": 3,
+     "hcp": 14,
+     "yards": {
+      "Black": 166,
+      "White": 150,
+      "Green": 130,
+      "Green/Blue": 118,
+      "Blue": 118
+     }
+    },
+    {
+     "hole": 14,
+     "par": 4,
+     "hcp": 6,
+     "yards": {
+      "Black": 349,
+      "White": 339,
+      "Green": 328,
+      "Green/Blue": 328,
+      "Blue": 263
+     }
+    },
+    {
+     "hole": 15,
+     "par": 5,
+     "hcp": 12,
+     "yards": {
+      "Black": 513,
+      "White": 500,
+      "Green": 483,
+      "Green/Blue": 425,
+      "Blue": 425
+     }
+    },
+    {
+     "hole": 16,
+     "par": 3,
+     "hcp": 16,
+     "yards": {
+      "Black": 187,
+      "White": 157,
+      "Green": 142,
+      "Green/Blue": 142,
+      "Blue": 106
+     }
+    },
+    {
+     "hole": 17,
+     "par": 4,
+     "hcp": 18,
+     "yards": {
+      "Black": 357,
+      "White": 339,
+      "Green": 326,
+      "Green/Blue": 326,
+      "Blue": 251
+     }
+    },
+    {
+     "hole": 18,
+     "par": 4,
+     "hcp": 4,
+     "yards": {
+      "Black": 399,
+      "White": 381,
+      "Green": 372,
+      "Green/Blue": 322,
+      "Blue": 322
+     }
+    }
+   ]
+  }
+ },
+ "insights": {
+  "schema_version": 1,
+  "constants": {
+   "version": 1,
+   "default_target": 15,
+   "target_options": [
+    15,
+    10
+   ],
+   "estimate_note": "Estimated from your 18Birdies round totals and Caddie hole taps. This is not GPS shot-by-shot Strokes Gained (that needs exact start/end distance and lie on every swing). Positive = better than the benchmark player, negative = losing strokes to them.",
+   "benchmark_sources": [
+    "Shot Scope 'Traditional Statistics v Strokes Gained' benchmark table (FIR %, GIR %, up-and-down %, putts, penalties, score to par), as tabulated at golflaunchlab.com/guides/golf-stats-by-handicap (reviewed Nov 27, 2026).",
+    "Shot Scope 'Law of Averages' 15hcp and 10hcp posts (three-putt % of holes: 10% and 8%), as tabulated at datatee.golf/golf-stats/by-handicap.",
+    "blowups_per_round (double bogey or worse): Caddie planning assumption, no published source."
+   ],
+   "targets": {
+    "15": {
+     "label": "15 handicap",
+     "milestone": "Year 1 milestone (default)",
+     "fir_pct": 0.48,
+     "gir_pct": 0.24,
+     "up_and_down_pct": 0.21,
+     "putts_per_round": 33.1,
+     "three_putts_per_round": 1.8,
+     "penalties_per_round": 2.45,
+     "blowups_per_round": 3.0,
+     "over_par": 17.38
+    },
+    "10": {
+     "label": "10 handicap",
+     "milestone": "Single-digit gateway",
+     "fir_pct": 0.49,
+     "gir_pct": 0.36,
+     "up_and_down_pct": 0.31,
+     "putts_per_round": 31.2,
+     "three_putts_per_round": 1.44,
+     "penalties_per_round": 1.62,
+     "blowups_per_round": 1.5,
+     "over_par": 10.88
+    }
+   },
+   "values": {
+    "_note": "Strokes of value per unit (planning constants). Each says how many strokes one unit of that stat is worth.",
+    "fir_miss_strokes": 0.3,
+    "gir_miss_strokes": 0.5,
+    "up_and_down_fail_strokes": 1.0,
+    "penalty_stroke": 1.0,
+    "tee_penalty_share": 0.7,
+    "three_putt_strokes": 1.0,
+    "blowup_extra_strokes": 1.0,
+    "blowup_overlap_discount": 0.5,
+    "short_tee_miss_strokes": 0.25
+   },
+   "thresholds": {
+    "min_leak_strokes": 0.15,
+    "top_n": 2,
+    "dominant_side_share": 0.6,
+    "dominant_side_min_misses": 3,
+    "lean_share": 0.2,
+    "min_taps_for_blowup_rate": 9,
+    "trend_min_strokes": 0.5,
+    "ellipse_sigma": 1.5,
+    "ellipse_min_points_cov": 4,
+    "dead_zone_yd": 3
+   },
+   "smart_distance": {
+    "trim_pct": 15,
+    "min_n_for_trim": 5,
+    "small_sample_method": "median",
+    "on_course_buffer_pct": -4,
+    "buffer_applies_to": [
+     "carry",
+     "total"
+    ]
+   },
+   "left_handed": {
+    "left_meaning": "slice side (fade/slice curves LEFT for a left-handed golfer)",
+    "right_meaning": "hook side (pull/hook goes RIGHT for a left-handed golfer)",
+    "lateral_ss_rule": "Mevo lateral_ss: positive = slice side = LEFT, negative = hook side = RIGHT (set by the Day-1 calibration, mevo.translate)."
+   },
+   "leaks": {
+    "penalties": {
+     "title": "Penalties off the tee",
+     "short": "Tee penalties"
+    },
+    "fairways": {
+     "title": "Missed fairways",
+     "short": "Fairways"
+    },
+    "greens": {
+     "title": "Missed greens (approach)",
+     "short": "Greens"
+    },
+    "short_game": {
+     "title": "Up-and-downs (short game)",
+     "short": "Up & down"
+    },
+    "three_putts": {
+     "title": "Three-putts",
+     "short": "3-putts"
+    },
+    "blowups": {
+     "title": "Blow-up holes (double bogey or worse)",
+     "short": "Blow-ups"
+    }
+   },
+   "leak_drills": {
+    "_note": "Real IDs from drills/drills_merged_v1.json. Tee leaks pick by dominant miss side (LEFT = slice side -> face control F04; RIGHT = hook side -> path F05). Verified against the library by the smoke test.",
+    "penalties": {
+     "left": [
+      "D08",
+      "AS02"
+     ],
+     "right": [
+      "D11",
+      "AS03"
+     ],
+     "default": [
+      "AS01",
+      "AS02"
+     ]
+    },
+    "fairways": {
+     "left": [
+      "D08",
+      "AS02"
+     ],
+     "right": [
+      "D11",
+      "AS03"
+     ],
+     "default": [
+      "AS01",
+      "AS02"
+     ]
+    },
+    "greens": {
+     "default": [
+      "D30",
+      "D29"
+     ]
+    },
+    "short_game": {
+     "default": [
+      "D24",
+      "D30"
+     ]
+    },
+    "three_putts": {
+     "default": [
+      "PT01",
+      "WG01"
+     ]
+    },
+    "blowups": {
+     "default": [
+      "AS01",
+      "AS02"
+     ]
+    }
+   }
+  },
+  "drills": {
+   "AS01": {
+    "id": "AS01",
+    "name": "Alignment-stick setup station",
+    "fault": "Setup / aim / ball position",
+    "back_strain": "low",
+    "cue": "the station setup"
+   },
+   "AS02": {
+    "id": "AS02",
+    "name": "Alignment-stick start-line gate",
+    "fault": "Open face at impact (slice / push)",
+    "back_strain": "low",
+    "cue": "the gate"
+   },
+   "AS03": {
+    "id": "AS03",
+    "name": "Alignment-stick path rail (with D11)",
+    "fault": "Closed face to path (hook)",
+    "back_strain": "low",
+    "cue": "the rail"
+   },
+   "D08": {
+    "id": "D08",
+    "name": "Three-shot face-control + 'tee to thigh' driver drill",
+    "fault": "Open face at impact (slice / push)",
+    "back_strain": "low",
+    "cue": null
+   },
+   "D11": {
+    "id": "D11",
+    "name": "Bucket / stick path stations for hooks",
+    "fault": "Closed face to path (hook)",
+    "back_strain": "low",
+    "cue": null
+   },
+   "D24": {
+    "id": "D24",
+    "name": "Hip-toward-target + shoulder-tilt chip drill",
+    "fault": "Side-bend error (too much / too little / mistimed)",
+    "back_strain": "low",
+    "cue": null
+   },
+   "D29": {
+    "id": "D29",
+    "name": "In-line (trail-foot-behind) balance strike drill",
+    "fault": "Poor low-point control (fat / thin)",
+    "back_strain": "low",
+    "cue": null
+   },
+   "D30": {
+    "id": "D30",
+    "name": "Towel low-point drill",
+    "fault": "Poor low-point control (fat / thin)",
+    "back_strain": "low",
+    "cue": null
+   },
+   "PT01": {
+    "id": "PT01",
+    "name": "Lag ladder on the putting mat",
+    "fault": "Lag pace",
+    "back_strain": "low",
+    "cue": "pace"
+   },
+   "WG01": {
+    "id": "WG01",
+    "name": "WhyGolf Green Reader calibration (practice green only)",
+    "fault": "Green reading",
+    "back_strain": "low",
+    "cue": "your read"
+   }
+  },
+  "example": {
+   "label": "Example Data - not your numbers. Log a round or Mevo shots to replace it.",
+   "rounds": [
+    {
+     "id": "EX-1",
+     "date": null,
+     "course_id": "beau_chene_oak",
+     "holes": 18,
+     "par": 72,
+     "score": 96,
+     "fir_hit": 5,
+     "fir_total": 14,
+     "penalties": 4,
+     "gir_hit": 2,
+     "gir_total": 18,
+     "up_and_down_hit": 3,
+     "up_and_down_total": 16,
+     "putts": 36,
+     "three_putts": 3,
+     "blowups": 3,
+     "fir_miss": {
+      "left": 6,
+      "right": 3
+     },
+     "gir_miss": {
+      "left": 5,
+      "right": 3,
+      "short": 6,
+      "long": 2
+     },
+     "example": true
+    },
+    {
+     "id": "EX-2",
+     "date": null,
+     "course_id": "beau_chene_magnolia",
+     "holes": 18,
+     "par": 72,
+     "score": 94,
+     "fir_hit": 6,
+     "fir_total": 14,
+     "penalties": 3,
+     "gir_hit": 3,
+     "gir_total": 18,
+     "up_and_down_hit": 4,
+     "up_and_down_total": 15,
+     "putts": 35,
+     "three_putts": 2,
+     "blowups": 3,
+     "fir_miss": {
+      "left": 5,
+      "right": 3
+     },
+     "gir_miss": {
+      "left": 4,
+      "right": 4,
+      "short": 5,
+      "long": 2
+     },
+     "example": true
+    },
+    {
+     "id": "EX-3",
+     "date": null,
+     "course_id": "beau_chene_oak",
+     "holes": 18,
+     "par": 72,
+     "score": 99,
+     "fir_hit": 4,
+     "fir_total": 14,
+     "penalties": 5,
+     "gir_hit": 2,
+     "gir_total": 18,
+     "up_and_down_hit": 2,
+     "up_and_down_total": 16,
+     "putts": 38,
+     "three_putts": 4,
+     "blowups": 4,
+     "fir_miss": {
+      "left": 7,
+      "right": 3
+     },
+     "gir_miss": {
+      "left": 6,
+      "right": 2,
+      "short": 6,
+      "long": 2
+     },
+     "example": true
+    },
+    {
+     "id": "EX-4",
+     "date": null,
+     "course_id": "beau_chene_magnolia",
+     "holes": 18,
+     "par": 72,
+     "score": 95,
+     "fir_hit": 6,
+     "fir_total": 14,
+     "penalties": 3,
+     "gir_hit": 4,
+     "gir_total": 18,
+     "up_and_down_hit": 3,
+     "up_and_down_total": 14,
+     "putts": 36,
+     "three_putts": 3,
+     "blowups": 4,
+     "fir_miss": {
+      "left": 4,
+      "right": 4
+     },
+     "gir_miss": {
+      "left": 4,
+      "right": 3,
+      "short": 5,
+      "long": 2
+     },
+     "example": true
+    }
+   ],
+   "taps": [
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 1,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 2,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 3,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 4,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 5,
+     "tap": "Right"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 6,
+     "tap": "Short"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 7,
+     "tap": "Blow-up"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 8,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 9,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 10,
+     "tap": "Blow-up"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 11,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 12,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 13,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 14,
+     "tap": "Short"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 15,
+     "tap": "Blow-up"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 16,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 17,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-1",
+     "course_id": "beau_chene_oak",
+     "hole": 18,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 1,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 2,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 3,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 4,
+     "tap": "Right"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 5,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 6,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 7,
+     "tap": "Short"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 8,
+     "tap": "Blow-up"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 9,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 10,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 11,
+     "tap": "Blow-up"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 12,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 13,
+     "tap": "Right"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 14,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 15,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 16,
+     "tap": "Blow-up"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 17,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-2",
+     "course_id": "beau_chene_magnolia",
+     "hole": 18,
+     "tap": "Short"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 1,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 2,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 3,
+     "tap": "Blow-up"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 4,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 5,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 6,
+     "tap": "Right"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 7,
+     "tap": "Blow-up"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 8,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 9,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 10,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 11,
+     "tap": "Short"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 12,
+     "tap": "Blow-up"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 13,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 14,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 15,
+     "tap": "Good"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 16,
+     "tap": "Blow-up"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 17,
+     "tap": "Left"
+    },
+    {
+     "rid": "EX-3",
+     "course_id": "beau_chene_oak",
+     "hole": 18,
+     "tap": "Good"
+    }
+   ],
+   "shots": [
+    {
+     "club": "Dr",
+     "carry": 203.6,
+     "total": 222.7,
+     "lateral_ss": 2.3,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 223.9,
+     "total": 240.9,
+     "lateral_ss": 22.9,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 223.4,
+     "total": 238.7,
+     "lateral_ss": 2.9,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 204.4,
+     "total": 223.2,
+     "lateral_ss": 19.0,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 193.9,
+     "total": 214.8,
+     "lateral_ss": 20.3,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 204.7,
+     "total": 225.7,
+     "lateral_ss": -3.4,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 184.8,
+     "total": 202.2,
+     "lateral_ss": 24.5,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 220.7,
+     "total": 237.3,
+     "lateral_ss": -4.0,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 216.7,
+     "total": 231.6,
+     "lateral_ss": 14.7,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 209.4,
+     "total": 223.8,
+     "lateral_ss": -4.5,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 210.1,
+     "total": 226.7,
+     "lateral_ss": -0.3,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 213.2,
+     "total": 231.9,
+     "lateral_ss": 19.5,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 223.2,
+     "total": 238.8,
+     "lateral_ss": 13.8,
+     "example": true
+    },
+    {
+     "club": "Dr",
+     "carry": 178.5,
+     "total": 196.1,
+     "lateral_ss": -9.4,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 178.6,
+     "total": 189.2,
+     "lateral_ss": 1.6,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 196.8,
+     "total": 207.4,
+     "lateral_ss": 8.8,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 186.7,
+     "total": 198.5,
+     "lateral_ss": -10.3,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 187.6,
+     "total": 201.4,
+     "lateral_ss": 13.7,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 174.7,
+     "total": 187.6,
+     "lateral_ss": 22.2,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 183.1,
+     "total": 191.9,
+     "lateral_ss": -2.5,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 194.8,
+     "total": 206.2,
+     "lateral_ss": 7.5,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 186.7,
+     "total": 200.6,
+     "lateral_ss": 28.1,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 199.0,
+     "total": 213.0,
+     "lateral_ss": -12.7,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 200.9,
+     "total": 216.1,
+     "lateral_ss": 9.4,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 183.2,
+     "total": 195.8,
+     "lateral_ss": 9.4,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 198.2,
+     "total": 211.6,
+     "lateral_ss": 26.7,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 195.1,
+     "total": 209.7,
+     "lateral_ss": -16.7,
+     "example": true
+    },
+    {
+     "club": "3W",
+     "carry": 157.4,
+     "total": 168.6,
+     "lateral_ss": 18.0,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 159.6,
+     "total": 166.2,
+     "lateral_ss": 0.6,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 161.1,
+     "total": 169.8,
+     "lateral_ss": -2.3,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 159.6,
+     "total": 166.4,
+     "lateral_ss": 2.1,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 159.1,
+     "total": 166.3,
+     "lateral_ss": -2.1,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 136.4,
+     "total": 141.4,
+     "lateral_ss": -10.7,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 166.0,
+     "total": 171.5,
+     "lateral_ss": -24.0,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 168.8,
+     "total": 178.7,
+     "lateral_ss": -16.6,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 161.3,
+     "total": 168.0,
+     "lateral_ss": -4.9,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 148.0,
+     "total": 156.7,
+     "lateral_ss": -10.6,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 155.6,
+     "total": 164.0,
+     "lateral_ss": 7.9,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 169.6,
+     "total": 176.7,
+     "lateral_ss": 15.8,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 163.1,
+     "total": 171.0,
+     "lateral_ss": 30.5,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 158.7,
+     "total": 165.1,
+     "lateral_ss": 5.4,
+     "example": true
+    },
+    {
+     "club": "5i",
+     "carry": 124.9,
+     "total": 129.6,
+     "lateral_ss": 4.1,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 144.4,
+     "total": 148.9,
+     "lateral_ss": 10.0,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 134.7,
+     "total": 139.0,
+     "lateral_ss": 9.2,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 139.0,
+     "total": 141.3,
+     "lateral_ss": 2.6,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 137.5,
+     "total": 141.7,
+     "lateral_ss": -2.9,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 114.7,
+     "total": 121.3,
+     "lateral_ss": -4.8,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 134.2,
+     "total": 138.6,
+     "lateral_ss": -0.5,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 137.3,
+     "total": 141.7,
+     "lateral_ss": 13.7,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 141.9,
+     "total": 144.9,
+     "lateral_ss": -8.4,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 134.9,
+     "total": 138.6,
+     "lateral_ss": 1.5,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 140.7,
+     "total": 144.3,
+     "lateral_ss": 7.5,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 146.5,
+     "total": 148.5,
+     "lateral_ss": 11.4,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 143.2,
+     "total": 146.3,
+     "lateral_ss": 5.4,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 137.8,
+     "total": 142.3,
+     "lateral_ss": 12.4,
+     "example": true
+    },
+    {
+     "club": "7i",
+     "carry": 121.4,
+     "total": 123.1,
+     "lateral_ss": 4.2,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 119.1,
+     "total": 121.1,
+     "lateral_ss": 14.6,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 117.0,
+     "total": 117.9,
+     "lateral_ss": 8.3,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 115.2,
+     "total": 118.4,
+     "lateral_ss": -4.7,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 113.0,
+     "total": 116.7,
+     "lateral_ss": 3.4,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 90.0,
+     "total": 91.6,
+     "lateral_ss": -1.1,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 107.7,
+     "total": 110.4,
+     "lateral_ss": 14.0,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 120.8,
+     "total": 122.1,
+     "lateral_ss": 3.4,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 113.8,
+     "total": 118.6,
+     "lateral_ss": 3.6,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 121.6,
+     "total": 122.9,
+     "lateral_ss": 8.6,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 115.8,
+     "total": 115.7,
+     "lateral_ss": -0.9,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 120.5,
+     "total": 123.1,
+     "lateral_ss": 0.2,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 114.7,
+     "total": 116.9,
+     "lateral_ss": -4.4,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 113.9,
+     "total": 116.1,
+     "lateral_ss": -5.7,
+     "example": true
+    },
+    {
+     "club": "9i",
+     "carry": 86.1,
+     "total": 87.3,
+     "lateral_ss": -3.5,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 107.9,
+     "total": 108.4,
+     "lateral_ss": 5.1,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 106.9,
+     "total": 106.9,
+     "lateral_ss": -3.5,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 109.2,
+     "total": 109.8,
+     "lateral_ss": 1.5,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 102.7,
+     "total": 106.9,
+     "lateral_ss": 1.2,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 71.3,
+     "total": 71.9,
+     "lateral_ss": 5.8,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 104.4,
+     "total": 106.3,
+     "lateral_ss": 5.0,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 99.3,
+     "total": 100.1,
+     "lateral_ss": -3.0,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 105.0,
+     "total": 105.1,
+     "lateral_ss": -0.5,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 102.2,
+     "total": 103.6,
+     "lateral_ss": 1.2,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 113.0,
+     "total": 114.7,
+     "lateral_ss": 4.3,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 108.6,
+     "total": 109.7,
+     "lateral_ss": -1.3,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 105.6,
+     "total": 104.9,
+     "lateral_ss": 5.4,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 111.9,
+     "total": 112.7,
+     "lateral_ss": 4.8,
+     "example": true
+    },
+    {
+     "club": "PW",
+     "carry": 71.2,
+     "total": 69.9,
+     "lateral_ss": 2.4,
+     "example": true
+    }
+   ]
+  },
+  "example_computed": {
+   "sg_15": {
+    "target": 15,
+    "label": "15 handicap",
+    "n_rounds": 4,
+    "estimate": true,
+    "note": "Estimated from your 18Birdies round totals and Caddie hole taps. This is not GPS shot-by-shot Strokes Gained (that needs exact start/end distance and lie on every swing). Positive = better than the benchmark player, negative = losing strokes to them.",
+    "categories": [
+     {
+      "id": "driving",
+      "name": "Driving",
+      "sg": -1.35
+     },
+     {
+      "id": "approach",
+      "name": "Approach",
+      "sg": -1.17
+     },
+     {
+      "id": "short_game",
+      "name": "Short Game",
+      "sg": -0.2
+     },
+     {
+      "id": "putting",
+      "name": "Putting",
+      "sg": -3.15
+     }
+    ],
+    "total": -6.62,
+    "other": -0.74,
+    "stats": {
+     "n": 4,
+     "score": 96.0,
+     "fir_pct": 0.375,
+     "gir_pct": 0.153,
+     "up_and_down_pct": 0.197,
+     "putts": 36.3,
+     "three_putts": 3.0,
+     "penalties": 3.8,
+     "blowups": 3.5,
+     "fir_total_pr": 14.0,
+     "gir_total_pr": 18.0,
+     "ud_total_pr": 15.25
+    },
+    "trend": {
+     "n": 4,
+     "delta": 2.0,
+     "direction": "up"
+    }
+   },
+   "opp_15": {
+    "target": 15,
+    "label": "15 handicap",
+    "n_rounds": 4,
+    "tee_side": "left",
+    "tee_counts": {
+     "left": 36,
+     "right": 17
+    },
+    "leaks": [
+     {
+      "id": "three_putts",
+      "title": "Three-putts",
+      "strokes": 1.2,
+      "stat": {
+       "you": 3.0,
+       "bench": 1.8,
+       "unit": "3-putts/round"
+      },
+      "drills": [
+       "PT01",
+       "WG01"
+      ]
+     },
+     {
+      "id": "penalties",
+      "title": "Penalties off the tee",
+      "strokes": 0.94,
+      "stat": {
+       "you": 3.8,
+       "bench": 2.45,
+       "unit": "penalties/round"
+      },
+      "drills": [
+       "D08",
+       "AS02"
+      ]
+     },
+     {
+      "id": "greens",
+      "title": "Missed greens (approach)",
+      "strokes": 0.78,
+      "stat": {
+       "you": 15,
+       "bench": 24,
+       "unit": "% greens"
+      },
+      "drills": [
+       "D30",
+       "D29"
+      ]
+     },
+     {
+      "id": "fairways",
+      "title": "Missed fairways",
+      "strokes": 0.44,
+      "stat": {
+       "you": 38,
+       "bench": 48,
+       "unit": "% fairways"
+      },
+      "drills": [
+       "D08",
+       "AS02"
+      ]
+     },
+     {
+      "id": "blowups",
+      "title": "Blow-up holes (double bogey or worse)",
+      "strokes": 0.25,
+      "stat": {
+       "you": 3.5,
+       "bench": 3.0,
+       "unit": "blow-ups/round"
+      },
+      "drills": [
+       "AS01",
+       "AS02"
+      ]
+     },
+     {
+      "id": "short_game",
+      "title": "Up-and-downs (short game)",
+      "strokes": 0.2,
+      "stat": {
+       "you": 20,
+       "bench": 21,
+       "unit": "% up & down"
+      },
+      "drills": [
+       "D24",
+       "D30"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "id": "three_putts",
+      "title": "Three-putts",
+      "strokes": 1.2,
+      "stat": {
+       "you": 3.0,
+       "bench": 1.8,
+       "unit": "3-putts/round"
+      },
+      "drills": [
+       "PT01",
+       "WG01"
+      ]
+     },
+     {
+      "id": "penalties",
+      "title": "Penalties off the tee",
+      "strokes": 0.94,
+      "stat": {
+       "you": 3.8,
+       "bench": 2.45,
+       "unit": "penalties/round"
+      },
+      "drills": [
+       "D08",
+       "AS02"
+      ]
+     }
+    ],
+    "no_leaks": false
+   },
+   "sg_10": {
+    "target": 10,
+    "label": "10 handicap",
+    "n_rounds": 4,
+    "estimate": true,
+    "note": "Estimated from your 18Birdies round totals and Caddie hole taps. This is not GPS shot-by-shot Strokes Gained (that needs exact start/end distance and lie on every swing). Positive = better than the benchmark player, negative = losing strokes to them.",
+    "categories": [
+     {
+      "id": "driving",
+      "name": "Driving",
+      "sg": -1.97
+     },
+     {
+      "id": "approach",
+      "name": "Approach",
+      "sg": -2.5
+     },
+     {
+      "id": "short_game",
+      "name": "Short Game",
+      "sg": -1.73
+     },
+     {
+      "id": "putting",
+      "name": "Putting",
+      "sg": -5.05
+     }
+    ],
+    "total": -13.12,
+    "other": -1.86,
+    "stats": {
+     "n": 4,
+     "score": 96.0,
+     "fir_pct": 0.375,
+     "gir_pct": 0.153,
+     "up_and_down_pct": 0.197,
+     "putts": 36.3,
+     "three_putts": 3.0,
+     "penalties": 3.8,
+     "blowups": 3.5,
+     "fir_total_pr": 14.0,
+     "gir_total_pr": 18.0,
+     "ud_total_pr": 15.25
+    },
+    "trend": {
+     "n": 4,
+     "delta": 2.0,
+     "direction": "up"
+    }
+   },
+   "opp_10": {
+    "target": 10,
+    "label": "10 handicap",
+    "n_rounds": 4,
+    "tee_side": "left",
+    "tee_counts": {
+     "left": 36,
+     "right": 17
+    },
+    "leaks": [
+     {
+      "id": "greens",
+      "title": "Missed greens (approach)",
+      "strokes": 1.86,
+      "stat": {
+       "you": 15,
+       "bench": 36,
+       "unit": "% greens"
+      },
+      "drills": [
+       "D30",
+       "D29"
+      ]
+     },
+     {
+      "id": "short_game",
+      "title": "Up-and-downs (short game)",
+      "strokes": 1.72,
+      "stat": {
+       "you": 20,
+       "bench": 31,
+       "unit": "% up & down"
+      },
+      "drills": [
+       "D24",
+       "D30"
+      ]
+     },
+     {
+      "id": "three_putts",
+      "title": "Three-putts",
+      "strokes": 1.56,
+      "stat": {
+       "you": 3.0,
+       "bench": 1.44,
+       "unit": "3-putts/round"
+      },
+      "drills": [
+       "PT01",
+       "WG01"
+      ]
+     },
+     {
+      "id": "penalties",
+      "title": "Penalties off the tee",
+      "strokes": 1.53,
+      "stat": {
+       "you": 3.8,
+       "bench": 1.62,
+       "unit": "penalties/round"
+      },
+      "drills": [
+       "D08",
+       "AS02"
+      ]
+     },
+     {
+      "id": "blowups",
+      "title": "Blow-up holes (double bogey or worse)",
+      "strokes": 1.0,
+      "stat": {
+       "you": 3.5,
+       "bench": 1.5,
+       "unit": "blow-ups/round"
+      },
+      "drills": [
+       "AS01",
+       "AS02"
+      ]
+     },
+     {
+      "id": "fairways",
+      "title": "Missed fairways",
+      "strokes": 0.48,
+      "stat": {
+       "you": 38,
+       "bench": 49,
+       "unit": "% fairways"
+      },
+      "drills": [
+       "D08",
+       "AS02"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "id": "greens",
+      "title": "Missed greens (approach)",
+      "strokes": 1.86,
+      "stat": {
+       "you": 15,
+       "bench": 36,
+       "unit": "% greens"
+      },
+      "drills": [
+       "D30",
+       "D29"
+      ]
+     },
+     {
+      "id": "short_game",
+      "title": "Up-and-downs (short game)",
+      "strokes": 1.72,
+      "stat": {
+       "you": 20,
+       "bench": 31,
+       "unit": "% up & down"
+      },
+      "drills": [
+       "D24",
+       "D30"
+      ]
+     }
+    ],
+    "no_leaks": false
+   },
+   "miss": {
+    "scopes": {
+     "all": {
+      "rounds": 4,
+      "tapped_rounds": 3,
+      "taps": {
+       "Good": 21,
+       "Left": 14,
+       "Right": 4,
+       "Short": 5,
+       "Blow-up": 10
+      },
+      "tap_total": 54,
+      "rows": [
+       {
+        "dir": "left",
+        "label": "Left (slice side)",
+        "tee_count": 36,
+        "green_count": 19,
+        "strokes": 5.94
+       },
+       {
+        "dir": "right",
+        "label": "Right (hook side)",
+        "tee_count": 17,
+        "green_count": 12,
+        "strokes": 3.18
+       },
+       {
+        "dir": "short",
+        "label": "Short",
+        "tee_count": 5,
+        "green_count": 22,
+        "strokes": 3.17
+       },
+       {
+        "dir": "long",
+        "label": "Long",
+        "tee_count": 0,
+        "green_count": 8,
+        "strokes": 1.0
+       }
+      ],
+      "costliest": "left",
+      "unattributed_tee_strokes": 0.0,
+      "tee_side": "left"
+     },
+     "beau_chene_magnolia": {
+      "rounds": 2,
+      "tapped_rounds": 1,
+      "taps": {
+       "Good": 7,
+       "Left": 4,
+       "Right": 2,
+       "Short": 2,
+       "Blow-up": 3
+      },
+      "tap_total": 18,
+      "rows": [
+       {
+        "dir": "left",
+        "label": "Left (slice side)",
+        "tee_count": 13,
+        "green_count": 8,
+        "strokes": 4.66
+       },
+       {
+        "dir": "right",
+        "label": "Right (hook side)",
+        "tee_count": 9,
+        "green_count": 7,
+        "strokes": 3.59
+       },
+       {
+        "dir": "short",
+        "label": "Short",
+        "tee_count": 2,
+        "green_count": 10,
+        "strokes": 3.0
+       },
+       {
+        "dir": "long",
+        "label": "Long",
+        "tee_count": 0,
+        "green_count": 4,
+        "strokes": 1.0
+       }
+      ],
+      "costliest": "left",
+      "unattributed_tee_strokes": 0.0,
+      "tee_side": null
+     },
+     "beau_chene_oak": {
+      "rounds": 2,
+      "tapped_rounds": 2,
+      "taps": {
+       "Good": 14,
+       "Left": 10,
+       "Right": 2,
+       "Short": 3,
+       "Blow-up": 7
+      },
+      "tap_total": 36,
+      "rows": [
+       {
+        "dir": "left",
+        "label": "Left (slice side)",
+        "tee_count": 23,
+        "green_count": 11,
+        "strokes": 7.2
+       },
+       {
+        "dir": "right",
+        "label": "Right (hook side)",
+        "tee_count": 8,
+        "green_count": 5,
+        "strokes": 2.8
+       },
+       {
+        "dir": "short",
+        "label": "Short",
+        "tee_count": 3,
+        "green_count": 12,
+        "strokes": 3.38
+       },
+       {
+        "dir": "long",
+        "label": "Long",
+        "tee_count": 0,
+        "green_count": 4,
+        "strokes": 1.0
+       }
+      ],
+      "costliest": "left",
+      "unattributed_tee_strokes": 0.0,
+      "tee_side": "left"
+     }
+    },
+    "mevo": {
+     "clubs": [
+      {
+       "club": "Dr",
+       "n": 14,
+       "left_n": 7,
+       "right_n": 4,
+       "center_n": 3,
+       "left_pct": 0.5,
+       "right_pct": 0.29,
+       "left_yd": 19.2,
+       "right_yd": 5.3,
+       "bias": "left"
+      },
+      {
+       "club": "3W",
+       "n": 14,
+       "left_n": 9,
+       "right_n": 3,
+       "center_n": 2,
+       "left_pct": 0.64,
+       "right_pct": 0.21,
+       "left_yd": 16.0,
+       "right_yd": 13.2,
+       "bias": "left"
+      },
+      {
+       "club": "5i",
+       "n": 14,
+       "left_n": 5,
+       "right_n": 5,
+       "center_n": 4,
+       "left_pct": 0.36,
+       "right_pct": 0.36,
+       "left_yd": 12.7,
+       "right_yd": 13.4,
+       "bias": "balanced"
+      },
+      {
+       "club": "7i",
+       "n": 14,
+       "left_n": 8,
+       "right_n": 2,
+       "center_n": 4,
+       "left_pct": 0.57,
+       "right_pct": 0.14,
+       "left_yd": 9.2,
+       "right_yd": 6.6,
+       "bias": "left"
+      },
+      {
+       "club": "9i",
+       "n": 14,
+       "left_n": 7,
+       "right_n": 4,
+       "center_n": 3,
+       "left_pct": 0.5,
+       "right_pct": 0.29,
+       "left_yd": 8.0,
+       "right_yd": 4.6,
+       "bias": "left"
+      },
+      {
+       "club": "PW",
+       "n": 14,
+       "left_n": 6,
+       "right_n": 1,
+       "center_n": 7,
+       "left_pct": 0.43,
+       "right_pct": 0.07,
+       "left_yd": 5.1,
+       "right_yd": 3.5,
+       "bias": "left"
+      }
+     ],
+     "overall": {
+      "n": 84,
+      "left_n": 42,
+      "right_n": 19,
+      "center_n": 23,
+      "left_pct": 0.5,
+      "right_pct": 0.23,
+      "left_yd": 12.0,
+      "right_yd": 8.6,
+      "bias": "left"
+     }
+    },
+    "range_vs_course_agree": true
+   },
+   "disp": {
+    "Dr": {
+     "n": 14,
+     "ellipse": {
+      "n": 14,
+      "cx": 8.5,
+      "cy": 207.9,
+      "a": 21.5,
+      "b": 17.7,
+      "theta": 1.38,
+      "method": "covariance"
+     }
+    },
+    "3W": {
+     "n": 14,
+     "ellipse": {
+      "n": 14,
+      "cx": 7.4,
+      "cy": 187.3,
+      "a": 22.5,
+      "b": 16.1,
+      "theta": -0.49,
+      "method": "covariance"
+     }
+    },
+    "5i": {
+     "n": 14,
+     "ellipse": {
+      "n": 14,
+      "cx": -0.3,
+      "cy": 156.6,
+      "a": 20.5,
+      "b": 18.5,
+      "theta": 0.28,
+      "method": "covariance"
+     }
+    },
+    "7i": {
+     "n": 14,
+     "ellipse": {
+      "n": 14,
+      "cx": 4.4,
+      "cy": 136.3,
+      "a": 14.0,
+      "b": 8.8,
+      "theta": 1.08,
+      "method": "covariance"
+     }
+    },
+    "9i": {
+     "n": 14,
+     "ellipse": {
+      "n": 14,
+      "cx": 2.6,
+      "cy": 112.1,
+      "a": 16.7,
+      "b": 9.4,
+      "theta": 1.3,
+      "method": "covariance"
+     }
+    },
+    "PW": {
+     "n": 14,
+     "ellipse": {
+      "n": 14,
+      "cx": 2.0,
+      "cy": 101.4,
+      "a": 19.9,
+      "b": 4.7,
+      "theta": -1.53,
+      "method": "covariance"
+     }
+    }
+   },
+   "dist_0": {
+    "buffer_pct": 0,
+    "clubs": [
+     {
+      "club": "Dr",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 210.4,
+      "total": 227.9,
+      "carry_raw": 210.4,
+      "total_raw": 227.9,
+      "left_yd": 17.7,
+      "right_yd": 4.0,
+      "left_pct": 0.38,
+      "right_pct": 0.38,
+      "low_sample": false
+     },
+     {
+      "club": "3W",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 189.3,
+      "total": 201.4,
+      "carry_raw": 189.3,
+      "total_raw": 201.4,
+      "left_yd": 13.5,
+      "right_yd": 13.5,
+      "left_pct": 0.63,
+      "right_pct": 0.25,
+      "low_sample": false
+     },
+     {
+      "club": "5i",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 159.8,
+      "total": 167.1,
+      "carry_raw": 159.8,
+      "total_raw": 167.1,
+      "left_yd": 14.6,
+      "right_yd": 4.9,
+      "left_pct": 0.38,
+      "right_pct": 0.13,
+      "low_sample": false
+     },
+     {
+      "club": "7i",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 138.0,
+      "total": 141.7,
+      "carry_raw": 138.0,
+      "total_raw": 141.7,
+      "left_yd": 10.7,
+      "right_yd": 8.4,
+      "left_pct": 0.5,
+      "right_pct": 0.13,
+      "low_sample": false
+     },
+     {
+      "club": "9i",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 115.3,
+      "total": 117.7,
+      "carry_raw": 115.3,
+      "total_raw": 117.7,
+      "left_yd": 7.5,
+      "right_yd": 4.9,
+      "left_pct": 0.5,
+      "right_pct": 0.38,
+      "low_sample": false
+     },
+     {
+      "club": "PW",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 105.4,
+      "total": 106.5,
+      "carry_raw": 105.4,
+      "total_raw": 106.5,
+      "left_yd": 5.2,
+      "right_yd": 3.5,
+      "left_pct": 0.38,
+      "right_pct": 0.13,
+      "low_sample": false
+     }
+    ]
+   },
+   "dist_buf": {
+    "buffer_pct": -4,
+    "clubs": [
+     {
+      "club": "Dr",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 201.9,
+      "total": 218.7,
+      "carry_raw": 210.4,
+      "total_raw": 227.9,
+      "left_yd": 17.7,
+      "right_yd": 4.0,
+      "left_pct": 0.38,
+      "right_pct": 0.38,
+      "low_sample": false
+     },
+     {
+      "club": "3W",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 181.7,
+      "total": 193.4,
+      "carry_raw": 189.3,
+      "total_raw": 201.4,
+      "left_yd": 13.5,
+      "right_yd": 13.5,
+      "left_pct": 0.63,
+      "right_pct": 0.25,
+      "low_sample": false
+     },
+     {
+      "club": "5i",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 153.4,
+      "total": 160.4,
+      "carry_raw": 159.8,
+      "total_raw": 167.1,
+      "left_yd": 14.6,
+      "right_yd": 4.9,
+      "left_pct": 0.38,
+      "right_pct": 0.13,
+      "low_sample": false
+     },
+     {
+      "club": "7i",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 132.5,
+      "total": 136.1,
+      "carry_raw": 138.0,
+      "total_raw": 141.7,
+      "left_yd": 10.7,
+      "right_yd": 8.4,
+      "left_pct": 0.5,
+      "right_pct": 0.13,
+      "low_sample": false
+     },
+     {
+      "club": "9i",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 110.7,
+      "total": 113.0,
+      "carry_raw": 115.3,
+      "total_raw": 117.7,
+      "left_yd": 7.5,
+      "right_yd": 4.9,
+      "left_pct": 0.5,
+      "right_pct": 0.38,
+      "low_sample": false
+     },
+     {
+      "club": "PW",
+      "n": 14,
+      "n_used": 8,
+      "method": "trimmed",
+      "carry": 101.2,
+      "total": 102.2,
+      "carry_raw": 105.4,
+      "total_raw": 106.5,
+      "left_yd": 5.2,
+      "right_yd": 3.5,
+      "left_pct": 0.38,
+      "right_pct": 0.13,
+      "low_sample": false
+     }
+    ]
+   }
+  },
+  "schema": {
+   "round": "id,date,course_id,holes,par,score,fir_hit,fir_total,penalties,gir_hit,gir_total,up_and_down_hit,up_and_down_total,putts,three_putts,blowups?,fir_miss{left,right}?,gir_miss{left,right,short,long}?",
+   "tap": "rid,course_id,hole,tap(Good|Left|Right|Short|Blow-up)",
+   "shot": "club,carry,total?,lateral_ss? (+ = LEFT / slice side for Thad, - = RIGHT / hook side)"
+  }
+ },
+ "back_protocol": {
+  "day_plan": {
+   "0": "Stop all swinging and band work today. I've logged your tilt setting and the last three days of training.",
+   "1": "Walking and gentle Golf Forever mobility only.",
+   "2": "Walking and gentle Golf Forever mobility only.",
+   "3": "Putting and chipping.",
+   "4": "Twenty waist-high wedges from your pre-Nov 28 setup.",
+   "5": "Thirty three-quarter swings, 9-iron and wedge. Only watch smash factor.",
+   "6": "Thirty to forty 7-irons at about 80 percent.",
+   "7": "Review day. Tell me honestly how it feels."
+  },
+  "red_flag_text": "Stop and see a clinician: pain traveling down your leg, a leg or foot that's numb, tingly or weak, pain that wakes you at night, pain after a fall or a sharp event, or not clearly better by Day 7.",
+  "disclaimer": "General guidance, not medical advice.",
+  "red_flags": [
+   "Pain traveling down a leg",
+   "Numbness, tingling or weakness in a leg or foot",
+   "Pain that wakes you at night",
+   "Pain after a fall or sharp event",
+   "Not clearly better by Day 7"
+  ]
+ }
+}

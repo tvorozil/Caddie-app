@@ -1,0 +1,218 @@
+/* Caddie Insights engine (browser + node). Line-for-line port of caddie/insights.py; constants come from the data bundle
+   (config/insights_benchmarks.json). smoke_test/js_parity.js checks that both engines give the same numbers.
+   LEFT-HANDED: lateral_ss > 0 = slice side = LEFT; < 0 = hook side = RIGHT. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory(); else root.CaddieInsights = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+"use strict";
+const TAP_KINDS = ["Good","Left","Right","Short","Blow-up"];
+const CLUB_ORDER = ["Dr","2W","3W","4W","5W","7W","2H","3H","4H","5H","6H","1i","2i","3i","4i","5i","6i","7i","8i","9i","PW","GW","SW","LW"];
+const SIDE_LABEL = {left:"Left (slice side)", right:"Right (hook side)", short:"Short", long:"Long"};
+const DIRS = ["left","right","short","long"];
+const clubIdx = c => { const i = CLUB_ORDER.indexOf(c); return i < 0 ? 99 : i; };
+const rnd = (x, n) => { const m = Math.pow(10, n); return Math.round(x * m) / m; };
+const r1 = x => x == null ? null : rnd(x, 1), r2 = x => x == null ? null : rnd(x, 2);
+const nz = (v, d = 0) => v == null ? d : v;
+const sum = xs => xs.reduce((a, b) => a + b, 0);
+const mean = xs => xs.length ? sum(xs) / xs.length : null;
+const median = xs => { const s = xs.slice().sort((a, b) => a - b), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const benchFor = (bm, t) => { const b = bm.targets[String(Math.trunc(t))]; if (!b) throw new Error("target must be 15 or 10"); return b; };
+
+function normalizeRound(r) {
+  const holes = Math.trunc(r.holes || 18);
+  const o = {id: r.id ?? null, date: r.date ?? null, course_id: r.course_id ?? null, holes, par: Math.trunc(r.par || (holes === 18 ? 72 : holes * 4)),
+    score: r.score ?? null, fir_hit: nz(r.fir_hit), fir_total: nz(r.fir_total), penalties: nz(r.penalties),
+    gir_hit: nz(r.gir_hit), gir_total: r.gir_total != null ? r.gir_total : holes,
+    up_and_down_hit: nz(r.up_and_down_hit), up_and_down_total: nz(r.up_and_down_total),
+    putts: nz(r.putts), three_putts: nz(r.three_putts), blowups: r.blowups ?? null,
+    fir_miss: {left: null, right: null}, gir_miss: {left: null, right: null, short: null, long: null}, example: !!r.example, source: r.source ?? null};
+  for (const k of ["left","right"]) o.fir_miss[k] = (r.fir_miss || {})[k] ?? null;
+  for (const k of DIRS) o.gir_miss[k] = (r.gir_miss || {})[k] ?? null;
+  return o;
+}
+function validateRound(r0) {
+  const r = normalizeRound(r0), p = [];
+  if (r.score == null || !(r.score >= 40 && r.score <= 200)) p.push("score must be 40-200");
+  if (r.fir_hit > r.fir_total) p.push("fairways hit can't exceed fairways in play");
+  if (r.gir_hit > r.gir_total) p.push("greens hit can't exceed greens");
+  if (r.up_and_down_hit > r.up_and_down_total) p.push("up-and-downs made can't exceed attempts");
+  if (r.up_and_down_total > r.gir_total - r.gir_hit) p.push("up-and-down attempts can't exceed greens missed");
+  if (r.score != null && r.putts > r.score) p.push("putts can't exceed score");
+  if (r.three_putts > r.holes || r.three_putts * 3 > r.putts) p.push("three-putts don't fit the putt total");
+  if (sum(Object.values(r.fir_miss).filter(v => v)) > r.fir_total - r.fir_hit) p.push("fairway-miss directions exceed fairways missed");
+  if (sum(Object.values(r.gir_miss).filter(v => v)) > r.gir_total - r.gir_hit) p.push("green-miss directions exceed greens missed");
+  if (r.blowups != null && r.blowups > r.holes) p.push("blow-ups can't exceed holes");
+  return p;
+}
+const per18 = (r, k) => r[k] * 18.0 / r.holes;
+
+function roundSG(r, bench, vals) {
+  const h = r.holes / 18.0, penGap = bench.penalties_per_round * h - r.penalties, share = vals.tee_penalty_share;
+  const firRate = r.fir_total ? r.fir_hit / r.fir_total : null, girRate = r.gir_total ? r.gir_hit / r.gir_total : null,
+        udRate = r.up_and_down_total ? r.up_and_down_hit / r.up_and_down_total : null;
+  const sg = {
+    driving: (firRate != null ? (firRate - bench.fir_pct) * r.fir_total * vals.fir_miss_strokes : 0) + penGap * share * vals.penalty_stroke,
+    approach: (girRate != null ? (girRate - bench.gir_pct) * r.gir_total * vals.gir_miss_strokes : 0) + penGap * (1 - share) * vals.penalty_stroke,
+    short_game: udRate != null ? (udRate - bench.up_and_down_pct) * r.up_and_down_total * vals.up_and_down_fail_strokes : 0,
+    putting: bench.putts_per_round * h - r.putts};
+  return [sg, r.score != null ? (r.par + bench.over_par * h) - r.score : null];
+}
+function avgStats(rs) {
+  const n = rs.length, scored = rs.filter(r => r.score != null);
+  const firT = sum(rs.map(r => r.fir_total)), girT = sum(rs.map(r => r.gir_total)), udT = sum(rs.map(r => r.up_and_down_total));
+  const bl = rs.filter(r => r.blowups != null).map(r => per18(r, "blowups"));
+  return {n, score: scored.length ? r1(mean(scored.map(r => r.score * 18.0 / r.holes))) : null,
+    fir_pct: firT ? rnd(sum(rs.map(r => r.fir_hit)) / firT, 3) : null, gir_pct: girT ? rnd(sum(rs.map(r => r.gir_hit)) / girT, 3) : null,
+    up_and_down_pct: udT ? rnd(sum(rs.map(r => r.up_and_down_hit)) / udT, 3) : null,
+    putts: r1(mean(rs.map(r => per18(r, "putts")))), three_putts: r1(mean(rs.map(r => per18(r, "three_putts")))),
+    penalties: r1(mean(rs.map(r => per18(r, "penalties")))), blowups: bl.length ? r1(mean(bl)) : null,
+    fir_total_pr: mean(rs.map(r => r.fir_total)), gir_total_pr: mean(rs.map(r => r.gir_total)), ud_total_pr: mean(rs.map(r => r.up_and_down_total))};
+}
+function scoreTrend(rs, bm) {
+  let sc = rs.filter(r => r.score != null);
+  if (sc.length && sc.every(r => r.date)) sc = sc.slice().sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  const vals = sc.map(r => r.score * 18.0 / r.holes), n = vals.length;
+  if (n < 2) return {n, delta: null, direction: "flat"};
+  const k = Math.floor(n / 2), delta = mean(vals.slice(0, k)) - mean(vals.slice(k)), m = bm.thresholds.trend_min_strokes;
+  return {n, delta: r1(Math.abs(delta)), direction: delta >= m ? "improving" : delta <= -m ? "up" : "flat"};
+}
+function dispersionEllipse(points, sigma, minCov) {
+  sigma = sigma ?? 1.5; minCov = minCov ?? 4;
+  const n = points.length; if (n < 2) return null;
+  const mx = mean(points.map(p => p[0])), my = mean(points.map(p => p[1]));
+  const sxx = sum(points.map(p => (p[0] - mx) ** 2)) / (n - 1), syy = sum(points.map(p => (p[1] - my) ** 2)) / (n - 1), sxy = sum(points.map(p => (p[0] - mx) * (p[1] - my))) / (n - 1);
+  let a, b, theta, method;
+  if (n >= minCov) { const half = Math.sqrt(Math.max(0, (sxx - syy) ** 2 / 4 + sxy ** 2)), l1 = (sxx + syy) / 2 + half, l2 = (sxx + syy) / 2 - half;
+    a = sigma * Math.sqrt(Math.max(l1, 0)); b = sigma * Math.sqrt(Math.max(l2, 0)); theta = 0.5 * Math.atan2(2 * sxy, sxx - syy); method = "covariance"; }
+  else { a = sigma * Math.sqrt(sxx); b = sigma * Math.sqrt(syy); theta = 0; method = "axis"; }
+  return {n, cx: r1(mx), cy: r1(my), a: r1(a), b: r1(b), theta: r2(theta), method};
+}
+function dispersion(shots, bm, clubs) {
+  const th = bm.thresholds, by = {}, out = {};
+  for (const s of shots) if (s.club && s.carry && s.lateral_ss != null && !s.calibration) (by[s.club] = by[s.club] || []).push([s.lateral_ss, s.carry]);
+  for (const c of Object.keys(by).sort((a, b) => (clubIdx(a) - clubIdx(b)) || (a < b ? -1 : a > b ? 1 : 0))) {
+    if (clubs && !clubs.includes(c)) continue;
+    out[c] = {n: by[c].length, ellipse: dispersionEllipse(by[c], th.ellipse_sigma, th.ellipse_min_points_cov)};
+  }
+  return out;
+}
+function strokesGained(rounds, target, bm) {
+  const bench = benchFor(bm, target), vals = bm.values, rs = rounds.map(normalizeRound);
+  const names = [["driving","Driving"],["approach","Approach"],["short_game","Short Game"],["putting","Putting"]];
+  const out = {target: Math.trunc(target), label: bench.label, n_rounds: rs.length, estimate: true, note: bm.estimate_note, categories: [], total: null, other: null, stats: null};
+  if (!rs.length) { out.categories = names.map(([id, name]) => ({id, name, sg: null})); return out; }
+  const acc = {driving: [], approach: [], short_game: [], putting: []}, tots = [];
+  for (const r of rs) { const [sg, t] = roundSG(r, bench, vals); for (const k in acc) acc[k].push(sg[k]); if (t != null) tots.push(t); }
+  out.categories = names.map(([id, name]) => ({id, name, sg: r2(mean(acc[id]))}));
+  const s4 = sum(names.map(([id]) => mean(acc[id])));
+  if (tots.length && tots.length === rs.length) { out.total = r2(mean(tots)); out.other = r2(mean(tots) - s4); }
+  out.stats = avgStats(rs);
+  out.trend = scoreTrend(rs, bm);
+  return out;
+}
+function teeDirectionCounts(rounds, taps) {
+  const rs = rounds.map(normalizeRound);
+  return [taps.filter(t => t.tap === "Left").length + sum(rs.map(r => r.fir_miss.left || 0)),
+          taps.filter(t => t.tap === "Right").length + sum(rs.map(r => r.fir_miss.right || 0))];
+}
+function dominantSide(L, R, bm) {
+  const th = bm.thresholds, tot = L + R;
+  if (tot < th.dominant_side_min_misses) return null;
+  if (L / tot >= th.dominant_side_share) return "left";
+  if (R / tot >= th.dominant_side_share) return "right";
+  return null;
+}
+const drillsFor = (id, side, bm) => { const m = bm.leak_drills[id]; return (side && m[side] ? m[side] : m.default).slice(); };
+function topOpportunities(rounds, taps, target, bm) {
+  const bench = benchFor(bm, target), vals = bm.values, th = bm.thresholds, rs = rounds.map(normalizeRound);
+  const [L, R] = teeDirectionCounts(rs, taps), side = dominantSide(L, R, bm);
+  const out = {target: Math.trunc(target), label: bench.label, n_rounds: rs.length, tee_side: side, tee_counts: {left: L, right: R}, leaks: [], top: [], no_leaks: false};
+  if (!rs.length) return out;
+  const a = avgStats(rs);
+  if (a.blowups == null && taps.length >= th.min_taps_for_blowup_rate) { a.blowups = rnd(taps.filter(t => t.tap === "Blow-up").length / taps.length * 18, 2); out.blowups_from_taps = true; }
+  const leaks = [];
+  const add = (id, strokes, stat) => leaks.push({id, title: bm.leaks[id].title, strokes: r2(Math.max(0, strokes)), stat, drills: drillsFor(id, (id === "penalties" || id === "fairways") ? side : null, bm)});
+  const penPr = a.penalties != null ? a.penalties : 0;
+  add("penalties", (penPr - bench.penalties_per_round) * vals.tee_penalty_share * vals.penalty_stroke, {you: penPr, bench: bench.penalties_per_round, unit: "penalties/round"});
+  if (a.fir_pct != null) add("fairways", (bench.fir_pct - a.fir_pct) * a.fir_total_pr * vals.fir_miss_strokes, {you: Math.round(a.fir_pct * 100), bench: Math.round(bench.fir_pct * 100), unit: "% fairways"});
+  if (a.gir_pct != null) add("greens", (bench.gir_pct - a.gir_pct) * a.gir_total_pr * vals.gir_miss_strokes, {you: Math.round(a.gir_pct * 100), bench: Math.round(bench.gir_pct * 100), unit: "% greens"});
+  if (a.up_and_down_pct != null) add("short_game", (bench.up_and_down_pct - a.up_and_down_pct) * a.ud_total_pr * vals.up_and_down_fail_strokes, {you: Math.round(a.up_and_down_pct * 100), bench: Math.round(bench.up_and_down_pct * 100), unit: "% up & down"});
+  add("three_putts", (a.three_putts - bench.three_putts_per_round) * vals.three_putt_strokes, {you: a.three_putts, bench: bench.three_putts_per_round, unit: "3-putts/round"});
+  if (a.blowups != null) add("blowups", (a.blowups - bench.blowups_per_round) * vals.blowup_extra_strokes * vals.blowup_overlap_discount, {you: a.blowups, bench: bench.blowups_per_round, unit: "blow-ups/round"});
+  const order = Object.keys(bm.leaks);
+  leaks.sort((x, y) => (y.strokes - x.strokes) || (order.indexOf(x.id) - order.indexOf(y.id)));
+  out.leaks = leaks; out.top = leaks.filter(x => x.strokes >= th.min_leak_strokes).slice(0, th.top_n); out.no_leaks = !out.top.length;
+  return out;
+}
+const sideOfLateral = (v, dz = 3) => v == null ? null : v > dz ? "left" : v < -dz ? "right" : "center";
+function smartDistances(shots, bufferPct, bm) {
+  const sd = bm.smart_distance, dz = bm.thresholds.dead_zone_yd, by = {};
+  for (const s of shots) if (s.club && s.carry && s.carry > 0 && !s.calibration) (by[s.club] = by[s.club] || []).push(s);
+  const f = 1 + bufferPct / 100.0, rows = [];
+  for (const club of Object.keys(by).sort((a, b) => (clubIdx(a) - clubIdx(b)) || (a < b ? -1 : a > b ? 1 : 0))) {
+    const ss = by[club].slice().sort((a, b) => a.carry - b.carry), n = ss.length;
+    let kept, method;
+    if (n >= sd.min_n_for_trim) { const k = Math.floor((sd.trim_pct * n + 99) / 100); kept = ss.slice(k, n - k); method = "trimmed"; } else { kept = ss; method = "median"; }
+    const carry = method === "trimmed" ? mean(kept.map(s => s.carry)) : median(kept.map(s => s.carry));
+    const tots = kept.filter(s => s.total).map(s => s.total);
+    const total = tots.length ? (method === "trimmed" ? mean(tots) : median(tots)) : null;
+    const lat = kept.filter(s => s.lateral_ss != null).map(s => s.lateral_ss);
+    const left = lat.filter(v => v > dz), right = lat.filter(v => v < -dz).map(v => -v);
+    rows.push({club, n, n_used: kept.length, method, carry: r1(carry * f), total: total != null ? r1(total * f) : null,
+      carry_raw: r1(carry), total_raw: total != null ? r1(total) : null,
+      left_yd: left.length ? r1(mean(left)) : null, right_yd: right.length ? r1(mean(right)) : null,
+      left_pct: lat.length ? rnd(left.length / lat.length, 2) : null, right_pct: lat.length ? rnd(right.length / lat.length, 2) : null, low_sample: n < sd.min_n_for_trim});
+  }
+  return {buffer_pct: bufferPct, clubs: rows};
+}
+function mevoLean(shots, bm) {
+  const dz = bm.thresholds.dead_zone_yd, lean = bm.thresholds.lean_share, by = {}, all = [];
+  for (const s of shots) if (s.club && s.lateral_ss != null && !s.calibration) { (by[s.club] = by[s.club] || []).push(s.lateral_ss); all.push(s.lateral_ss); }
+  const summ = vs => { const n = vs.length, left = vs.filter(v => v > dz), right = vs.filter(v => v < -dz).map(v => -v), net = (left.length - right.length) / n;
+    return {n, left_n: left.length, right_n: right.length, center_n: n - left.length - right.length, left_pct: rnd(left.length / n, 2), right_pct: rnd(right.length / n, 2),
+      left_yd: left.length ? r1(mean(left)) : null, right_yd: right.length ? r1(mean(right)) : null, bias: net >= lean ? "left" : net <= -lean ? "right" : "balanced"}; };
+  const clubs = Object.keys(by).sort((a, b) => (clubIdx(a) - clubIdx(b)) || (a < b ? -1 : a > b ? 1 : 0)).map(c => Object.assign({club: c}, summ(by[c])));
+  return {clubs, overall: all.length ? summ(all) : null};
+}
+function scopeRows(rs, ts, bm) {
+  const v = bm.values, nr = rs.length, rids = Array.from(new Set(ts.map(t => String(t.rid)))), nt = rids.length;
+  const counts = {}; TAP_KINDS.forEach(k => counts[k] = 0); ts.forEach(t => { if (t.tap in counts) counts[t.tap]++; });
+  const [L, R] = teeDirectionCounts(rs, ts);
+  let firMissed = 0, penTee = 0;
+  if (nr) { firMissed = mean(rs.map(r => Math.max(0, r.fir_total - r.fir_hit))); penTee = mean(rs.map(r => per18(r, "penalties"))) * v.tee_penalty_share; }
+  else if (nt) { firMissed = (counts.Left + counts.Right) / nt; }
+  const pool = firMissed * v.fir_miss_strokes + penTee * v.penalty_stroke, shareL = (L + R) ? L / (L + R) : null;
+  const tee = {left: shareL != null ? pool * shareL : 0, right: shareL != null ? pool * (1 - shareL) : 0, short: nt ? counts.Short / nt * v.short_tee_miss_strokes : 0, long: 0};
+  const gm = {}; DIRS.forEach(d => gm[d] = nr ? sum(rs.map(r => r.gir_miss[d] || 0)) / nr : 0);
+  const teeCount = {left: L, right: R, short: counts.Short, long: 0};
+  const rows = DIRS.map(d => ({dir: d, label: SIDE_LABEL[d], tee_count: teeCount[d], green_count: sum(rs.map(r => r.gir_miss[d] || 0)), strokes: r2(tee[d] + gm[d] * v.gir_miss_strokes)}));
+  let best = rows[0]; for (const x of rows) if (x.strokes > best.strokes) best = x;
+  return {rounds: nr, tapped_rounds: nt, taps: counts, tap_total: sum(Object.values(counts)), rows, costliest: best.strokes > 0 ? best.dir : null,
+    unattributed_tee_strokes: (shareL == null && pool > 0) ? r2(pool) : 0.0, tee_side: dominantSide(L, R, bm)};
+}
+function missPatterns(rounds, taps, shots, bm, courses) {
+  courses = courses || ["beau_chene_magnolia", "beau_chene_oak"];
+  const rs = rounds.map(normalizeRound), scopes = {all: scopeRows(rs, taps, bm)};
+  for (const c of courses) scopes[c] = scopeRows(rs.filter(r => r.course_id === c), taps.filter(t => t.course_id === c), bm);
+  const mv = mevoLean(shots, bm), teeSide = scopes.all.tee_side, mvSide = mv.overall ? mv.overall.bias : null;
+  return {scopes, mevo: mv, range_vs_course_agree: (teeSide && (mvSide === "left" || mvSide === "right")) ? teeSide === mvSide : null};
+}
+function computeAll(rounds, taps, shots, target, bufferPct, bm) {
+  return {opportunities: topOpportunities(rounds, taps, target, bm), strokes_gained: strokesGained(rounds, target, bm),
+    miss_patterns: missPatterns(rounds, taps, shots, bm), smart_distances: smartDistances(shots, bufferPct, bm)};
+}
+function normClub(s) {
+  const k = String(s || "").toLowerCase().replace(/[\s\-_.]/g, "");
+  let m;
+  if (/^(dr|driver|1w|d)$/.test(k)) return "Dr";
+  if ((m = k.match(/^([2-7])(w|wood)$/))) return m[1] + "W";
+  if ((m = k.match(/^([2-6])(h|hy|hybrid|rescue)$/))) return m[1] + "H";
+  if ((m = k.match(/^([1-9])(i|iron)?$/))) return m[1] + "i";
+  if (/^(pw|pitchingwedge|p)$/.test(k)) return "PW";
+  if (/^(gw|aw|gapwedge|approachwedge)$/.test(k)) return "GW";
+  if (/^(sw|sandwedge)$/.test(k)) return "SW";
+  if (/^(lw|lobwedge)$/.test(k)) return "LW";
+  return null;
+}
+return {TAP_KINDS, CLUB_ORDER, SIDE_LABEL, DIRS, normalizeRound, validateRound, strokesGained, scoreTrend, dispersionEllipse, dispersion, topOpportunities, smartDistances, mevoLean, missPatterns, computeAll, sideOfLateral, normClub, avgStats, dominantSide};
+});
