@@ -1,6 +1,6 @@
-// Caddie v1 service worker: cache the app shell, stale-while-revalidate for everything same-origin.
-const CACHE = "caddie-v1-7";
-const SHELL = ["./", "./index.html", "./app.css?v=5", "./insights.js?v=5", "./app.js?v=5", "./data/caddie_data.json?v=5", "./manifest.webmanifest",
+// Caddie service worker (v3 UI): cache the app shell, stale-while-revalidate for everything same-origin. All paths relative (GitHub Pages /Caddie-app/).
+const CACHE = "caddie-v3-1";
+const SHELL = ["./", "./index.html", "./app.css?v=6", "./insights.js?v=6", "./app.js?v=6", "./data/caddie_data.json?v=6", "./manifest.webmanifest",
   "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
