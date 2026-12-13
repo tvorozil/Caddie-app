@@ -36,62 +36,58 @@ const calDay = s => D.calendar.onboarding.find(o => o.date === s);
 const FIRST = () => D.day_one, LAST = () => D.calendar.onboarding[D.calendar.onboarding.length-1].date;
 const course = () => D.courses[S.course];
 
-/* ---------- back protocol (JS port of caddie/back_protocol.py daily(); preview only) ---------- */
-function protoReplay(upTo){
-  let st = {mode:"NORMAL", day:null, last:null, prev:null, green_run:0, flare:[]};
-  const dates = Object.keys(S.checkins).filter(d => d <= upTo && S.checkins[d].back).sort();
-  for (const d of dates){
-    const tap = S.checkins[d].back, prev = st.last; st.prev = prev; st.last = tap;
-    if (st.mode === "CLINICIAN") continue;
-    if (st.mode === "NORMAL"){
-      if (tap === "red" || (tap === "yellow" && prev === "yellow")){ st.mode="PROTOCOL"; st.day=0; st.green_run=0; st.flare.push(d); st.reason = tap==="red" ? "red back tap" : "two yellow back taps in a row"; }
-      else st.green_run = tap==="green" ? st.green_run+1 : 0;
-    } else {
-      const dd = st.day;
-      if (tap === "red" && dd >= 1) st.day = 1;
-      else if (dd === 2 && !(tap === "green" || (prev && RANK[tap] < RANK[prev]))) st.day = 2;
-      else if (dd === 6) st.day = 7;
-      else if (dd === 7){ if (tap === "green"){ st.mode="NORMAL"; st.day=null; st.green_run=1; st.cleared=d; } else st.mode="CLINICIAN"; }
-      else st.day = dd + 1;
-    }
-  }
-  return st;
-}
+/* ---------- morning check-in (v4: Energy + Motivation only) ---------- */
+const CI_KEYS = ["energy","motivation"];
 function verdict(date){
-  const ci = S.checkins[date], st = protoReplay(date), bp = D.back_protocol;
-  if (st.mode === "CLINICIAN") return {tone:"r", title:"Stop and see a clinician", body:bp.red_flag_text, st, swing:false};
-  if (st.mode === "PROTOCOL") return {tone:"r", title:`Back Protocol · Day ${st.day}`, body:bp.day_plan[st.day], st, swing: st.day>=4 && !!ci,
-    extra: ci ? "" : "Protocol is running. Tap your back feel to log today's step."};
-  if (!ci || !ci.back) return {tone:"n", title:"Three quick taps", body:"Back feel, energy, motivation. Green means go. I'll build the day from there.", st};
-  if (!ci.energy || !ci.motivation) return {tone:"n", title:"Two more taps", body:`Back is ${ci.back}. Tap energy and motivation to finish the check-in.`, st};
-  const worst = ["back","energy","motivation"].map(k => ci[k]).reduce((a,b)=> RANK[b]>RANK[a]?b:a, "green");
-  if (worst === "green") return {tone:"g", title:"All Green", body:"Back, energy and head are all good. Run today's plan as written. Easy tempo, let the club do the work.", st, swing:true};
-  const bits = [];
-  if (ci.back === "yellow") bits.push("Back is yellow: mobility only, no bands. One more yellow tomorrow starts the Back Protocol.");
-  if (ci.energy !== "green") bits.push(ci.energy==="red" ? "Energy is red: make it a short, light day." : "Energy is yellow: keep the session short and easy.");
-  if (ci.motivation !== "green") bits.push(ci.motivation==="red" ? "Motivation is red: a 10-minute putting or mobility day still keeps the streak." : "Motivation is yellow: just start with the 5 check shots, then decide.");
-  return {tone:"y", title:"Caution", body:bits.join(" "), st, swing: ci.back==="green"};
+  const ci = S.checkins[date] || {}, n = CI_KEYS.filter(k => ci[k]).length;
+  if (!n) return {tone:"n", title:"Two quick taps", body:""};
+  if (n < 2) return {tone:"n", title:"One more tap", body:""};
+  const worst = CI_KEYS.map(k => ci[k]).reduce((a,b)=> RANK[b]>RANK[a]?b:a, "green");
+  if (worst === "green") return {tone:"g", title:"All Green", body:"Run today's plan as written."};
+  if (worst === "red") return {tone:"r", title:"Short & light", body: ci.energy==="red" ? "Low tank: 10 minutes of putting keeps the streak." : "Start the first drill block, then decide."};
+  return {tone:"y", title:"Easy tempo", body: ci.energy!=="green" ? "Keep it short and smooth today." : "Hit the 5 check shots, then decide."};
 }
-const streak = date => { let n=0, d=date; while (S.checkins[date] && S.checkins[d] && S.checkins[d].back) { n++; d = addD(d,-1); } return n; };
+const ciDone = c => !!(c && c.energy && c.motivation);
+const streak = date => { let n=0, d=date; while (ciDone(S.checkins[d])) { n++; d = addD(d,-1); } return n; };
 
 /* ---------- drills ---------- */
-const EXTRA = {
- AS01:{reps:"5 check shots, then your drill block", lefty:[
-   "Lay stick #1 on the target line, just outside the ball (the far side of the ball from you). Lefty: the target is out to your RIGHT.",
-   "Lay stick #2 parallel along your toe line, between you and the ball.",
-   "Lay stick #3 perpendicular, pointing at the ball position: 7-iron = center of stance; driver = just inside your RIGHT (lead) heel.",
-   "Hit the 5 check shots from this station before the drill block.",
-   "Hold the finish: balanced on your RIGHT (lead) foot, LEFT heel up, belt buckle to the target."],
-   why:"At a 23, a lot of the big numbers start before the swing: aim and ball position drift, then the club has to rescue it. A repeatable setup removes a whole category of 'where did that go' holes, which is exactly the Phase 1 job: fewer blow-ups."},
- WG01:{reps:"6 putts: 2 uphill, 2 downhill, 2 sidehill", why:"Reading greens by eye and checking it builds the feel for slope. Practice green only. Never use the Green Reader in a posted or competitive round (Rule 4.3a). Three-putts are a big Phase 2 lever; this starts the calibration early."}
+const WHY = {
+ SETUP:"Most of your blow-up holes start before the swing: aim and ball position drift. This 60-second station takes that whole miss off the table.",
+ F01:"Casting dumps your lag early, so your irons come in weak and thin. Holding the angle adds compression and yards without swinging harder.",
+ F02:"Flipping adds loft and drops your low point behind the ball, the root of fat and thin irons. Hands ahead means more greens hit.",
+ F03:"An out-to-in path is the engine of your left-side slice, the miss behind your penalty strokes. Shallowing it straightens your start lines.",
+ F04:"An open face at impact is the #1 cause of your left-side slice, and the slice drives your penalty strokes. Owning the face turns doubles into bogeys.",
+ F05:"Over-fixing the slice can shut the face and hook it right. This keeps the fix from turning into a two-way miss.",
+ F06:"Hitting down on driver costs you carry and adds spin that curves the ball more. A level-to-up strike is free yards and a straighter tee ball.",
+ F07:"Standing up through impact pushes the club out and opens the face: thin shots and blocks. Holding posture makes your strike repeatable.",
+ F08:"Leaning toward the target at the top forces a steep, weak downswing. A centered pivot fixes your low point and is easier on your back.",
+ F09:"Mistimed side bend swings you between slices and hooks. Blending it gives you one predictable ball flight.",
+ F10:"Sliding off the ball moves your low point around: the fat-and-thin lottery. A centered turn makes contact predictable.",
+ F11:"Speed from the ground up, not the arms, adds distance safely. Ten more yards off the tee means one club less into every green.",
+ F12:"Fat and thin irons start a lot of your doubles. Moving your low point in front of the ball is the fastest route to more greens.",
+ PUTT_READ:"Three-putts are your next big lever. Calibrating your eye on the practice green builds a read you can trust on the course.",
+ PUTT_PACE:"Most three-putts start with lag pace. Getting first putts inside 3 feet saves you 2 or 3 strokes a round.",
+ PUTT_START:"Short putts miss on start line. Eyes over the ball and square shoulders stop the 4-footers from lipping out."
 };
-const repsFor = d => (EXTRA[d.id]?.reps) || (d.back_safety?.note ? `Per session plan · ${d.back_safety.note}` : "Per session plan");
-function stepsFor(d){
-  if (EXTRA[d.id]?.lefty) return EXTRA[d.id].lefty;
-  let p = d.steps_summary.split(/;\s+/); if (p.length < 2) p = d.steps_summary.split(/\.\s+(?=[A-Z])/);
-  return p.map(x => x.replace(/\.$/,"") + ".");
+const WHY_ID = {AS02:"Your miss is the left-side slice. A gate proves the face started the ball on line: instant feedback on every swing.",
+  AS03:"A rail keeps your path from cutting across the ball, the root of your slice, without overcorrecting into a hook."};
+const whyFor = d => WHY_ID[d.id] || WHY[d.fault_id] || "Phase 1 is about fewer blow-up holes. This drill takes one common cause off the table.";
+const MICRO = {
+ AS01:["Stick on the target line, just outside the ball","Second stick along your toes","Third stick at the ball: 7-iron center, driver inside your right heel"],
+ AS02:["Two sticks upright ~10 ft ahead, one ball-flight wide","75–80% swings: start every ball through the gate","Switch targets every shot"],
+ AS03:["Rail stick just outside the ball, parallel to your line","Swing from the inside and miss the rail","Pair it with D11 if the ball starts hooking"],
+ WG01:["Read the putt by eye first","Check the slope with the Green Reader","Practice green only, never in a posted round"],
+ PT01:["Putt to the 20, 30 and 40 ft zones","Every ball has to stop inside 3 ft","Log your best run in a row"],
+ PT02:["Eyes over the ball in the mirror","Shoulders and face square to the line","20 short putts through the gate"]
+};
+const stepsFor = d => microFor(d);
+function microFor(d){
+  if (MICRO[d.id]) return MICRO[d.id];
+  const parts = String(d.steps_summary||"").split(/;\s+|\.\s+(?=[A-Z])/).map(x => x.trim().replace(/\.$/,"")).filter(Boolean);
+  return parts.slice(0,3).map(p => { let s = p[0].toUpperCase()+p.slice(1);
+    if (s.length > 92){ const h = s.slice(0,92), c = Math.max(h.lastIndexOf(", "), h.lastIndexOf(": ")); s = c > 34 ? h.slice(0,c) : h.slice(0, h.lastIndexOf(" ")); }
+    return s; });
 }
-const whyFor = d => EXTRA[d.id]?.why || `At a 23, Phase 1 is about cutting blow-ups (goal: fewer than 3 double-bogeys-or-worse a round). ${d.what_it_fixes ? "This one targets: " + d.what_it_fixes : "This drill supports that."}`;
 const FEAT = ["AS01","AS02","AS03","WG01"];
 const drillById = id => D.drills.find(d => d.id === id);
 function featuredFor(date){
@@ -119,254 +115,197 @@ const svgI = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`
 const isOpen = k => (S.open && S.open[k]) ? "open" : "";
 const drawer = (k, icon, title, side, inner, cls="") => `<details class="drawer ${cls}" data-open="${k}" ${isOpen(k)}><summary><span class="di">${svgI(icon)}</span>${title}${side?`<span class="s">${side}</span>`:""}</summary><div class="in">${inner}</div></details>`;
 const more = (k, title, inner) => `<details class="more" data-open="${k}" ${isOpen(k)}><summary>${title}</summary><div class="in">${inner}</div></details>`;
-const TITLE = {brief:"Morning Brief", drills:"Drills", cues:"On-Course Cues", insights:"Insights", plan:"Plan", board:"Sunday Scoreboard"};
+const TITLE = {brief:"Morning Brief", drills:"Drills", cues:"On-Course", insights:"Insights", plan:"Plan", board:"Scoreboard"};
+const CD = window.CaddieDemos;
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+const cta = (label, a, v, cls="") => '<button class="cta ' + cls + '" data-a="' + a + '" data-v="' + esc(v) + '"><span>' + esc(label) + '</span><i>' + ARROW + '</i></button>';
 function topBar(){
   const t = S.tab, R = S.round, rc = D.courses[R.course || S.course];
-  const sub = {brief:`${long(S.date)} · Day ${dayNum(S.date)}`, drills:`${D.drills.length} drills · left-handed`, cues:`${rc.short} · Hole ${Math.min(R.hole,18)}`,
-    insights:"Where your strokes go", plan:"23 → single digits", board:"Weekly recap · Sundays"}[t];
-  $("#top").innerHTML = `<div class="row"><div class="brand"><img src="./icons/apple-touch-icon.png" alt=""><div style="min-width:0"><h1>${esc(TITLE[t])}</h1><div class="sub">${esc(sub)}</div></div></div>
-   <span class="status" title="Launches Jan 11, 2027"><i></i>Preview</span></div>`;
+  const sub = {brief:short(S.date) + " · Day " + dayNum(S.date), drills:D.drills.length + " drills · left-handed", cues:rc.short + " · Hole " + Math.min(R.hole,18),
+    insights:"Where your strokes go", plan:"23 → single digits", board:"Your week in numbers"}[t];
+  $("#top").innerHTML = '<div class="row"><div class="brand"><img src="./icons/apple-touch-icon.png" alt=""><div style="min-width:0"><h1>' + esc(TITLE[t]) + '</h1><div class="sub">' + esc(sub) + '</div></div></div>'
+   + '<span class="status" title="Launches Jan 11, 2027"><i></i>Preview</span></div>';
 }
 function tabBar(){
-  $("#tabs").innerHTML = TABS.map(([id,l,svg]) => `<button data-a="tab" data-v="${id}" class="${S.tab===id?"on":""}" aria-label="${l}" ${S.tab===id?'aria-current="page"':""}><svg viewBox="0 0 24 24">${svg}</svg>${l}</button>`).join("");
+  $("#tabs").innerHTML = TABS.map(([id,l,svg]) => '<button data-a="tab" data-v="' + id + '" class="' + (S.tab===id?"on":"") + '" aria-label="' + l + '" ' + (S.tab===id?'aria-current="page"':"") + '><svg viewBox="0 0 24 24">' + svg + '</svg>' + l + '</button>').join("");
 }
-const CI_LBL = {back:["Good","Tight","Sore"], energy:["High","OK","Low"], motivation:["High","OK","Low"]};
-const tri = (k, cur) => `<div class="tri" role="group" aria-label="${k}">${["green","yellow","red"].map((c,i) => `<button class="${c[0]} ${cur===c?"on":""}" data-a="tapci" data-k="${k}" data-v="${c}" aria-label="${k} ${c}" aria-pressed="${cur===c}"><i></i>${CI_LBL[k][i]}</button>`).join("")}</div>`;
-const sleepCol = s => s>=80?"#5CCB8A":s>=65?"#F2C14E":"#F07A68";
+const CI_LBL = {energy:["High","OK","Low"], motivation:["High","OK","Low"]};
+const tri = (k, cur) => '<div class="tri" role="group" aria-label="' + k + '">' + ["green","yellow","red"].map((c,i) => '<button class="' + c[0] + ' ' + (cur===c?"on":"") + '" data-a="tapci" data-k="' + k + '" data-v="' + c + '" aria-label="' + k + ' ' + c + '" aria-pressed="' + (cur===c) + '"><i></i>' + CI_LBL[k][i] + '</button>').join("") + '</div>';
+const KIND_T = {range:"Range session", equipment:"Equipment test", round:"Round day", light:"Light day", rest:"Rest day", mobility:"Mobility day"};
+const sessionTitle = cd => KIND_T[cd.kind] || (cd.kind[0].toUpperCase() + cd.kind.slice(1) + " day");
 
 function briefView(){
   const date = S.date, dn = dayNum(date), cd = calDay(date), ci = S.checkins[date] || {}, v = verdict(date), c = course();
-  const sleep = S.sleep[date] ?? 86, circ = 2*Math.PI*48, off = circ*(1-sleep/100);
   const until = diffD(D.day_one, fd(new Date()));
-  const feat = (v.st.mode==="NORMAL" || v.swing) ? featuredFor(date) : null;
-  const tee = c.thad_tee.split(" (")[0];
-  const proto = v.st.mode==="PROTOCOL" || v.st.mode==="CLINICIAN";
-  const sk = streak(date);
-  const planLine = cd ? `${cd.kind[0].toUpperCase()+cd.kind.slice(1)} · ${cd.duration}${feat ? ` · ${clean(feat.drill_name)}` : ""}` : "Outside the 30-day onboarding window";
-  const hero = `<div class="card fhero">
-    <div class="bh-top"><span class="eyebrow">Day ${dn} · ${esc(short(date))}</span>${until>0?`<span class="countdown">Day 1 in ${until} day${until>1?"s":""}</span>`:""}</div>
-    <div class="ready"><div class="ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="11"/>
-        <circle cx="56" cy="56" r="48" fill="none" stroke="${sleepCol(sleep)}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/></svg>
-        <div class="n"><b>${sleep}</b><span>Sleep</span></div></div>
-      <div style="min-width:0"><div class="vt">${esc(v.title)}</div><div class="vb">${esc(planLine)}</div></div></div>
-    <div style="margin-top:12px"><span class="pill ex">Example data · sleep</span></div></div>`;
-  const check = `<div class="card"><div class="rowb"><h2>Morning check-in</h2><span class="pill ${sk?"g":""}">${sk}-day streak</span></div>
-    <div style="margin-top:6px">
-      <div class="ci-row"><span class="lbl">Back</span>${tri("back", ci.back)}</div>
-      <div class="ci-row"><span class="lbl">Energy</span>${tri("energy", ci.energy)}</div>
-      <div class="ci-row"><span class="lbl">Motivation</span>${tri("motivation", ci.motivation)}</div></div>
-    <div class="verdict ${v.tone}"><span class="vd"></span><div>${esc(v.body)}${v.extra?`<div style="margin-top:4px">${esc(v.extra)}</div>`:""}
-      ${!proto && ci.back ? `<div class="small muted" style="margin-top:4px">${bandLine(ci.back, dn)}</div>`:""}
-      ${proto?`<div class="tiny muted" style="margin-top:6px">${esc(D.back_protocol.disclaimer)}</div><button class="btn alt sm" style="margin-top:8px" data-a="goproto">See the Day 0–7 ladder</button>`:""}</div></div></div>`;
-  const drillBlock = proto && !v.swing ? `<div class="box stop small" style="margin-top:12px"><b>No swing drill today.</b> The Back Protocol sets today's work. ${esc(D.back_protocol.day_plan[v.st.day] ?? "")}</div>`
-    : feat ? `<div class="feat"><div class="top1" style="display:flex;align-items:center;gap:8px"><span class="id" style="background:var(--forest);color:#fff;border-radius:8px;padding:2px 8px;font-weight:800;font-size:12px">${esc(feat.id)}</span><span class="eyebrow">Featured drill</span><span class="badge time" style="margin-left:auto">${esc(repsShort(feat.id))}</span></div>
-        <h4>${esc(clean(feat.drill_name))}</h4><div class="small muted">${esc(feat.fault_name)}</div>${feat.cue_phrase?`<div class="cue">Cue: “${esc(feat.cue_phrase)}”</div>`:""}
-        <button class="btn full" data-a="drill" data-v="${esc(feat.id)}">▶&nbsp; Start drill</button></div>`
-    : `<div class="box small" style="margin-top:12px"><b>No swing drill today.</b> Rest or mobility. Planned rest keeps the streak.</div>`;
-  const plan = `<div class="card"><div class="rowb"><h2>Today's game plan</h2>${cd?`<span class="pill">${esc(cd.duration)}</span>`:""}</div>
-    ${cd ? `<p class="plan-t">${esc(cd.text)}</p>` : `<p class="muted">Outside the 30-day onboarding window.</p>`}${drillBlock}</div>`;
-  const pv = drawer("pv", "sliders", "Preview controls", `Day ${dn} · ${esc(c.short)}`, `
-    <div class="eyebrow" style="margin:2px 0 8px">Walk Days 1–30</div>
-    <div class="dstep"><button data-a="day" data-v="-1" aria-label="Previous day" ${date<=FIRST()?"disabled":""}>‹</button>
-      <div class="d"><b>Day ${dn} · ${esc(short(date))}</b><span class="tiny muted">Onboarding week ${Math.min(5, Math.ceil(dn/7))}</span></div>
-      <button data-a="day" data-v="1" aria-label="Next day" ${date>=LAST()?"disabled":""}>›</button></div>
-    <input type="range" min="1" max="${dayNum(LAST())}" value="${dn}" data-a="dayslider" aria-label="Preview day" style="margin-top:10px">
-    <div class="eyebrow" style="margin:14px 0 4px">Example sleep score</div>
-    <input type="range" min="0" max="100" value="${sleep}" data-a="sleep" aria-label="Example sleep score">
-    <div class="eyebrow" style="margin:14px 0 8px">Course</div>
-    <div class="rowb"><div class="seg" role="group" aria-label="Course"><button data-a="course" data-v="beau_chene_magnolia" class="${S.course.includes("magnolia")?"on":""}">Magnolia</button><button data-a="course" data-v="beau_chene_oak" class="${S.course.includes("oak")?"on":""}">Oak</button></div>
-      <span class="tiny muted">${esc(tee)} tees · Par ${c.par}</span></div>
-    ${ci.back ? `<button class="btn line sm" style="margin-top:14px" data-a="clearci">Clear today's taps</button>`:""}
-    <div class="tiny muted" style="margin-top:10px">Sleep auto-syncs from Apple Watch once connected. It sets the tone only, never a gate.</div>`, "dev");
-  return hero + check + plan + pv;
-}
-function bandLine(tap, dn){
-  const wk1 = dn <= 7 ? " Perfect Hands starts in week 2." : "";
-  if (tap==="green") return "Bands: fine today (lightest band)." + wk1;
-  if (tap==="yellow") return "Bands: yellow = mobility only, no bands.";
-  return "Bands: none.";
-}
-const defReps = id => id==="AS01"?5:id==="WG01"?6:10;
-const repUnit = id => id==="WG01"?"putts":"reps";
-const repsShort = id => id==="AS01" ? "5 check shots" : `${defReps(id)} ${repUnit(id)}`;
-const GEAR = {alignment_sticks:"Alignment sticks", putting_mat:"Putting mat", putting_mirror:"Putting mirror", whygolf_green_reader:"Green Reader", apple_watch_log_putts:"Apple Watch"};
-const gearOf = d => (d.equipment||[]).length ? (d.equipment||[]).map(e => GEAR[e] || e.replace(/_/g," ")).slice(0,2).join(" + ") : (d.pairs_with?.system ? d.pairs_with.system : "No gear");
-function drillCard(d){
-  const lv = d.back_safety?.level || "low", n = logsFor(d.id).length;
-  return `<button class="drill ${FEAT.includes(d.id)?"fe":""}" data-a="drill" data-v="${d.id}">
-    <div class="top1"><span class="id">${esc(d.id)}</span>${FEAT.includes(d.id)?'<span class="pill">Phase 1</span>':""}${n?`<span class="done">✓ ${n} logged</span>`:""}</div>
-    <h4>${esc(d.drill_name)}</h4><div class="fo">${esc(d.fault_name)}</div>
-    <div class="bdg"><span class="badge time">⏱ ${esc(repsShort(d.id))}</span><span class="badge gear">${esc(gearOf(d))}</span><span class="badge ${lv}">Back: ${esc(lv)}</span></div></button>`;
+  const feat = featuredFor(date), sk = streak(date), kd = feat ? CD.kindFor(feat) : null;
+  const sessLine = cd ? sessionTitle(cd) + " · " + cd.duration : "Open day";
+  const hero = '<div class="card fhero bhero">'
+   + '<div class="bh-top"><span class="eyebrow">Today · ' + esc(short(date)) + '</span>' + (until>0 ? '<span class="countdown">Day 1 in ' + until + 'd</span>' : '<span class="countdown">Day ' + dn + '</span>') + '</div>'
+   + '<div class="bh-main">' + (v.body
+      ? '<div class="vt">' + esc(v.title) + '</div><div class="vb">' + esc(sessLine) + '</div>'
+      : '<div class="vt">' + esc(cd ? sessionTitle(cd) : "Open day") + '</div><div class="vb">' + esc(cd ? cd.duration + " · Day " + dn : "Day " + dn) + '</div>') + '</div>'
+   + (sk ? '<div class="bh-foot"><span class="tpill">🔥 ' + sk + '-day streak</span></div>' : "") + ''
+   + (feat ? cta("Start session", "drill", feat.id, "light") : cta("See this week", "tab", "plan", "light")) + '</div>';
+  const check = '<div class="card ci-card"><div class="rowb"><h2>Check-in</h2>' + (v.body ? '<span class="vchip ' + v.tone + '">' + esc(v.title) + '</span>' : '<span class="tiny muted">' + CI_KEYS.filter(k=>ci[k]).length + '/2</span>') + '</div>'
+   + '<div class="ci-row"><span class="lbl">Energy</span>' + tri("energy", ci.energy) + '</div>'
+   + '<div class="ci-row"><span class="lbl">Motivation</span>' + tri("motivation", ci.motivation) + '</div>'
+   + (v.body ? '<div class="verdict ' + v.tone + '"><span class="vd"></span><div>' + esc(v.body) + '</div></div>' : "") + '</div>';
+  const session = '<div class="card session"><div class="rowb"><span class="eyebrow">Today\'s session</span>' + (cd ? '<span class="pill">' + esc(cd.duration) + '</span>' : "") + '</div>'
+   + '<div class="ss-title">' + esc(cd ? sessionTitle(cd) : "Open day") + '</div>' + (cd ? '<div class="ss-sub">' + esc(cd.text) + '</div>' : "")
+   + (feat ? '<button class="ss-drill" data-a="drill" data-v="' + esc(feat.id) + '"><span class="dthumb">' + CD.glyph(kd) + '</span><span class="dmain"><b>' + esc(clean(feat.drill_name)) + '</b><span>' + esc(repsShort(feat.id)) + ' · ' + esc(CD.scene(kd).label) + ' demo</span></span><span class="chev">›</span></button>' : "")
+   + '</div>';
+  const pv = drawer("pv", "sliders", "Preview controls", "Day " + dn + " · " + esc(c.short),
+     '<div class="dstep"><button data-a="day" data-v="-1" aria-label="Previous day" ' + (date<=FIRST()?"disabled":"") + '>‹</button>'
+   + '<div class="d"><b>Day ' + dn + ' · ' + esc(short(date)) + '</b><span class="tiny muted">Week ' + Math.min(5, Math.ceil(dn/7)) + '</span></div>'
+   + '<button data-a="day" data-v="1" aria-label="Next day" ' + (date>=LAST()?"disabled":"") + '>›</button></div>'
+   + '<input type="range" min="1" max="' + dayNum(LAST()) + '" value="' + dn + '" data-a="dayslider" aria-label="Preview day" style="margin-top:12px">'
+   + '<div class="rowb" style="margin-top:14px"><div class="seg" role="group" aria-label="Course"><button data-a="course" data-v="beau_chene_magnolia" class="' + (S.course.includes("magnolia")?"on":"") + '">Magnolia</button><button data-a="course" data-v="beau_chene_oak" class="' + (S.course.includes("oak")?"on":"") + '">Oak</button></div>'
+   + '<span class="tiny muted">Par ' + c.par + '</span></div>'
+   + ((ci.energy || ci.motivation) ? '<button class="btn line sm" style="margin-top:14px" data-a="clearci">Clear today\'s taps</button>' : ""), "dev");
+  return hero + check + session + pv;
 }
 
+const defReps = id => id==="AS01"?5:id==="WG01"?6:id==="PT02"?20:id==="PT01"?9:10;
+const repUnit = id => (id==="WG01"||id==="PT01"||id==="PT02")?"putts":"reps";
+const repsShort = id => id==="AS01" ? "5 check shots" : defReps(id) + " " + repUnit(id);
+const DKIND = d => CD.kindFor(d);
+const DRILL_F = {feat:d=>FEAT.includes(d.id), putt:d=>["read","lag","mirror"].includes(DKIND(d)), sticks:d=>(d.equipment||[]).includes("alignment_sticks"),
+  driver:d=>["driver","speed","face"].includes(DKIND(d)), irons:d=>["strike","path","pathHook"].includes(DKIND(d)), body:d=>DKIND(d)==="pivot", done:d=>logsFor(d.id).length>0, all:()=>true};
+function drillCard(d){
+  const n = logsFor(d.id).length, k = DKIND(d);
+  return '<button class="drill" data-a="drill" data-v="' + d.id + '"><span class="dthumb">' + CD.glyph(k) + '</span>'
+   + '<span class="dmain"><span class="dtop"><span class="id">' + esc(d.id) + '</span>' + (FEAT.includes(d.id) ? '<span class="tag">Phase 1</span>' : "") + '</span>'
+   + '<h4>' + esc(clean(d.drill_name)) + '</h4><span class="fo">' + esc(d.fault_name) + '</span></span>'
+   + '<span class="dgo">' + (n ? '<span class="done">✓ ' + n + '</span>' : "") + '<span class="chev">›</span></span></button>';
+}
 function drillsView(){
   const q = S.drillQ.toLowerCase();
-  const F = {feat:d=>FEAT.includes(d.id), as:d=>(d.tags||[]).includes("alignment_sticks"), putt:d=>(d.tags||[]).includes("putting")||d.id.startsWith("WG")||d.id.startsWith("PT"),
-    low:d=>d.back_safety?.level==="low", mod:d=>d.back_safety?.level!=="low", all:()=>true, done:d=>logsFor(d.id).length>0};
-  const list = D.drills.filter(q?F.all:(F[S.drillF]||F.all)).filter(d => !q || [d.id,d.drill_name,d.fault_name,d.steps_summary,d.cue_phrase,(d.tags||[]).join(" ")].join(" ").toLowerCase().includes(q))
+  const list = D.drills.filter(q ? DRILL_F.all : (DRILL_F[S.drillF] || DRILL_F.all)).filter(d => !q || [d.id,d.drill_name,d.fault_name,d.steps_summary,d.cue_phrase,(d.tags||[]).join(" ")].join(" ").toLowerCase().includes(q))
     .sort((a,b)=> (FEAT.includes(b.id)-FEAT.includes(a.id)) || a.id.localeCompare(b.id, undefined, {numeric:true}));
-  const chips = [["feat","Featured"],["as","Alignment sticks"],["putt","Putting"],["low","Back-safe"],["mod","Higher strain"],["done","Logged"],["all","All "+D.drills.length]];
-  const tot = S.drillLogs.length;
-  return `<input type="search" id="dq" placeholder="Search drills, faults, cues" value="${esc(S.drillQ)}" aria-label="Search drills">
-  <div class="chips" style="margin-top:10px">${chips.map(([k,l])=>`<button class="chip ${S.drillF===k?"on":""}" data-a="drillf" data-v="${k}">${l}</button>`).join("")}</div>
-  <div class="small muted" style="margin:0 4px 10px">${list.length} drill${list.length===1?"":"s"}${tot?` · ${tot} session${tot===1?"":"s"} logged`:""}</div>
-  ${list.map(d=>drillCard(d)).join("") || `<div class="card muted">No drills match.</div>`}`;
+  const chips = [["feat","For you"],["putt","Putting"],["sticks","Sticks"],["driver","Driver"],["irons","Irons"],["body","Pivot"],["done","Logged"],["all","All " + D.drills.length]];
+  return '<input type="search" id="dq" placeholder="Search drills" value="' + esc(S.drillQ) + '" aria-label="Search drills">'
+   + '<div class="chips" style="margin-top:12px">' + chips.map(([k,l]) => '<button class="chip ' + (S.drillF===k && !q ? "on" : "") + '" data-a="drillf" data-v="' + k + '">' + l + '</button>').join("") + '</div>'
+   + (list.map(drillCard).join("") || '<div class="card muted">No drills match.</div>');
 }
 
+const PLAY_I = '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+const REPLAY_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
 function drillSheet(id){
   const d = drillById(id); if (!d) return "";
-  const logs = logsFor(id), lv = d.back_safety?.level||"low", unit = repUnit(id);
-  const reps = S.sheetReps ?? defReps(id);
-  const ln = d.lefty_notes || "", lnShort = "Your lead side is RIGHT, trail side is LEFT. Mirror every right-handed video.";
-  return `<div class="bar"><button data-a="close">‹ Back</button><b>${esc(d.id)} · Drill</b></div><div class="body">
-   <div class="card hero"><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="badge ${lv}">Back: ${esc(lv)}</span><span class="badge time">⏱ ${esc(repsShort(id))}</span><span class="badge gear">${esc(gearOf(d))}</span>${FEAT.includes(d.id)?'<span class="pill">Phase 1 featured</span>':""}</div>
-     <h2 class="dh-title">${esc(d.drill_name)}</h2>
-     <div class="small muted">Fixes: ${esc(d.what_it_fixes || d.fault_name)}</div>
-     ${d.cue_phrase?`<div class="box feel" style="margin-bottom:0"><span class="eyebrow">Cue</span><div style="font-weight:700;font-size:16px">“${esc(d.cue_phrase)}”</div></div>`:""}</div>
-   <div class="lh"><span class="ico">L</span><div><b>LEFT-HANDED SETUP</b>${esc(lnShort)}${ln && !/^Lefty: mirror the video\.?/.test(ln) ? `<div style="margin-top:6px;color:#E3ECDF">${esc(ln)}</div>` : ""}</div></div>
-   <div class="card"><h2>Steps</h2><ol class="steps">${stepsFor(d).map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>
-   <div class="card"><h2>What to feel</h2><div class="box feel" style="margin-bottom:0">${esc(d.finish_position||"Smooth tempo, balanced finish.")}</div>
-     ${d.mevo_rules?.length ? more("mevo", "Mevo check", `<ul class="small" style="margin:0;padding-left:18px">${d.mevo_rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`) : ""}
-     ${more("why", "Why it matters at 23", `<div class="small">${esc(whyFor(d))}</div>${d.back_safety?.note?`<div class="small muted" style="margin-top:6px">Back note: ${esc(d.back_safety.note)}</div>`:""}`)}</div>
-   ${d.id==="WG01"?`<div class="box stop small"><b>Practice green only.</b> Never use the Green Reader in a posted or competitive round (Rule 4.3a).</div>`:""}
-   ${d.video_url?`<a class="btn line full" style="margin-bottom:14px" href="${esc(d.video_url)}" target="_blank" rel="noopener">▶&nbsp; Watch video (mirror it for lefty)</a>`:""}
-   <div class="card"><div class="rowb"><h2>Practice log</h2><span class="small muted">${logs.length ? `${logs.length} session${logs.length>1?"s":""} · ${logs.reduce((a,l)=>a+l.reps,0)} ${unit}` : "Saved on this phone"}</span></div>
-     <input type="text" id="dnote" placeholder="Optional note: what did you feel?" style="margin-top:8px">
-     ${logs.length?`<ul class="log">${logs.slice(-3).reverse().map(l=>`<li><b>${l.reps}</b> ${unit} · ${short(l.date)}${l.note?` · ${esc(l.note)}`:""}</li>`).join("")}</ul>`:""}</div>
-  </div>
-  <div class="cta-bar"><div class="stepper"><button data-a="reps" data-v="-1" aria-label="Fewer">−</button><span>${reps}</span><button data-a="reps" data-v="1" aria-label="More">+</button></div>
-    <button class="btn" data-a="logdrill" data-v="${esc(id)}">Log Practice · ${reps} ${unit}</button></div>`;
+  const logs = logsFor(id), unit = repUnit(id), reps = S.sheetReps ?? defReps(id), k = DKIND(d), sc = CD.scene(k);
+  const tot = logs.reduce((a,l)=>a+l.reps,0);
+  return '<div class="bar"><button data-a="close" aria-label="Back to drills">‹ Back</button><b>' + esc(d.id) + ' · Drill</b>' + (logs.length ? '<span class="done">✓ ' + logs.length + ' logged</span>' : "") + '</div><div class="body">'
+   + '<div class="card fhero demo" id="demo"><div class="rowb"><span class="eyebrow">' + esc(sc.label) + ' · lefty</span><span class="dview">' + esc(sc.view) + '</span></div>'
+   + '<div class="demo-stage">' + CD.svg(k) + '</div>'
+   + '<div class="demo-ctl"><button class="dplay" data-a="demo" data-v="play" data-demo="play" aria-label="Pause">' + PLAY_I + '</button>'
+   + '<div class="dsteps">' + sc.steps.map((s,i) => '<button data-a="demo" data-v="step' + i + '" data-step="' + i + '" aria-label="Step ' + (i+1) + '">' + (i+1) + '</button>').join("") + '</div>'
+   + '<button class="dreplay" data-a="demo" data-v="replay" data-demo="replay" aria-label="Replay">' + REPLAY_I + '</button></div>'
+   + '<div class="demo-cap">' + esc(sc.steps[0]) + '</div></div>'
+   + '<h2 class="dh-title">' + esc(clean(d.drill_name)) + '</h2>'
+   + '<div class="dh-sub">' + esc(d.fault_name) + (d.cue_phrase ? ' · Cue: “' + esc(d.cue_phrase) + '”' : "") + '</div>'
+   + '<div class="card why"><div class="why-h"><span class="why-i">' + svgI("target") + '</span>Why this drill</div><p>' + esc(whyFor(d)) + '</p></div>'
+   + '<div class="card msteps">' + microFor(d).map((s,i) => '<div class="ms"><span class="msn">0' + (i+1) + '</span><span>' + esc(s) + '</span></div>').join("")
+   + (d.id==="WG01" ? '<div class="rule">Practice green only · Rule 4.3a</div>' : "")
+   + (d.video_url ? '<a class="vlink" href="' + esc(d.video_url) + '" target="_blank" rel="noopener">▶&nbsp; Pro video <span>mirror it</span></a>' : "") + '</div>'
+   + (logs.length ? '<div class="logline">✓ ' + logs.length + ' session' + (logs.length>1?"s":"") + ' · ' + tot + ' ' + unit + ' · last ' + short(logs[logs.length-1].date) + '</div>' : "")
+   + '</div><div class="cta-bar"><div class="stepper"><button data-a="reps" data-v="-1" aria-label="Fewer">−</button><span>' + reps + '</span><button data-a="reps" data-v="1" aria-label="More">+</button></div>'
+   + '<button class="btn" data-a="logdrill" data-v="' + esc(id) + '"><span>Log session · <span id="repn">' + reps + '</span> ' + unit + '</span></button></div>';
 }
 
 function cuesView(){
   const R = S.round, cid = R.course || S.course, c = D.courses[cid], done = R.hole > 18, hn = Math.min(R.hole,18), hole = c.holes[hn-1];
-  const st = protoReplay(S.date), lad = D.back_protocol.day_plan;
   const good = S.flow, last7 = S.replays.length ? diffD(S.date, S.replays[S.replays.length-1]) : 99;
   const act = R.taps.filter(t=>!t.undone), last = act[act.length-1];
   const byHole = {}; act.forEach(t => byHole[t.hole] = t.tap);
   const cls = t => t==="Good"?"g":t==="Blow-up"?"r":t?"y":"";
-  const track = Array.from({length:18}, (_,i) => `<i class="${cls(byHole[i+1]) || (!done && i+1===hn ? "cur" : "")}"></i>`).join("");
+  const track = Array.from({length:18}, (_,i) => '<i class="' + (cls(byHole[i+1]) || (!done && i+1===hn ? "cur" : "")) + '"></i>').join("");
   const side = t => t==="Left"?" (slice side)":t==="Right"?" (hook side)":"";
   const locked = act.length > 0;
-  return `
-  <div class="shadow-strip">🔇 Shadow mode · cues muted<span>until ${esc(short(D.flags.live_cues_enable_on))}</span></div>
-  <div class="card fhero hole">
-    <div class="hole-top"><span class="eyebrow">${esc(c.short)} · White tees</span>
-      <div class="seg dk" role="group" aria-label="Course"><button data-a="course" data-v="beau_chene_magnolia" class="${cid.includes("magnolia")?"on":""}" ${locked?"disabled":""}>Magnolia</button><button data-a="course" data-v="beau_chene_oak" class="${cid.includes("oak")?"on":""}" ${locked?"disabled":""}>Oak</button></div></div>
-    <div class="hole-main"><div class="hn"><small>HOLE</small>${hn}</div>
-      <div class="hole-facts"><div><b>${hole.par}</b><span>PAR</span></div><div><b>${hole.yards.White}</b><span>YDS</span></div><div><b>${hole.hcp}</b><span>HCP</span></div></div></div>
-    <div class="track18" aria-label="Holes tapped">${track}</div>
-    <div class="lasttap"><span>${done ? "<b>Round complete.</b> Start a new round." : last ? `Hole ${last.hole}: <b>${esc(last.tap)}</b>${side(last.tap)} ✓` : "After holing out: where did the tee ball go?"}</span><span>${act.length}/18</span></div>
-  </div>
-  <div class="bigtaps">
-    <button class="good" data-a="hole" data-v="Good">Good<small>tee ball in play</small></button>
-    <button data-a="hole" data-v="Left">Left<small>slice side</small></button><button data-a="hole" data-v="Right">Right<small>hook side</small></button>
-    <button data-a="hole" data-v="Short">Short<small>came up short</small></button><button class="blow" data-a="hole" data-v="Blow-up">Blow-up<small>double or worse</small></button></div>
-  <div class="pillbar"><button data-a="hole" data-v="Undo">↶ Undo</button><button class="${R.quiet?"on":""}" data-a="hole" data-v="Quiet" aria-pressed="${R.quiet}">${R.quiet?"Quiet is ON":"Quiet"}</button><button data-a="newround">New round</button></div>
-
-  ${drawer("shadow", "log", "Shadow log", R.shadow.length ? `${R.shadow.length} would-have-said` : "empty", `
-    ${R.shadow.length?`<ul class="log">${R.shadow.slice(-5).reverse().map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:`<div class="small muted">Two same tee misses in a row shows what the engine would have said.</div>`}
-    <div class="tiny muted" style="margin-top:8px">Nothing is sent. Live cues need your OK on or after ${esc(long(D.flags.live_cues_enable_on))}.</div>`)}
-  ${drawer("feel", "feel", "Log a feel", `within ${D.feels.match_window_seconds}s`, `
-    <div class="small muted">Matched overnight to the nearest Mevo shot before it.</div>
-    <div class="grid2" style="margin-top:10px"><select id="fclub" aria-label="Club"><option>7-iron</option><option>Driver</option><option>3-wood</option><option>PW</option><option>Putter</option></select>
-      <select id="fres" aria-label="Result"><option>Good</option><option>Neutral</option><option>Miss</option></select></div>
-    <textarea id="ftext" rows="2" placeholder="e.g. hands soft through the ball" style="margin-top:8px"></textarea>
-    <button class="btn full" style="margin-top:8px" data-a="logfeel">Save feel</button>
-    ${S.feels.length?`<ul class="log">${S.feels.slice(-3).reverse().map(f=>`<li><b>${esc(f.club)}</b> · ${esc(f.res)} · “${esc(f.text)}” <span class="muted">${short(f.date)}</span></li>`).join("")}</ul>`:""}`)}
-  ${drawer("flow", "flow", "Flow-hole memory", good.length ? `${good.length} saved` : `${Math.max(0,activeStreakGood())} Good in a row`, `
-    <div class="small">${D.flow.min_good_in_a_row}+ Good taps in a row saves a flow stretch. Replayed max ${D.flow.max_replays_per_week}× a week on a shaky range day.</div>
-    ${good.length?`<ul class="log">${good.slice(-3).reverse().map(f=>`<li>⛳ ${esc(f.course)} · holes ${f.from}–${f.to} · ${short(f.date)}</li>`).join("")}</ul>`:""}
-    <button class="btn alt sm" style="margin-top:8px" data-a="replay" ${good.length&&last7>=7?"":"disabled"}>${!good.length?"Replay unavailable":last7>=7?"Preview replay":"Replay used this week"}</button>`)}
-  <details class="drawer" id="proto" data-open="proto" ${isOpen("proto") || (st.mode!=="NORMAL" ? "open" : "")}><summary><span class="di">${svgI("back")}</span>Back Protocol<span class="s"><span class="pill ${st.mode==="NORMAL"?"g":"r"}">${st.mode==="NORMAL"?"Normal":st.mode==="PROTOCOL"?"Day "+st.day:"Clinician"}</span></span></summary><div class="in">
-    <div class="small muted">Starts on a red back tap, two yellows in a row, or swing pain that changes how you move.</div>
-    <div class="ladder" style="margin-top:10px">${Object.keys(lad).map(k=>`<div class="step ${st.mode==="PROTOCOL"&&st.day==k?"on":""}"><b>Day ${k}</b><span>${esc(lad[k])}</span></div>`).join("")}</div>
-    <div class="small muted" style="margin-top:8px">Red tap in Days 1–7 → back to Day 1. Day 7 green → normal. Not clearly better → clinician.</div>
-    <div class="box stop small"><b>Stop and see a clinician if:</b><ul style="margin:6px 0 0;padding-left:18px">${D.back_protocol.red_flags.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-    <div class="tiny muted">${esc(D.back_protocol.disclaimer)}</div></div></details>`;
+  return '<div class="card fhero hole">'
+   + '<div class="hole-top"><span class="eyebrow">' + esc(c.short) + ' · White</span>'
+   + '<div class="seg dk" role="group" aria-label="Course"><button data-a="course" data-v="beau_chene_magnolia" class="' + (cid.includes("magnolia")?"on":"") + '" ' + (locked?"disabled":"") + '>Magnolia</button><button data-a="course" data-v="beau_chene_oak" class="' + (cid.includes("oak")?"on":"") + '" ' + (locked?"disabled":"") + '>Oak</button></div></div>'
+   + '<div class="hole-main"><div class="hn"><small>HOLE</small>' + hn + '</div>'
+   + '<div class="hole-facts"><div><b>' + hole.par + '</b><span>PAR</span></div><div><b>' + hole.yards.White + '</b><span>YDS</span></div><div><b>' + hole.hcp + '</b><span>HCP</span></div></div></div>'
+   + '<div class="track18" aria-label="Holes tapped">' + track + '</div>'
+   + '<div class="lasttap"><span>' + (done ? "<b>Round complete.</b>" : last ? 'Hole ' + last.hole + ': <b>' + esc(last.tap) + '</b>' + side(last.tap) + ' ✓' : "Tee ball?") + '</span><span class="cnt">' + act.length + '/18</span></div></div>'
+   + '<div class="bigtaps">'
+   + '<button class="good" data-a="hole" data-v="Good">Good<small>in play</small></button>'
+   + '<button data-a="hole" data-v="Left"><span class="ar">←</span>Left<small>slice side</small></button><button data-a="hole" data-v="Right"><span class="ar">→</span>Right<small>hook side</small></button>'
+   + '<button data-a="hole" data-v="Short"><span class="ar">↓</span>Short<small>came up short</small></button><button class="blow" data-a="hole" data-v="Blow-up">Blow-up<small>double +</small></button></div>'
+   + '<div class="pillbar"><button data-a="hole" data-v="Undo">↶ Undo</button><button class="' + (R.quiet?"on":"") + '" data-a="hole" data-v="Quiet" aria-pressed="' + R.quiet + '">' + (R.quiet?"Quiet on":"Quiet") + '</button><button data-a="newround">New round</button></div>'
+   + drawer("shadow", "log", "Shadow log", R.shadow.length ? R.shadow.length + " would-have-said" : "",
+      R.shadow.length ? '<ul class="log">' + R.shadow.slice(-5).reverse().map(s=>'<li>' + esc(s) + '</li>').join("") + '</ul>' : '<div class="small muted">Nothing yet.</div>', "quiet")
+   + drawer("feel", "feel", "Log a feel", "",
+      '<div class="grid2"><select id="fclub" aria-label="Club"><option>7-iron</option><option>Driver</option><option>3-wood</option><option>PW</option><option>Putter</option></select>'
+    + '<select id="fres" aria-label="Result"><option>Good</option><option>Neutral</option><option>Miss</option></select></div>'
+    + '<textarea id="ftext" rows="2" placeholder="e.g. hands soft through the ball" style="margin-top:8px"></textarea>'
+    + '<button class="btn full" style="margin-top:8px" data-a="logfeel">Save feel</button>'
+    + (S.feels.length ? '<ul class="log">' + S.feels.slice(-3).reverse().map(f=>'<li><b>' + esc(f.club) + '</b> · ' + esc(f.res) + ' · “' + esc(f.text) + '” <span class="muted">' + short(f.date) + '</span></li>').join("") + '</ul>' : ""), "quiet")
+   + drawer("flow", "flow", "Flow holes", good.length ? good.length + " saved" : "",
+      (good.length ? '<ul class="log">' + good.slice(-3).reverse().map(f=>'<li>⛳ ' + esc(f.course) + ' · holes ' + f.from + '–' + f.to + ' · ' + short(f.date) + '</li>').join("") + '</ul>' : '<div class="small muted">' + D.flow.min_good_in_a_row + ' Good in a row saves one.</div>')
+    + '<button class="btn alt sm" style="margin-top:10px" data-a="replay" ' + (good.length&&last7>=7?"":"disabled") + '>' + (!good.length?"No replay yet":last7>=7?"Replay":"Replay used this week") + '</button>', "quiet");
 }
 function activeStreakGood(){ let n=0; for (const t of S.round.taps.filter(t=>!t.undone).reverse()){ if (t.tap==="Good") n++; else break; } return n; }
 
 const METRIC = {double_plus_per_round:"double-bogeys-or-worse per round", penalty_strokes_per_round:"penalty strokes per round", double_chips_per_round:"double chips per round",
   index:"handicap index", index_lower_than_3_months_ago:"index lower than 3 months ago", three_putt_pct:"three-putt %", up_and_down_pct:"up-and-down %", index_falling:"index trending down", index_under_10_next_quarterly:"index under 10 at the next quarterly check"};
 const OP = {"<":"under","<=":"at most",">=":"at least","==":""};
-const crit = c => c.value===true ? METRIC[c.metric] : c.note ? `${METRIC[c.metric]||c.metric}: ${c.note}` : `${METRIC[c.metric]||c.metric}: ${OP[c.op]} ${c.value}${c.min_attempts?` (min ${c.min_attempts} attempts)`:""}`;
+const crit = c => c.value===true ? METRIC[c.metric] : c.note ? (METRIC[c.metric]||c.metric) + ": " + c.note : (METRIC[c.metric]||c.metric) + ": " + OP[c.op] + " " + c.value + (c.min_attempts ? " (min " + c.min_attempts + " attempts)" : "");
+const SHORT_M = {double_plus_per_round:"Doubles or worse / round", penalty_strokes_per_round:"Penalty strokes / round", double_chips_per_round:"Double chips", index:"Handicap index", index_lower_than_3_months_ago:"Index below 3 months ago"};
+const SYM = {"<":"<","<=":"≤",">=":"≥","==":""};
+const critVal = c => c.value===true ? "Trending ↓" : c.metric==="double_chips_per_round" ? "≤ 1 per 3 rds" : SYM[c.op] + " " + c.value;
+const splitName = n => { const [r, f] = n.split(": "); return [r.replace(/ to /, " → "), f ? f[0].toUpperCase() + f.slice(1) : ""]; };
 function planView(){
   const wk = D.calendar.onboarding_weeks, w = wk[S.planWeek] || wk[0], pc = D.courses[S.planCourse];
   const days = D.calendar.onboarding.filter(o => o.date>=w.start && o.date<=w.end);
   const tgt = D.phase_targets, tee = "White", eq = S.eqDone || {};
-  const split = n => { const [r, f] = n.split(": "); return [r.replace(/ to /, " → "), f ? f[0].toUpperCase() + f.slice(1) : ""]; };
-  const p1 = D.phases[0], [r1, f1] = split(p1.name);
-  const rest = D.phases.slice(1);
-  return `
-  <div class="card"><div class="rowb"><div><div class="eyebrow">Handicap path · left-handed</div><h2 style="font-size:21px;margin:2px 0 0">23.0 → single digits</h2></div><span class="pill g">2–3 yrs</span></div>
-    <div class="stepper3">${D.phases.map((p,i) => { const [r,f] = split(p.name); return `<div class="ps ${i===0?"cur":""}"><div class="dot3">${p.id}</div><b>${esc(r)}</b><span>${esc(f)}</span></div>`; }).join("")}</div></div>
-
-  <div class="card"><div class="rowb"><h2>Phase ${p1.id} · ${esc(f1)}</h2><span class="pill g">You're here</span></div>
-    <div class="small muted">${esc(r1)}. Exit when all of these hold over your last 10 posted rounds:</div>
-    <ul class="checklist">${p1.exit_all.map(c=>`<li><span class="cb"></span><span class="t">${esc(crit(c))}</span></li>`).join("")}</ul>
-    <div class="tiny muted" style="margin-top:6px">Exit check: Q4 proof week, Nov 8–14, 2027. ${esc(D.safety_net)}</div>
-    ${more("plan-next", "Phases 2 & 3 exit criteria", rest.map(p => { const [r,f] = split(p.name); return `<div style="margin:6px 0 10px"><b class="small">Phase ${p.id} · ${esc(r)} · ${esc(f)}</b><ul class="small" style="margin:4px 0 0;padding-left:18px">${p.exit_all.map(c=>`<li>${esc(crit(c))}</li>`).join("")}</ul></div>`; }).join("")
-      + `<div class="tiny muted">Context targets (start → end, proposed): three-putt % ${tgt.three_putt_pct.join(" → ")} · up-and-down % ${tgt.up_and_down_pct.join(" → ")} · GIR % ${tgt.gir_pct.join(" → ")}.</div>`)}</div>
-
-  <div class="sec">${svgI("cal")}30-day onboarding · Jan 11 – Feb 9</div>
-  <div class="chips">${wk.map((x,i)=>`<button class="chip ${S.planWeek===i?"on":""}" data-a="pweek" data-v="${i}">${esc(x.label)}</button>`).join("")}</div>
-  <div class="card"><div class="rowb"><b>${esc(w.label)}</b><span class="small muted">${short(w.start)} – ${short(w.end)}</span></div>
-    <div class="box small" style="margin-bottom:0"><b>Single focus:</b> ${esc(w.focus)}</div>
-    <div class="daylist">${days.map(o=>`<button data-a="goday" data-v="${o.date}" class="${S.date===o.date?"on":""}"><b>Day ${dayNum(o.date)} · ${short(o.date)}</b> <span class="pill">${esc(o.kind)} · ${esc(o.duration)}</span><br>${esc(o.text)}</button>`).join("")}</div></div>
-
-  <div class="card"><div class="rowb"><h2>Equipment test</h2><span class="small muted">${D.calendar.equipment_sessions.filter(e=>eq[e.id]).length}/${D.calendar.equipment_sessions.length} done</span></div>
-    <ul class="checklist">${D.calendar.equipment_sessions.map(e=>`<li class="${eq[e.id]?"on":""}"><button class="cbrow" data-a="eq" data-v="${esc(e.id)}" aria-pressed="${!!eq[e.id]}"><span class="cb">${eq[e.id]?"✓":""}</span><span class="t"><b>${esc(e.id)}</b> · ${short(e.date)} · ${esc(e.name)}${e.placeholder?' <span class="pill ex">placeholder</span>':""}</span></button></li>`).join("")}</ul></div>
-
-  ${drawer("season", "cal", "Season calendar", `${D.calendar.milestones.length} milestones`, `
-    <div class="tl">${D.calendar.milestones.map(m=>`<div class="it small"><b>${short(m.date)}${pd(m.date).getFullYear()!==2027?" "+pd(m.date).getFullYear():""}</b> · ${esc(m.what)}</div>`).join("")}</div>
-    ${more("blocks", "Training blocks", `<div class="tl">${D.calendar.blocks.filter(b=>!b.name.includes("Equipment")).slice(0,14).map(b=>`<div class="it"><b class="small">${esc(b.name)}</b><div class="tiny muted">${short(b.start)} – ${short(b.end)}, ${pd(b.end).getFullYear()}</div></div>`).join("")}</div>`)}`)}
-
-  <div class="sec">${svgI("flag")}Home courses</div>
-  <div class="seg full" style="margin-bottom:10px"><button data-a="pcourse" data-v="beau_chene_magnolia" class="${S.planCourse.includes("magnolia")?"on":""}">Magnolia</button><button data-a="pcourse" data-v="beau_chene_oak" class="${S.planCourse.includes("oak")?"on":""}">Oak</button></div>
-  <div class="card"><div class="rowb"><h2>${esc(pc.name)}</h2><span class="pill">Par ${pc.par}</span></div>
-    <table style="margin-top:8px"><tr><th>Tee</th><th>Yards</th><th>Rating</th><th>Slope</th></tr>${pc.tees.map(t=>`<tr class="${t.name===tee?"me":""}"><td>${esc(t.name)}${t.name===tee?" ★":""}</td><td>${t.yards}</td><td>${t.rating}</td><td>${t.slope}</td></tr>`).join("")}</table>
-    <div class="tiny muted" style="margin-top:8px">★ Your tees${pc.thad_tee.includes("ASSUMED")||pc.thad_tee.includes("unconfirmed")?" (tap-confirm pending)":""}. Ratings unverified until the USGA check.</div>
-    ${more("holes-"+S.planCourse, "Hole-by-hole (White)", `<table><tr><th>Hole</th><th>Par</th><th>Hcp</th><th>Yds</th></tr>${pc.holes.map(h=>`<tr><td>${h.hole}</td><td>${h.par}</td><td>${h.hcp}</td><td>${h.yards.White}</td></tr>`).join("")}</table>`)}</div>`;
+  const p1 = D.phases[0], [r1, f1] = splitName(p1.name), rest = D.phases.slice(1);
+  const n = Math.min(10, S.ins.rounds.length);
+  const eqDone = D.calendar.equipment_sessions.filter(e=>eq[e.id]).length;
+  return '<div class="card fhero jhero"><div class="rowb"><span class="eyebrow">Handicap journey</span><span class="pill dark">2–3 yrs</span></div>'
+   + '<div class="jrow"><div class="jn"><b>23.0</b><span>Today</span></div><div class="jline"><i></i></div><div class="jn goal"><b>9.9</b><span>Single digits</span></div></div>'
+   + '<div class="jsegs">' + D.phases.map((p,i) => { const [r,f] = splitName(p.name); return '<div class="jseg ' + (i===0?"cur":"") + '"><i></i><b>Phase ' + p.id + '</b><span>' + esc(f) + '</span></div>'; }).join("") + '</div></div>'
+   + '<div class="card p1"><div class="rowb"><h2>Phase ' + p1.id + ' · ' + esc(f1) + '</h2><span class="pill g">You\'re here</span></div>'
+   + '<div class="p1prog"><div class="rowb"><span class="small muted">' + esc(r1) + ' · exit check</span><b class="num">' + n + '/10 rounds</b></div><div class="pbar"><i style="width:' + (n*10) + '%"></i></div></div>'
+   + '<ul class="targets">' + p1.exit_all.map(c => '<li><span class="cb"></span><span class="t">' + esc(SHORT_M[c.metric] || crit(c)) + '</span><span class="tv">' + esc(critVal(c)) + '</span></li>').join("") + '</ul>'
+   + more("plan-next", "Phases 2 & 3", rest.map(p => { const [r,f] = splitName(p.name); return '<div style="margin:6px 0 10px"><b class="small">Phase ' + p.id + ' · ' + esc(r) + ' · ' + esc(f) + '</b><ul class="small" style="margin:4px 0 0;padding-left:18px">' + p.exit_all.map(c=>'<li>' + esc(crit(c)) + '</li>').join("") + '</ul></div>'; }).join("")
+      + '<div class="tiny muted">Targets: three-putt % ' + tgt.three_putt_pct.join(" → ") + ' · up-and-down % ' + tgt.up_and_down_pct.join(" → ") + ' · GIR % ' + tgt.gir_pct.join(" → ") + '</div>') + '</div>'
+   + '<div class="sec">' + svgI("cal") + 'First 30 days</div>'
+   + '<div class="seg full wk" role="group" aria-label="Week">' + wk.map((x,i) => '<button class="' + (S.planWeek===i?"on":"") + '" data-a="pweek" data-v="' + i + '">' + esc(x.label.replace("Week ","W")) + '</button>').join("") + '</div>'
+   + '<div class="card wkcard"><div class="rowb"><b class="wk-t">' + esc(w.label) + '</b><span class="small muted">' + short(w.start) + ' – ' + short(w.end) + '</span></div>'
+   + '<div class="focus"><span class="eyebrow">Focus</span>' + esc(w.focus[0].toUpperCase() + w.focus.slice(1)) + '</div>'
+   + '<div class="daylist">' + days.map(o => '<button data-a="goday" data-v="' + o.date + '" class="' + (S.date===o.date?"on":"") + '"><span class="dd"><b>' + DOW[pd(o.date).getDay()] + '</b>' + pd(o.date).getDate() + '</span><span class="dx"><b>' + esc(sessionTitle(o)) + '</b><span>' + esc(o.text) + '</span></span><span class="du">' + esc(o.duration) + '</span></button>').join("") + '</div></div>'
+   + drawer("eqt", "target", "Equipment test", eqDone + "/" + D.calendar.equipment_sessions.length + " done",
+      '<ul class="checklist">' + D.calendar.equipment_sessions.map(e => '<li class="' + (eq[e.id]?"on":"") + '"><button class="cbrow" data-a="eq" data-v="' + esc(e.id) + '" aria-pressed="' + !!eq[e.id] + '"><span class="cb">' + (eq[e.id]?"✓":"") + '</span><span class="t"><b>' + esc(e.id) + '</b> · ' + short(e.date) + ' · ' + esc(e.name) + '</span></button></li>').join("") + '</ul>')
+   + drawer("season", "cal", "Season calendar", D.calendar.milestones.length + " milestones",
+      '<div class="tl">' + D.calendar.milestones.map(m => '<div class="it small"><b>' + short(m.date) + (pd(m.date).getFullYear()!==2027 ? " " + pd(m.date).getFullYear() : "") + '</b> · ' + esc(m.what) + '</div>').join("") + '</div>')
+   + drawer("courses", "flag", "Home courses", esc(pc.short),
+      '<div class="seg full" style="margin-bottom:10px"><button data-a="pcourse" data-v="beau_chene_magnolia" class="' + (S.planCourse.includes("magnolia")?"on":"") + '">Magnolia</button><button data-a="pcourse" data-v="beau_chene_oak" class="' + (S.planCourse.includes("oak")?"on":"") + '">Oak</button></div>'
+    + '<div class="rowb"><b>' + esc(pc.name) + '</b><span class="pill">Par ' + pc.par + '</span></div>'
+    + '<table style="margin-top:8px"><tr><th>Tee</th><th>Yards</th><th>Rating</th><th>Slope</th></tr>' + pc.tees.map(t => '<tr class="' + (t.name===tee?"me":"") + '"><td>' + esc(t.name) + (t.name===tee?" ★":"") + '</td><td>' + t.yards + '</td><td>' + t.rating + '</td><td>' + t.slope + '</td></tr>').join("") + '</table>'
+    + more("holes-" + S.planCourse, "Hole by hole", '<table><tr><th>Hole</th><th>Par</th><th>Hcp</th><th>Yds</th></tr>' + pc.holes.map(h => '<tr><td>' + h.hole + '</td><td>' + h.par + '</td><td>' + h.hcp + '</td><td>' + h.yards.White + '</td></tr>').join("") + '</table>'));
 }
 
 function weekOf(date){ const d=pd(date); const off=(d.getDay()+6)%7; const mon=addD(date,-off); return [mon, addD(mon,6)]; }
-const SB_KEYS = ["Streak","Month-one number","PBs","Back feel","Next week's focus"];
-const sbLines = a => a.map((t,i)=>`<div class="sbline"><div class="n">${i+1}</div><div><span class="k">${SB_KEYS[i]}</span>${esc(t)}</div></div>`).join("");
+const SB_KEYS = ["Streak","Month-one number","PBs","Next week's focus"];
+const sbLines = a => a.map((t,i) => '<div class="sbline"><span class="ck">✓</span><div><span class="k">' + SB_KEYS[i] + '</span>' + esc(t) + '</div></div>').join("");
+const cap = s => s[0].toUpperCase() + s.slice(1);
 function boardView(){
   const date = S.date, [mon,sun] = weekOf(date);
-  const inWk = Object.keys(S.checkins).filter(d=>d>=mon&&d<=sun&&S.checkins[d].back).sort();
-  const cnt = {green:0,yellow:0,red:0}; inWk.forEach(d=>{ if(cnt[S.checkins[d].back]!==undefined) cnt[S.checkins[d].back]++; });
-  const none = 7 - inWk.length;
-  const nextMon = addD(sun,1), nw = D.calendar.onboarding_weeks.find(w=>nextMon>=w.start&&nextMon<=w.end);
+  const inWk = Object.keys(S.checkins).filter(d => d>=mon && d<=sun && ciDone(S.checkins[d])).sort();
+  const nextMon = addD(sun,1), nw = D.calendar.onboarding_weeks.find(w => nextMon>=w.start && nextMon<=w.end);
   const st = streak(date);
-  const wkLogs = S.drillLogs.filter(l => l.date>=mon && l.date<=sun);
-  const live = [`${st} day${st===1?"":"s"}.`,
-    "7-iron face-to-path spread: waiting on your Day 1 Mevo baseline.",
-    "None yet. The streak is the win.",
-    `${cnt.green} green, ${cnt.yellow} yellow, ${cnt.red} red${none?`, ${none} no tap`:""}.`,
-    nw ? `${nw.focus[0].toUpperCase()+nw.focus.slice(1)}.` : "Face control."];
-  const ex = ["7 days, your longest yet.",
-    "7-iron face-to-path spread 4.8° → 3.9° (19% tighter, goal hit).",
-    "7-iron smash 1.31 · longest streak 7.",
-    "6 green, 1 yellow, 0 red.",
-    `${D.calendar.onboarding_weeks[1].focus[0].toUpperCase()+D.calendar.onboarding_weeks[1].focus.slice(1)}.`];
-  const sessions = S.drillLogs.length, reps = S.drillLogs.reduce((a,l)=>a+l.reps,0);
-  const ciTotal = Object.values(S.checkins).filter(c=>c.back).length;
-  const liveHead = st >= 3 ? `${st}-day streak. Keep it rolling.` : inWk.length ? `${inWk.length} check-in${inWk.length>1?"s":""} this week. Stack the days.` : "Fresh week. Three taps tomorrow starts it.";
-  const when = D.schedule.sunday_scoreboard.replace("Sunday ","").replace(/^19:00$/, "7:00 PM");
-  return `
-  <div class="card fhero sb-hero"><div class="rowb"><span class="eyebrow">Week 1 recap · Sun Jan 17</span><span class="pill ex">Example data</span></div>
-    <div class="head">7-iron spread 19% tighter. Week-one win banked.</div>
-    <div class="tpills"><span class="tpill up">🔥 7-day streak</span><span class="tpill up">↓ 0.9° spread</span></div>
-    <div style="margin-top:12px">${sbLines(ex)}</div></div>
-  <div class="card"><div class="rowb"><h2>Your week so far</h2><span class="pill line">${short(mon)} – ${short(sun)}</span></div>
-    <div style="font-size:18px;font-weight:800;letter-spacing:-.3px;margin:8px 0 10px">${esc(liveHead)}</div>
-    <div class="tpills"><span class="tpill ${st?"up":""}">${st}-day streak</span><span class="tpill">${inWk.length}/7 check-ins</span><span class="tpill">${wkLogs.length} practice session${wkLogs.length===1?"":"s"}</span></div>
-    <div style="margin-top:8px">${sbLines(live)}</div></div>
-  <div class="grid3"><div class="stat"><b>${ciTotal}</b><span>check-ins</span></div><div class="stat"><b>${sessions}</b><span>drill sessions</span></div><div class="stat"><b>${reps}</b><span>reps logged</span></div></div>
-  <div class="tiny muted" style="margin:12px 4px 0">Arrives Sundays at ${esc(when)} CT · exactly five lines.</div>
-  <button class="btn line sm" style="margin-top:14px" data-a="reset">Reset preview data on this phone</button>`;
+  const wkLogs = S.drillLogs.filter(l => l.date>=mon && l.date<=sun), wkReps = wkLogs.reduce((a,l)=>a+l.reps,0);
+  const live = [st + " day" + (st===1?"":"s") + ".", "7-iron face-to-path spread: waiting on your Day 1 Mevo baseline.", "None yet. The streak is the win.", nw ? cap(nw.focus) + "." : "Face control."];
+  const ex = ["7 days, your longest yet.", "7-iron face-to-path spread 4.8° → 3.9° (goal hit).", "7-iron smash 1.31.", cap(D.calendar.onboarding_weeks[1].focus) + "."];
+  return '<div class="card fhero sb-hero"><div class="rowb"><span class="eyebrow">Week 1 · Sun Jan 17</span><span class="pill ex">Example data</span></div>'
+   + '<div class="sb-big"><b>19<small>%</small></b><span>tighter 7-iron spread</span></div>'
+   + '<div class="tiles dk"><div><b>7</b><span>day streak</span></div><div><b>3.9°</b><span>face-to-path</span></div><div><b>1.31</b><span>7i smash</span></div></div>'
+   + '<div class="sb-wins">' + sbLines(ex) + '</div></div>'
+   + '<div class="card wk-now"><div class="rowb"><h2>This week</h2><span class="pill line">' + short(mon) + ' – ' + short(sun) + '</span></div>'
+   + '<div class="tiles"><div><b>' + st + '</b><span>streak</span></div><div><b>' + inWk.length + '<small>/7</small></b><span>check-ins</span></div><div><b>' + wkLogs.length + '</b><span>sessions</span></div><div><b>' + wkReps + '</b><span>reps</span></div></div>'
+   + '<div class="sb-wins">' + sbLines(live) + '</div></div>'
+   + '<button class="btn line sm" style="margin-top:6px" data-a="reset">Reset preview data</button>';
 }
 
 /* ---------- insights (Arccos-style: Top Opportunities · Strokes Gained (est.) · Miss Patterns · Smart Distances) ---------- */
@@ -569,10 +508,10 @@ function insightsView(){
       ${x.shots.length ? `<div class="logrow"><div><b>${x.shots.length} Mevo shots</b><div class="tiny muted">${Object.entries(x.shots.reduce((a,s)=>(a[s.club]=(a[s.club]||0)+1,a),{})).map(([c,n])=>`${esc(c)} ×${n}`).join(" · ")}</div></div><button class="btn line sm" data-a="insclearshots">Clear</button></div>`:""}
       <div class="tiny muted" style="margin-top:8px">Saved on this phone only. Hole taps come from the Cues tab.</div></div>` : "";
   return `
-  <div class="card hero"><div class="rowb"><div><div class="eyebrow">Mevo · 18Birdies · hole taps</div><h2 style="font-size:21px;margin-top:2px">Your game at a glance</h2></div>${exPill(d)}</div>
-    ${d.hasReal ? `<div style="margin-top:10px">${seg("inssrc", d.mode, [["example","Example Preview"],["mine","My Logged Data"]])}</div>` : ""}
-    <div class="small muted" style="margin-top:8px">${d.mode==="example" ? `<b style="color:#7A5B00">Example Data, not your numbers.</b> ` : ""}${esc(counts)}</div>
-    <div class="grid2" style="margin-top:12px"><button class="btn" data-a="insopen" data-v="log:round">＋ Log Round</button><button class="btn alt" data-a="insopen" data-v="log:mevo">＋ Mevo Shots</button></div></div>
+  <div class="card ins-top"><div class="rowb"><h2>Your game</h2>${exPill(d)}</div>
+    ${d.hasReal ? `<div class="seg full srcseg" style="margin-top:12px">${seg("inssrc", d.mode, [["example","Example Preview"],["mine","My Logged Data"]]).replace(/^<div class="seg" role="group">|<\/div>$/g, "")}</div>` : ""}
+    <div class="tiny muted" style="margin-top:10px">${d.mode==="example" ? `<b class="exnote">Example Data, not your numbers.</b> ` : ""}${esc(counts)}</div>
+    <div class="grid2" style="margin-top:12px"><button class="btn sm" data-a="insopen" data-v="log:round">＋ Log Round</button><button class="btn alt sm" data-a="insopen" data-v="log:mevo">＋ Mevo Shots</button></div></div>
   ${insOpportunities(d, res)}${insSG(d, res)}${insMiss(d, res)}${insDist(d, res)}${mine}`;
 }
 
@@ -669,6 +608,7 @@ function insAction(a, v, el){
 }
 
 /* ---------- render ---------- */
+const demo = {cur:null};
 function render(keepScroll){
   topBar(); tabBar();
   const v = {brief:briefView, drills:drillsView, cues:cuesView, insights:insightsView, plan:planView, board:boardView}[S.tab]();
@@ -677,7 +617,9 @@ function render(keepScroll){
   const q = $("#dq"); if (q && S.focusQ){ q.focus(); q.setSelectionRange(q.value.length,q.value.length); }
   const sh = $("#sheet");
   sh.className = "sheet" + (S.sheet && !String(S.sheet).startsWith("log:") ? " has-cta" : "");
-  if (S.sheet){ sh.hidden=false; const top = sh.scrollTop; sh.innerHTML = S.sheet==="log:round" ? roundSheet() : S.sheet==="log:mevo" ? mevoSheet() : drillSheet(S.sheet); if (keepScroll) sh.scrollTop = top; document.body.style.overflow="hidden"; }
+  if (demo.cur){ demo.cur.stop(); demo.cur = null; }
+  if (S.sheet){ sh.hidden=false; const top = sh.scrollTop; sh.innerHTML = S.sheet==="log:round" ? roundSheet() : S.sheet==="log:mevo" ? mevoSheet() : drillSheet(S.sheet); if (keepScroll) sh.scrollTop = top; document.body.style.overflow="hidden";
+    const dm = $("#demo"); if (dm && CD) demo.cur = CD.attach(dm); }
   else { sh.hidden=true; sh.innerHTML=""; document.body.style.overflow=""; }
 }
 function setTab(t){ S.tab=t; S.sheet=null; save(); render(); window.scrollTo(0,0); history.replaceState(null,"","#/"+t); }
@@ -714,14 +656,14 @@ document.addEventListener("click", e => {
     case "goday": S.date=v; S.tab="brief"; window.scrollTo(0,0); break;
     case "course": S.course=v; if (!S.round.taps.some(t=>!t.undone)) S.round.course=v; break;
     case "eq": S.eqDone = S.eqDone || {}; S.eqDone[v] = !S.eqDone[v]; break;
-    case "tapci": { const c = S.checkins[S.date] || {back:null,energy:null,motivation:null}; c[el.dataset.k]=v; c.ts=Date.now(); S.checkins[S.date]=c; break; }
+    case "tapci": { const c = S.checkins[S.date] || {energy:null,motivation:null}; c[el.dataset.k]=v; c.ts=Date.now(); S.checkins[S.date]=c; break; }
     case "clearci": delete S.checkins[S.date]; break;
-    case "goproto": S.open = S.open || {}; S.open.proto = true; S.tab="cues"; save(); render(); window.scrollTo(0,0); setTimeout(()=>$("#proto")?.scrollIntoView({behavior:"smooth"}),50); history.replaceState(null,"","#/cues"); return;
+    case "demo": if (demo.cur){ if (v==="play") demo.cur.toggle(); else if (v==="replay") demo.cur.replay(); else demo.cur.step(+v.slice(4)); } return;
     case "drill": S.sheet=v; S.sheetReps=undefined; break;
     case "close": S.sheet=null; break;
     case "drillf": S.drillF=v; S.focusQ=false; break;
-    case "reps": S.sheetReps=Math.max(1,(S.sheetReps ?? defReps(S.sheet))+ +v); break;
-    case "logdrill": { const reps=S.sheetReps ?? defReps(v); S.drillLogs.push({id:v,reps,date:S.date,note:($("#dnote")?.value||"").trim(),ts:Date.now()}); toast(`Logged ${reps} ${v==="WG01"?"putts":"reps"} for ${v}`); break; }
+    case "reps": { S.sheetReps=Math.max(1,(S.sheetReps ?? defReps(S.sheet))+ +v); save(); const n=$("#sheet .stepper span"), r=$("#repn"); if (n) n.textContent=S.sheetReps; if (r) r.textContent=S.sheetReps; return; }
+    case "logdrill": { const reps=S.sheetReps ?? defReps(v); S.drillLogs.push({id:v,reps,date:S.date,note:($("#dnote")?.value||"").trim(),ts:Date.now()}); toast(`Logged ${reps} ${repUnit(v)} · ${v}`); break; }
     case "hole": holeTap(v); if (!["Undo","Quiet"].includes(v)) flashTap = v; break;
     case "newround": { const old = S.round.taps.filter(t=>!t.undone); if (old.length) S.ins.tapArchive.push({rid:"T"+(S.round.rid||Date.now()), course:S.round.course||S.course, taps:old.map(t=>({hole:t.hole,tap:t.tap}))}); }
       S.round={course:S.course,hole:1,taps:[],shadow:[],quiet:false,lastCueHole:-9,cues:0}; S.rounds++; toast("New round started"); break;
@@ -737,8 +679,6 @@ document.addEventListener("click", e => {
 document.addEventListener("input", e => {
   const el = e.target;
   if (el.id==="dq"){ S.drillQ=el.value; S.focusQ=true; save(); render(true); }
-  if (el.dataset?.a==="sleep"){ S.sleep[S.date]=+el.value; save();
-    const sleep=+el.value, circ=2*Math.PI*48; const ring=document.querySelector(".ring"); if(ring){ ring.querySelector("b").textContent=sleep; const c=ring.querySelectorAll("circle")[1]; c.setAttribute("stroke-dashoffset",circ*(1-sleep/100)); c.setAttribute("stroke", sleepCol(sleep)); } }
 });
 
 document.addEventListener("change", e => {
@@ -751,7 +691,7 @@ window.addEventListener("scroll", () => { const t = $("#top"); if (t) t.classLis
 /* ---------- boot ---------- */
 async function boot(){
   S = load();
-  try { D = await (await fetch("./data/caddie_data.json?v=6")).json(); }
+  try { D = await (await fetch("./data/caddie_data.json?v=8")).json(); }
   catch(e){ $("#view").innerHTML = `<div class="card"><b>Couldn't load Caddie data.</b><div class="small muted">Check your connection and reopen.</div></div>`; return; }
   if (!S.date || S.date < D.day_one) S.date = D.day_one;
   const h = (location.hash||"").replace("#/",""); if (TABS.some(t=>t[0]===h)) S.tab=h;
