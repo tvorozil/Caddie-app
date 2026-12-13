@@ -11,5 +11,11 @@ Accuracy & Miss Patterns (left-handed), Smart Club Distances (trimmed mean + On-
 - `insights.js` is the browser engine (a port of `caddie/insights.py`; same numbers, proven by `smoke_test/js_parity.js`).
 - Constants live in `config/insights_benchmarks.json` and ship inside `data/caddie_data.json` under `insights` (rebuild: `python3 build_data.py`).
 - Example data is always labeled "Example data". Log a round (18Birdies totals) or Mevo shots and the cards switch to *My Logged Data*; hole taps from the Cues tab flow in live. Logs are in localStorage only.
-- Cache: `sw.js` is `caddie-v1-6`; css/js/data are requested as `?v=5`.
+- Cache: `sw.js` is `caddie-v4-1`; css/js/data are requested as `?v=7`.
 - Browser check: `node smoke_test/browser_verify.js` (puppeteer-core in /workspace/golf-trainer/browser-test, system Chrome, 390x844).
+
+## v4 UI (Dec 13, 2026)
+Arccos "How it works" look: forest hero cards with green eyebrows, big tabular numbers, pill toggles, pill CTAs with a round arrow.
+- Morning check-in is Energy + Motivation only (Back check-in removed).
+- `demos.js`: animated left-handed SVG demos (13 archetypes, SMIL, offline). Every drill opens "Why this drill" + demo + 3 micro-steps + Log session.
+- Browser check: `node smoke_test/browser_verify.js` (v2 Insights regression + `browser_verify_v4.js`), writes `assets/ux_v4_*.png`.
