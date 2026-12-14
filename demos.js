@@ -1,7 +1,7 @@
-/* Caddie v4 - animated, left-handed drill demos (SMIL SVG, no video files, works offline). window.CaddieDemos */
+/* Caddie v5 - animated, left-handed drill demos (SMIL SVG, no video files, works offline). window.CaddieDemos */
 (function(root){
 "use strict";
-var T = 6, STK = "#F4B740", GOOD = "#7BE0A0", BAD = "#FF8A78", FAINT = "rgba(255,255,255,.32)", INK = "#fff";
+var T = 6, STK = "#E4ECE0", GOOD = "#7BE0A0", BAD = "#B9CBB4", FAINT = "rgba(255,255,255,.32)", INK = "#fff";
 var A = 'dur="' + T + 's" repeatCount="indefinite"';
 function kt(a){ return a.join(";"); }
 // opacity: hidden until a, fully in by b, holds until e (default .96)
@@ -70,12 +70,12 @@ S.driver = {label: "Driver strike", view: "Face-on · target left", steps: ["Tee
 S.strike = {label: "Low-point strike", view: "Face-on · target left", steps: ["Towel a few inches behind", "Hands ahead at impact", "Divot starts after the ball"], svg: function(){
   var arc = "M270,81.5A128,128 0 0 1 40,102.5";
   return target(20, 24, "← TARGET") + '<path d="M16,165H324" stroke="rgba(255,255,255,.5)" stroke-width="2"/>'
-   + '<rect x="198" y="158" width="36" height="7" rx="2" fill="#D9D3C3" opacity="0">' + appear(.04, .12) + '</rect>' + lbl(216, 150, "Towel", STK, appear(.08, .14), "middle")
+   + '<rect x="198" y="158" width="36" height="7" rx="2" fill="#E4ECE0" opacity="0">' + appear(.04, .12) + '</rect>' + lbl(216, 150, "Towel", STK, appear(.08, .14), "middle")
    + '<path d="M172,160L150,96" stroke="' + STK + '" stroke-width="3" stroke-linecap="round" opacity="0">' + win(.36, .42, .58, .6) + '</path>' + lbl(140, 90, "Hands ahead", STK, win(.38, .44, .58, .6), "end")
    + '<path d="' + arc + '" fill="none" stroke="' + FAINT + '" stroke-width="2" stroke-dasharray="4 6"/>'
    + dline(arc, GOOD, 3, 300, .44, .66) + '<rect x="-8" y="-5" width="16" height="10" rx="3" fill="#E8F1EA" opacity="0">' + move(arc, .44, .66) + win(.43, .44, .66, .68) + '</rect>'
    + '<circle r="7" fill="#fff">' + move("M175,158Q120,80 30,60", .55, .72) + '</circle>'
-   + '<ellipse cx="136" cy="168" rx="20" ry="4.5" fill="#3B2B1A" opacity="0">' + appear(.6, .66) + '</ellipse>' + lbl(136, 190, "Divot after the ball", GOOD, appear(.68, .74), "middle"); }};
+   + '<ellipse cx="136" cy="168" rx="20" ry="4.5" fill="#0b1f16" opacity="0">' + appear(.6, .66) + '</ellipse>' + lbl(136, 190, "Divot after the ball", GOOD, appear(.68, .74), "middle"); }};
 function golfer(armsVals, armsTimes, bodyMove){
   return '<g>' + (bodyMove || "")
    + '<circle cx="170" cy="50" r="12" fill="none" stroke="#fff" stroke-width="3"/><path d="M170,62V118M156,120H184M160,120L150,188M180,120L190,188M158,76H182" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>'
