@@ -7,6 +7,7 @@
   "drills/drills_merged_v1.json",
   "courses/beau_chene_magnolia.json",
   "courses/beau_chene_oak.json",
+  "caddie/practice.py",
   "caddie/back_protocol.py (read-only)",
   "../PERSONA_VOICE.md"
  ],
@@ -86,15 +87,11 @@
    "what_it_fixes": "Casting caused by lowering/pulling the trail arm in the backswing.",
    "steps_summary": "Make a backswing keeping the trail arm lifted (hands outside the head, not behind it); from the top slide the trail hand down the grip as you unwind; chip foam balls into a net; film face-on before/after.",
    "finish_position": "Short finish: hands left of the clubhead well past impact, shaft leaning toward target. Lefty cue: chest and belt buckle facing the target, weight on RIGHT foot, LEFT heel up; your LEFT hand is the one that slides.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Half swings with foam balls; minimal rotation load."
    },
-   "video_url": "https://www.youtube.com/watch?v=-6OfKwJywfI",
-   "video_title": "Here's Why You Keep Casting the Club! (Try This \"Anti-Casting\" Move To Fix It)",
-   "channel": "Athletic Motion Golf",
-   "instructor": "Mike Granato & Shaun Webb",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -116,15 +113,11 @@
    "what_it_fixes": "Throwing the clubhead from the top; poor contact.",
    "steps_summary": "Stand beside a chair; swing to the top; start down with the hips until hands reach the trail thigh and shaft is parallel; shuffle so the clubhead is over the cushion; rotate pelvis toward target while the trail arm folds in and the handle slides toward target; blend into a short swing that misses the chair and brushes the ground.",
    "finish_position": "Hips open to target, handle ahead, clubhead never drops into the chair. Lefty: set the chair on your LEFT (trail) side; your RIGHT hip leads open; your LEFT arm folds in.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Slow, segmented; little speed."
    },
-   "video_url": "https://www.youtube.com/watch?v=VA8XkpBL2ic",
-   "video_title": "Titleist Tips: How to Stop Casting the Golf Club",
-   "channel": "Titleist",
-   "instructor": "Trillium Rose (Titleist staff)",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -146,15 +139,11 @@
    "what_it_fixes": "Casting/scooping used as a squaring move because the face is open.",
    "steps_summary": "First check face position (open face causes the cast); then hit short, aggressive body-led punch shots (~120 yd 7-iron) feeling knuckles down and shaft forward; build to full swing with feedback.",
    "finish_position": "Low punch finish: arms short, shaft forward, chest past the ball. Lefty: RIGHT-side posted, LEFT knuckles feel 'down' through impact.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Short, low-speed swings."
    },
-   "video_url": "https://www.youtube.com/watch?v=3Hd1kevQh2I",
-   "video_title": "Why You Keep Casting the Golf Club (Even When You\u2019re Trying Not To)",
-   "channel": "Meandmygolf",
-   "instructor": "Andy Proudman & Piers Ward (Me and My Golf)",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -176,15 +165,11 @@
    "what_it_fixes": "Flip: hands stop and clubhead passes them through impact; lack of compression.",
    "steps_summary": "Learn that hands stay ahead (target side) of the clubhead into and past impact; rehearse 'hands to the wall, hands left, club head right'; variation with a noodle/shaft-plane in front, hands pass on the target side of it.",
    "finish_position": "Hands past the lead thigh while the clubhead is still behind them; shaft still leaning forward at hip height after impact. Lefty: your hands stay RIGHT (target side) of the clubhead; 'hands right, club left'.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Mostly slow rehearsals."
    },
-   "video_url": "https://www.youtube.com/watch?v=BKDFRCPd2yM",
-   "video_title": "The #1 Drill To Stop Flipping And Start Compressing Your Irons",
-   "channel": "Eric Cogorno Golf",
-   "instructor": "Eric Cogorno",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -206,15 +191,11 @@
    "what_it_fixes": "Early flip; adding loft at impact.",
    "steps_summary": "Lead-hand only with 3/4-iron: deloft to ~0\u00b0 and roll balls along the ground, 20-30 reps; trail-hand only, same; both hands; then 7-iron punches ~10 ft high / 50-60 yd; keep ball just ahead of center, shallow divot; gradually speed up.",
    "finish_position": "Low, held finish with lead wrist bowed/flat and hips open. Lefty: the 'lead-hand only' rep is your RIGHT hand; RIGHT wrist bowed, LEFT wrist extended (cupped) through.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Tiny swings; some single-arm wrist load."
    },
-   "video_url": "https://www.youtube.com/watch?v=ojrQzHWAvho",
-   "video_title": "4 Drills to Stop Your Flip in Golf",
-   "channel": "Top Speed Golf - Clay Ballard",
-   "instructor": "Clay Ballard",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -236,15 +217,11 @@
    "what_it_fixes": "Over-the-top downswing (hands/club move out first).",
    "steps_summary": "1) Impact bag a foot behind trail foot: from the top shift toward target and work the club down into the bag (no ball). 2) Bag in front of ball angled out: hit without spinning it. 3) Ball way back off the trail heel: to make contact you must swing down and in-to-out; ball should start right of target (RH) and draw.",
    "finish_position": "Finish after a ball-back shot: arms extended out toward the target-right (RH) side, balanced on lead side. Lefty: ball back means off your LEFT heel; the start direction is LEFT of target and curves back right; finish on RIGHT foot.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "moderate",
     "note": "Hitting an impact bag jars the wrists and spine; keep bag reps slow; ball-back shots are fine."
    },
-   "video_url": "https://www.youtube.com/watch?v=luELmi2f4fw",
-   "video_title": "This Drill Has Never Failed To Fix This Really Common Downswing Fault",
-   "channel": "ChrisRyanGolf",
-   "instructor": "Chris Ryan",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -266,15 +243,11 @@
    "what_it_fixes": "Arm-dominated backswing that can only return steep and over the top.",
    "steps_summary": "Square up alignment; posture with a club across the shoulders and turn until back faces target; then swing with arms and torso moving together ('body, body, body'), face showing loft going back, paused/slow swings; build to normal.",
    "finish_position": "Balanced, full turn-through. Lefty: RIGHT side posted, belt buckle at target, LEFT heel up; in the backswing your back faces the target (turn to your LEFT).",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "In the video the student with hip surgeries felt it less in the lower back; body-led turn spreads rotation into hips and upper back."
    },
-   "video_url": "https://www.youtube.com/watch?v=9VjTm9vsmd0",
-   "video_title": "EFFORTLESSLY Fix Your Over The Top Golf Swing",
-   "channel": "Meandmygolf",
-   "instructor": "Andy Proudman (Me and My Golf)",
    "tags": [
     "alignment_sticks"
    ],
@@ -300,15 +273,11 @@
    "what_it_fixes": "Open face; lack of face control; iron vs driver release.",
    "steps_summary": "7-iron 60-70 yd: hit left, right and straight shots by controlling toe vs heel in the follow-through; checkpoints: leading edge matches spine angle in takeaway, lead wrist flat at top; driver: tee in the grip end, choke down, tee goes from pointing at target to pointing at the trail thigh through the hit.",
    "finish_position": "Neutral finish: toe roughly matches spine angle past impact, 'handshake' trail hand. Lefty: trail hand = LEFT hand; driver feel is grip-tee pointing to your LEFT thigh.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Short controlled swings."
    },
-   "video_url": "https://www.youtube.com/watch?v=wUheFSOBpi8",
-   "video_title": "#1 Way To FIX Your Open Club Face FOR GOOD",
-   "channel": "ChrisRyanGolf",
-   "instructor": "Chris Ryan",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -330,15 +299,11 @@
    "what_it_fixes": "Open clubface rehearsed in practice swings; slice/two-way miss.",
    "steps_summary": "Film practice swing in slow-mo and freeze at impact to see the face; rehearse seeing the 'black' (closed-ish face) at halfway down and impact; then hit shots trying to finish just left of target (RH).",
    "finish_position": "Face toward the ground at hip height past impact, no chicken wing. Lefty: aim the 'miss' just RIGHT of target.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Slow rehearsals."
    },
-   "video_url": "https://www.youtube.com/watch?v=u0N6YLHmhyk",
-   "video_title": "This One Club Face Mistake is Ruining Your Golf Swing",
-   "channel": "Meandmygolf",
-   "instructor": "Andy Proudman & Piers Ward (Me and My Golf)",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -360,15 +325,11 @@
    "what_it_fixes": "Counter-clockwise (over-the-top) loop that causes slices.",
    "steps_summary": "Rehearse a clockwise loop (club up, then down flatter from inside); turn back to target; hands turn over at 3 o'clock; stronger grip and soft grip pressure; progress from small loops to a normal swing curving right-to-left (RH).",
    "finish_position": "Full release, hands rolled over, draw. Lefty: your loop is COUNTER-clockwise as seen by you and the draw curves LEFT-to-RIGHT; strengthen the grip by turning hands to the LEFT.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Rehearsal swings."
    },
-   "video_url": "https://www.youtube.com/watch?v=ziKwS6Dve0M",
-   "video_title": "Hank Haney's Simple Slice Fix | Golf Digest",
-   "channel": "Golf Digest",
-   "instructor": "Hank Haney",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -390,15 +351,11 @@
    "what_it_fixes": "Hook: face closed to an overly in-to-out path.",
    "steps_summary": "Check grip strength and ball position; Station 1: range bucket between trail foot and ball, keep clubhead outside it; Station 2: add an alignment rod in the bucket; Station 3: bucket+stick in front to the right of target so the club exits left; exaggerate cuts.",
    "finish_position": "Club exits low and left past impact (RH), abbreviated around-the-body finish. Lefty: bucket goes between your LEFT foot and the ball; club exits low and to the RIGHT.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Path drills at moderate speed."
    },
-   "video_url": "https://www.youtube.com/watch?v=BKrxVvyp0_A",
-   "video_title": "GOLF: How To Cure Your Hook For Good - Drills",
-   "channel": "Eric Cogorno Golf",
-   "instructor": "Eric Cogorno",
    "tags": [
     "alignment_sticks"
    ],
@@ -424,15 +381,11 @@
    "what_it_fixes": "Excessive in-to-out swing direction causing hooks.",
    "steps_summary": "Place a box just outside/behind the ball line to dodge on the way down; start with slow dry reps; if needed add an obstruction ~2 ft beyond and outside the hands to force a lower, more-left exit with more body rotation.",
    "finish_position": "Lower, more-left exit with chest open (RH). Lefty: lower exit to the RIGHT, chest fully open to target.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Slow dry reps first."
    },
-   "video_url": "https://www.youtube.com/watch?v=yZearhfx24I",
-   "video_title": "Drills to Stop Hooking the Golf Ball | Titleist Tips",
-   "channel": "Titleist",
-   "instructor": "Cameron McCormick & Corey Lundberg",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -454,15 +407,11 @@
    "what_it_fixes": "Quick re-hinge release that closes the face; body stays down.",
    "steps_summary": "Lead hand only (trail hand holds lead upper arm), pivot, let club swing down as if heavy into the ground about a foot behind the trail foot while the body comes up ('reeling in a big fish').",
    "finish_position": "Chest high, club still pointing down/low after impact; club reaches parallel late (mid-body). Lefty: drill hand is your RIGHT hand; LEFT hand holds the right upper arm.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "moderate",
     "note": "Body rises out of posture while swinging one-handed; keep it slow and short."
    },
-   "video_url": "https://www.youtube.com/watch?v=lb_phWAN3p4",
-   "video_title": "Why You Keep Hooking the Ball (And How Pros Avoid It) \ud83c\udfcc\ufe0f\u200d\u2642\ufe0f",
-   "channel": "Athletic Motion Golf",
-   "instructor": "Mike Granato & Shaun Webb",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -484,15 +433,11 @@
    "what_it_fixes": "Negative driver AoA (video: -6\u00b0 to about +6\u00b0) and out-to-in path.",
    "steps_summary": "Set up: ball well forward of body center, wide stance, ball teed half above crown; headcover just outside the ball; start the club on the ground ~2 ft behind the ball; swing to miss the headcover and feel low point back where the club started.",
    "finish_position": "Full driver finish, upper body stayed behind the ball, swing out right (RH). Lefty: head stays behind (to the LEFT of) the ball; feel the swing going out to the LEFT of target.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Normal swing; no added rotation."
    },
-   "video_url": "https://www.youtube.com/watch?v=ECAtLwzOvI0",
-   "video_title": "This Is The MOST COMMON Driver Fault I See!",
-   "channel": "ChrisRyanGolf",
-   "instructor": "Chris Ryan",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -514,15 +459,11 @@
    "what_it_fixes": "Low drives from hitting down with the head moving forward.",
    "steps_summary": "Test three tee heights; very narrow stance with lead foot behind the ball so you cannot lunge; head stays behind the ball; feel the pelvis drop down in transition then push up out of the lead leg through impact.",
    "finish_position": "Balanced on a narrow base, lead leg straightened through impact, head behind ball. Lefty: lead leg = RIGHT leg straightens; LEFT foot is the narrow-stance trail foot.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "moderate",
     "note": "The 'drop then push up' adds vertical force; ease in, avoid jamming the low back."
    },
-   "video_url": "https://www.youtube.com/watch?v=Z1QbsV7q5VI",
-   "video_title": "How To Hit  Up With The Driver For More Distance - Simple Golf Swing Cheat",
-   "channel": "Mark Crossfield",
-   "instructor": "Mark Crossfield",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -544,15 +485,11 @@
    "what_it_fixes": "Steep, over-the-top delivery.",
    "steps_summary": "Halfway down, exaggerate the shaft all the way flat (parallel to ground) while shoulders stay tilted; make half swings feeling how much the body must open and the legs stay flexed to square it; then hit slow shots and build up.",
    "finish_position": "Body fully open, still in posture, face squared by rotation not flip. Lefty: RIGHT side open to target, LEFT shoulder lower through impact.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "moderate",
     "note": "Requires aggressive opening with legs bent; ease rotation speed if the low back or LEFT hip complains."
    },
-   "video_url": "https://www.youtube.com/watch?v=JtktK2gyBpc",
-   "video_title": "The Best Way To Shallow The Club | Finally!",
-   "channel": "Top Speed Golf - Clay Ballard",
-   "instructor": "Clay Ballard",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -574,15 +511,11 @@
    "what_it_fixes": "Pelvis thrusting toward the ball (early extension).",
    "steps_summary": "Rod vertical on the tailbone at address; backswing: trail glute goes behind the line; downswing: shift pressure to lead foot then push up so the lead glute goes behind the line; never daylight between you and the rod.",
    "finish_position": "Lead glute against the line at impact and finish. Lefty: LEFT glute behind the line going back, RIGHT glute behind it coming through.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "TPI drill aimed at keeping the pelvis back; low load."
    },
-   "video_url": "https://www.youtube.com/watch?v=IbslJLSPA20",
-   "video_title": "Your Cure for Early Extension in the Golf Swing | Titleist Tips",
-   "channel": "Titleist",
-   "instructor": "Dave Phillips (TPI co-founder)",
    "tags": [
     "alignment_sticks"
    ],
@@ -608,15 +541,11 @@
    "what_it_fixes": "Early extension caused by the trail hip moving toward the ball.",
    "steps_summary": "Feel lead hip pulled back in line with trail hip in the backswing; imagine lead pocket on a wall, return it to the wall in transition; place a wedge under the trail heel and keep pressure on it through the downswing.",
    "finish_position": "Chest stays tipped over the ball into impact, hips back. Lefty: your 'lead pocket' is the RIGHT pocket; the club goes under your LEFT heel.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Slow rehearsal; keeps the pelvis off the ball which reduces lumbar thrust."
    },
-   "video_url": "https://www.youtube.com/watch?v=Sok_ThSzNxk",
-   "video_title": "DRILLS TO STOP EARLY EXTENSION",
-   "channel": "ChrisRyanGolf",
-   "instructor": "Chris Ryan",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -638,15 +567,11 @@
    "what_it_fixes": "Early extension from the upper body (head coming up and back).",
    "steps_summary": "Picture lines on forehead and backside against a wall; exaggerate head moving forward and slightly down in early downswing; rehearse with a split-hand grip down to the ball; ~20 reps a day.",
    "finish_position": "Head and seat stay on their lines through impact. Lefty: same, mirrored.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "moderate",
     "note": "Rehearse slowly; keep the spine neutral rather than crunching."
    },
-   "video_url": "https://www.youtube.com/watch?v=mEwbW4qTYR4",
-   "video_title": "Fix Early Extension FAST | Simple Method",
-   "channel": "Eric Cogorno Golf",
-   "instructor": "Eric Cogorno",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -668,15 +593,11 @@
    "what_it_fixes": "Reverse spine angle at the top (bump + tilt toward target).",
    "steps_summary": "Partner holds one rod at your lead ear and one at your trail hip; start with lead hip high and a little trail side bend at address; in the backswing move away from both sticks.",
    "finish_position": "At the top upper spine farther from target than the pelvis. Lefty: rods at your RIGHT ear and LEFT hip; your LEFT hip is the sore one, so the hip moves away from the rod gently.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Explicitly framed by Titleist as reducing low-back stress."
    },
-   "video_url": "https://www.youtube.com/watch?v=5Dx1ANCg-tI",
-   "video_title": "Curing a Reverse Spine Angle in the Golf Swing | Titleist Tips",
-   "channel": "Titleist",
-   "instructor": "Jason Baile (Titleist staff)",
    "tags": [
     "alignment_sticks"
    ],
@@ -701,15 +622,11 @@
    "what_it_fixes": "Reverse pivot: hips/knees move away from target, upper body toward it.",
    "steps_summary": "Rod just inside trail heel and one ~2 in. behind trail butt; club across shoulders; turn so the trail hip moves away from the rear stick and the grip ends over the inside-heel stick; keep shoulder tilt; then add club and hit shots.",
    "finish_position": "At the top weight loaded into the trail leg with shoulders still tilted. Lefty: trail leg = LEFT leg; load it gently (hip issue).",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Dry, no ball to start."
    },
-   "video_url": "https://www.youtube.com/watch?v=K1oHjBO9erU",
-   "video_title": "HOW TO STOP THE REVERSE PIVOT IN THE BACKSWING",
-   "channel": "ChrisRyanGolf",
-   "instructor": "Chris Ryan",
    "tags": [
     "alignment_sticks"
    ],
@@ -734,15 +651,11 @@
    "what_it_fixes": "Side bend kept too long (slice/out-to-in) or added too early (hook/in-to-out).",
    "steps_summary": "Understand left side bend at top \u2192 right side bend at impact (RH); rehearse holding lead-side bend too long, then adding trail-side bend too early; find the blend between the two extremes.",
    "finish_position": "Smooth transition from lead-side to trail-side bend; trail shoulder lower than lead at impact. Lefty: at the top you bend to your RIGHT; at impact to your LEFT (LEFT shoulder lower).",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Rehearsals; tilt changes should be small given the TPI back-stress finding."
    },
-   "video_url": "https://www.youtube.com/watch?v=eAPKdZ5Evuc",
-   "video_title": "STRAIGHTER SHOTS BY CONTROLLING YOUR SIDE BEND",
-   "channel": "ChrisRyanGolf",
-   "instructor": "Chris Ryan",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -764,15 +677,11 @@
    "what_it_fixes": "Standing up / flipping instead of side bending to the trail side.",
    "steps_summary": "Club across shoulders: turn back, legs flex and chest works down in transition, then lead hip turns back as trail shoulder works down; 50-100 reps no club, then with club pausing at the 45\u00b0 'straight-line release', then slow full swings.",
    "finish_position": "Chest open, shoulders still tilted, club pointing down at ~45\u00b0 past impact. Lefty: RIGHT hip turns back, LEFT shoulder works down.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "moderate",
     "note": "High rep count of side bend plus rotation; cut reps if the back complains."
    },
-   "video_url": "https://www.youtube.com/watch?v=cma9hvLFLYs",
-   "video_title": "Side Bend | Missing Piece to a Great Downswing",
-   "channel": "Top Speed Golf - Clay Ballard",
-   "instructor": "Clay Ballard",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -794,15 +703,11 @@
    "what_it_fixes": "Too little trail-side tilt at impact and hips hanging back.",
    "steps_summary": "GOLFTEC data: better players' hips are farther toward target and shoulders tilt ~39\u00b0 vs ~20\u00b0 for high handicaps; drill: push hips and butt end toward target and chip with shoulders tilted to the trail side in the follow-through; then build speed.",
    "finish_position": "Hips ahead of starting position, trail shoulder low into the follow-through. Lefty: hips move to the RIGHT (target), LEFT shoulder low.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Chip-length swings."
    },
-   "video_url": "https://www.youtube.com/watch?v=X792msWIk7k",
-   "video_title": "Hip Sway and Shoulder Tilt at Impact Drill",
-   "channel": "GOLFTEC",
-   "instructor": "Nick Clearwater (GOLFTEC VP of Instruction)",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -824,15 +729,11 @@
    "what_it_fixes": "Lateral hip sway away from or toward target.",
    "steps_summary": "Put a rolling chair against the trail side; turn without bumping it or moving away; keep sternum over the chair (tilt away from target); shifters may start slightly off the chair; then make easy 3/4 swings with the feel.",
    "finish_position": "Stable lower body, sternum behind the ball at the top, balanced finish. Lefty: chair on your LEFT (trail) side; it directly protects the sore LEFT hip from sliding.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Low-speed turns; anti-sway protects the trail hip."
    },
-   "video_url": "https://www.youtube.com/watch?v=6dN5cj_AB8I",
-   "video_title": "Hip Sway = Consistency Killer... Simple 1 Drill Fix",
-   "channel": "Top Speed Golf - Clay Ballard",
-   "instructor": "Top Speed Golf instructor (name not stated in video; refers to Clay Ballard in third person)",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -853,15 +754,11 @@
    "what_it_fixes": "Sway away from or toward the target; over-rotating the pelvis.",
    "steps_summary": "Straddle an alignment stick at center; hold a club on the belt buckle as a plumb bob; turn so the buckle moves to the inside of the trail ankle (not past it) keeping trail-leg angle; repeat eyes closed, then add arms, then swing.",
    "finish_position": "At the top buckle over inside of trail ankle, hips ~45\u00b0. Lefty: buckle moves toward the inside of your LEFT ankle; don't push it outside.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Very low load; internal rotation into the trail hip should be pain-free; stop if the LEFT hip pinches."
    },
-   "video_url": "https://www.youtube.com/watch?v=i_mJli-aXi0",
-   "video_title": "Fix Your Sway & Backswing Rotation FAST! (Make a Tour Level Pivot)",
-   "channel": "Athletic Motion Golf",
-   "instructor": "Mike Granato & Shaun Webb",
    "tags": [
     "alignment_sticks"
    ],
@@ -886,15 +783,11 @@
    "what_it_fixes": "Ground forces too late; arm-driven speed.",
    "steps_summary": "Squat as arms rise, jump as arms come down; with golf grip; jump along the 'surf line' from trail toe to lead heel with lead leg doing more; optional non-bouncing medicine ball slam; then swings with the same feel.",
    "finish_position": "Lead leg posted and straight, arms thrown down/through. Lefty: surf line runs from your LEFT toe to RIGHT heel; RIGHT leg does more of the jump.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "caution",
     "note": "Jumping and medicine-ball slams are ballistic; Titleist's own disclaimer says not suitable for everyone. Do bodyweight only, small hops, clear with a clinician given the lumbar/hip issue."
    },
-   "video_url": "https://www.youtube.com/watch?v=8R9jWDGCQH4",
-   "video_title": "Boost Your Clubhead Speed with this Vertical Jump Drill | Titleist Tips",
-   "channel": "Titleist",
-   "instructor": "Dr. Greg Rose (TPI co-founder)",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -915,15 +808,11 @@
    "what_it_fixes": "Arms-only power; not using legs/hips.",
    "steps_summary": "Old driver held knee-high (never lowered, so nothing to hit); load onto trail instep; replant lead foot and uncoil; listen to the swoosh and drive the legs harder to make it louder while staying balanced; 5-10 min daily.",
    "finish_position": "Balanced full finish facing target. Lefty: load into LEFT instep (go easy on the sore hip), replant RIGHT foot.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "moderate",
     "note": "Repeated speed swings; keep volume small and stop on any back/LEFT-hip pain."
    },
-   "video_url": "https://www.youtube.com/watch?v=x1NehGi8tyI",
-   "video_title": "MY FAVORITE DRILL FOR MORE CLUBHEAD SPEED (Do It Anywhere)",
-   "channel": "Paul Wilson Golf",
-   "instructor": "Paul Wilson",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -944,15 +833,11 @@
    "what_it_fixes": "Hitting the ground behind the ball; hips driving forward and flicking.",
    "steps_summary": "Stand with trail foot directly behind lead foot (in line) so balance forces body alignment; hit shots holding balance; 'throw' the club on an arc toward the ball (handle to body) rather than steering down the line.",
    "finish_position": "Balanced on the lead foot, chest, navel and pelvis stacked. Lefty: LEFT foot behind RIGHT foot; finish stacked on RIGHT foot.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Narrow base means slower, smaller swings; low lumbar load."
    },
-   "video_url": "https://www.youtube.com/watch?v=rbID2C3C2zY",
-   "video_title": "How To Hit the Ball Then The Turf With Your Irons - Magic Drill",
-   "channel": "Danny Maude",
-   "instructor": "Danny Maude",
    "tags": [
     "alignment_sticks"
    ],
@@ -978,15 +863,11 @@
    "what_it_fixes": "Fat contact; low point behind the ball.",
    "steps_summary": "Ball position for 7-iron between sternum and lead chest; towel a few inches behind the ball; centered backswing, small bump to lead side then turn; never touch the towel; divot should start after the ball; move towel closer as you improve.",
    "finish_position": "Weight on lead side, divot ahead of ball. Lefty: lead side = RIGHT side; towel sits on the LEFT (behind) the ball.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Normal iron swing; no added strain."
    },
-   "video_url": "https://www.youtube.com/watch?v=VpySB09vqRE",
-   "video_title": "Golf Swing Fundamentals: Controlling Low Point and Making Solid Contact | Titleist Tips",
-   "channel": "Titleist",
-   "instructor": "Tom Patri (Titleist staff)",
    "tags": [],
    "equipment": [],
    "pairs_with": {
@@ -1008,15 +889,11 @@
    "what_it_fixes": "Hanging back because of an open face; poor low point.",
    "steps_summary": "Alignment sticks for target line and ball position; build impact with club parallel to ground and toe tipped slightly down; unwind shoulders from there into a short crisp shot; then start from the ball and pass through the same positions.",
    "finish_position": "Short finish, rotated onto lead foot, face controlled. Lefty: rotate onto RIGHT foot.",
-   "lefty_notes": "Lefty: mirror the video. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
+   "lefty_notes": "Lefty: the diagrams are already drawn lefty. Your lead side is your RIGHT side (right foot, right hip, right arm); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Video is right-handed: mirror every direction.",
    "back_safety": {
     "level": "low",
     "note": "Short swings."
    },
-   "video_url": "https://www.youtube.com/watch?v=zFbVxjkQDoI",
-   "video_title": "Low Point Control Drill | Martin Chuck | Tour Striker Golf Academy",
-   "channel": "Tour Striker Golf",
-   "instructor": "Martin Chuck (description: Golf Digest '50 Best Teachers' #7)",
    "tags": [
     "alignment_sticks"
    ],
@@ -4388,6 +4265,3197 @@
    "round": "id,date,course_id,holes,par,score,fir_hit,fir_total,penalties,gir_hit,gir_total,up_and_down_hit,up_and_down_total,putts,three_putts,blowups?,fir_miss{left,right}?,gir_miss{left,right,short,long}?",
    "tap": "rid,course_id,hole,tap(Good|Left|Right|Short|Blow-up)",
    "shot": "club,carry,total?,lateral_ss? (+ = LEFT / slice side for Thad, - = RIGHT / hook side)"
+  }
+ },
+ "practice": {
+  "constants": {
+   "goal_hcp": 9,
+   "complete_pct": 0.7,
+   "categories": {
+    "tee_left": {
+     "area": "driving",
+     "title": "Tee ball left",
+     "sub": "slice side",
+     "faults": [
+      "F04",
+      "F03"
+     ],
+     "lead": [
+      "AS02",
+      "D08"
+     ],
+     "challenges": [
+      "CH_GATE_DR"
+     ]
+    },
+    "tee_right": {
+     "area": "driving",
+     "title": "Tee ball right",
+     "sub": "hook side",
+     "faults": [
+      "F05"
+     ],
+     "lead": [
+      "AS03",
+      "D11"
+     ],
+     "challenges": [
+      "CH_GATE_DR"
+     ]
+    },
+    "approach_strike": {
+     "area": "approach",
+     "title": "Approach short",
+     "sub": "fat / thin strike",
+     "faults": [
+      "F12",
+      "F02",
+      "F01"
+     ],
+     "lead": [
+      "D30",
+      "D29"
+     ],
+     "challenges": [
+      "CH_7I_BOX",
+      "CH_WEDGE_LADDER"
+     ]
+    },
+    "approach_line": {
+     "area": "approach",
+     "title": "Approach offline",
+     "sub": "start line",
+     "faults": [
+      "F04",
+      "F05",
+      "F03"
+     ],
+     "lead": [
+      "AS02"
+     ],
+     "lead_right": [
+      "AS03"
+     ],
+     "challenges": [
+      "CH_7I_BOX"
+     ]
+    },
+    "short_game": {
+     "area": "short_game",
+     "title": "Up & downs",
+     "sub": "chips and pitches",
+     "faults": [
+      "F09",
+      "F12"
+     ],
+     "lead": [
+      "D24",
+      "D30"
+     ],
+     "challenges": [
+      "CH_CHIP_ZONE",
+      "CH_UPDOWN_9"
+     ]
+    },
+    "lag_putting": {
+     "area": "putting",
+     "title": "Three-putts",
+     "sub": "lag pace",
+     "faults": [
+      "PUTT_PACE",
+      "PUTT_READ",
+      "PUTT_START"
+     ],
+     "lead": [
+      "PT01",
+      "WG01",
+      "PT02"
+     ],
+     "challenges": [
+      "CH_LAG_LADDER",
+      "CH_GATE_4FT"
+     ]
+    },
+    "blowups": {
+     "area": "driving",
+     "title": "Blow-up holes",
+     "sub": "setup and safe miss",
+     "faults": [
+      "SETUP"
+     ],
+     "lead": [
+      "AS01",
+      "AS02"
+     ],
+     "challenges": [
+      "CH_FAIRWAY_14"
+     ]
+    }
+   },
+   "cat_order": [
+    "tee_left",
+    "tee_right",
+    "approach_strike",
+    "approach_line",
+    "short_game",
+    "lag_putting",
+    "blowups"
+   ],
+   "default_focus": [
+    "tee_left",
+    "approach_strike",
+    "lag_putting"
+   ],
+   "challenges": [
+    {
+     "id": "CH_GATE_DR",
+     "name": "Driver Start-Line Gate",
+     "area": "driving",
+     "src": "mevo",
+     "club": "Dr",
+     "balls": 10,
+     "max": 10,
+     "rule": "window",
+     "unit": "in the window",
+     "window_yd": [
+      25,
+      20,
+      16,
+      13,
+      10
+     ],
+     "target": [
+      6,
+      6,
+      7,
+      7,
+      8
+     ],
+     "bench": [
+      3,
+      5,
+      7,
+      9
+     ],
+     "how": "10 drivers at one target. A ball scores if it finishes inside the window, left or right."
+    },
+    {
+     "id": "CH_FAIRWAY_14",
+     "name": "Fairway Finder 14",
+     "area": "driving",
+     "src": "mevo",
+     "club": "Dr",
+     "balls": 14,
+     "max": 14,
+     "rule": "window",
+     "unit": "fairways",
+     "window_yd": [
+      30,
+      25,
+      20,
+      17,
+      15
+     ],
+     "target": [
+      7,
+      8,
+      8,
+      9,
+      10
+     ],
+     "bench": [
+      5,
+      7,
+      9,
+      11
+     ],
+     "how": "Play the 14 driving holes in your head. Full routine, new target every ball."
+    },
+    {
+     "id": "CH_7I_BOX",
+     "name": "7-Iron Green Box",
+     "area": "approach",
+     "src": "mevo",
+     "club": "7i",
+     "balls": 10,
+     "max": 10,
+     "rule": "box",
+     "unit": "in the box",
+     "window_yd": [
+      15,
+      12,
+      10,
+      8,
+      7
+     ],
+     "depth_yd": [
+      15,
+      12,
+      10,
+      8,
+      7
+     ],
+     "target": [
+      5,
+      5,
+      6,
+      6,
+      7
+     ],
+     "bench": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "how": "10 seven-irons at one flag. Scores if it lands inside the box: on line and pin-high to your stock carry."
+    },
+    {
+     "id": "CH_WEDGE_LADDER",
+     "name": "Wedge Ladder 50\u00b770\u00b790",
+     "area": "approach",
+     "src": "mevo",
+     "club": "wedge",
+     "balls": 9,
+     "max": 18,
+     "rule": "ladder",
+     "unit": "points",
+     "distances": [
+      50,
+      70,
+      90
+     ],
+     "inner_yd": [
+      5,
+      4,
+      4,
+      3,
+      3
+     ],
+     "outer_yd": [
+      10,
+      8,
+      7,
+      6,
+      5
+     ],
+     "target": [
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "bench": [
+      5,
+      8,
+      11,
+      14
+     ],
+     "how": "50, 70, 90 carry, three times through. 2 points close, 1 point near."
+    },
+    {
+     "id": "CH_CHIP_ZONE",
+     "name": "Chip Zone 10",
+     "area": "short_game",
+     "src": "manual",
+     "balls": 10,
+     "max": 30,
+     "rule": "points",
+     "unit": "points",
+     "target": [
+      10,
+      12,
+      14,
+      16,
+      18
+     ],
+     "bench": [
+      8,
+      12,
+      16,
+      22
+     ],
+     "how": "10 chips from the fringe. 3 holed, 2 inside 3 ft, 1 inside 6 ft."
+    },
+    {
+     "id": "CH_UPDOWN_9",
+     "name": "Up & Down 9",
+     "area": "short_game",
+     "src": "manual",
+     "balls": 9,
+     "max": 9,
+     "rule": "count",
+     "unit": "saves",
+     "target": [
+      3,
+      3,
+      4,
+      4,
+      5
+     ],
+     "bench": [
+      2,
+      3,
+      4,
+      6
+     ],
+     "how": "9 spots round the green, one ball each. Chip and putt out."
+    },
+    {
+     "id": "CH_LAG_LADDER",
+     "name": "Lag Ladder 20\u00b730\u00b740",
+     "area": "putting",
+     "src": "manual",
+     "balls": 9,
+     "max": 9,
+     "rule": "count",
+     "unit": "inside 3 ft",
+     "target": [
+      5,
+      6,
+      6,
+      7,
+      8
+     ],
+     "bench": [
+      4,
+      5,
+      7,
+      8
+     ],
+     "how": "3 balls each from 20, 30 and 40 ft. Every ball has to stop inside 3 ft."
+    },
+    {
+     "id": "CH_GATE_4FT",
+     "name": "4-Foot Gate 20",
+     "area": "putting",
+     "src": "manual",
+     "balls": 20,
+     "max": 20,
+     "rule": "count",
+     "unit": "made",
+     "target": [
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "bench": [
+      11,
+      13,
+      15,
+      18
+     ],
+     "how": "20 putts from 4 ft through a tee gate. Count the makes."
+    }
+   ],
+   "bench_hcp": [
+    25,
+    15,
+    9,
+    0
+   ],
+   "level_passes": 2,
+   "warmup_min": 5,
+   "wedges": [
+    "PW",
+    "GW",
+    "SW",
+    "LW"
+   ],
+   "note": "Challenge targets and the 25/15/9/0 benchmark line are Caddie planning assumptions. The 9-handicap goal benchmark is extrapolated from the 15 and 10 benchmarks."
+  },
+  "example_attempts": {
+   "CH_GATE_DR": [
+    {
+     "score": 4,
+     "level": 1
+    },
+    {
+     "score": 6,
+     "level": 1
+    },
+    {
+     "score": 5,
+     "level": 1
+    },
+    {
+     "score": 7,
+     "level": 1
+    },
+    {
+     "score": 6,
+     "level": 2
+    },
+    {
+     "score": 7,
+     "level": 2
+    },
+    {
+     "score": 5,
+     "level": 3
+    }
+   ],
+   "CH_7I_BOX": [
+    {
+     "score": 3,
+     "level": 1
+    },
+    {
+     "score": 4,
+     "level": 1
+    },
+    {
+     "score": 5,
+     "level": 1
+    },
+    {
+     "score": 6,
+     "level": 1
+    },
+    {
+     "score": 4,
+     "level": 2
+    }
+   ],
+   "CH_LAG_LADDER": [
+    {
+     "score": 4,
+     "level": 1
+    },
+    {
+     "score": 5,
+     "level": 1
+    },
+    {
+     "score": 6,
+     "level": 1
+    }
+   ],
+   "CH_CHIP_ZONE": [
+    {
+     "score": 9,
+     "level": 1
+    },
+    {
+     "score": 11,
+     "level": 1
+    },
+    {
+     "score": 12,
+     "level": 1
+    },
+    {
+     "score": 13,
+     "level": 1
+    }
+   ]
+  },
+  "example_computed": {
+   "gaps": {
+    "goal_hcp": 9,
+    "goal_score": 81.6,
+    "n_rounds": 4,
+    "areas": [
+     {
+      "id": "driving",
+      "name": "Driving",
+      "sg": -2.1,
+      "base": -1.85,
+      "now": -2.35,
+      "pct": 0
+     },
+     {
+      "id": "approach",
+      "name": "Approach",
+      "sg": -2.77,
+      "base": -2.82,
+      "now": -2.72,
+      "pct": 4
+     },
+     {
+      "id": "short_game",
+      "name": "Short Game",
+      "sg": -2.03,
+      "base": -1.62,
+      "now": -2.45,
+      "pct": 0
+     },
+     {
+      "id": "putting",
+      "name": "Putting",
+      "sg": -5.43,
+      "base": -4.68,
+      "now": -6.18,
+      "pct": 0
+     }
+    ],
+    "total_gap": -12.33,
+    "score": 96.0,
+    "to_go": 14.4
+   },
+   "miss": {
+    "categories": [
+     {
+      "id": "short_game",
+      "area": "short_game",
+      "title": "Up & downs",
+      "sub": "chips and pitches",
+      "strokes": 2.03,
+      "side": null,
+      "evidence": [
+       "rounds"
+      ],
+      "drills": [
+       "D24",
+       "D30",
+       "D22",
+       "D23"
+      ],
+      "challenges": [
+       "CH_CHIP_ZONE",
+       "CH_UPDOWN_9"
+      ]
+     },
+     {
+      "id": "lag_putting",
+      "area": "putting",
+      "title": "Three-putts",
+      "sub": "lag pace",
+      "strokes": 1.63,
+      "side": null,
+      "evidence": [
+       "rounds"
+      ],
+      "drills": [
+       "PT01",
+       "WG01",
+       "PT02"
+      ],
+      "challenges": [
+       "CH_LAG_LADDER",
+       "CH_GATE_4FT"
+      ]
+     },
+     {
+      "id": "tee_left",
+      "area": "driving",
+      "title": "Tee ball left",
+      "sub": "slice side",
+      "strokes": 1.45,
+      "side": "left",
+      "evidence": [
+       "rounds",
+       "taps",
+       "mevo"
+      ],
+      "drills": [
+       "AS02",
+       "D08",
+       "D10",
+       "D09"
+      ],
+      "challenges": [
+       "CH_GATE_DR"
+      ]
+     },
+     {
+      "id": "blowups",
+      "area": "driving",
+      "title": "Blow-up holes",
+      "sub": "setup and safe miss",
+      "strokes": 1.15,
+      "side": null,
+      "evidence": [
+       "rounds"
+      ],
+      "drills": [
+       "AS01",
+       "AS02"
+      ],
+      "challenges": [
+       "CH_FAIRWAY_14"
+      ]
+     },
+     {
+      "id": "approach_line",
+      "area": "approach",
+      "title": "Approach offline",
+      "sub": "start line",
+      "strokes": 1.06,
+      "side": "left",
+      "evidence": [
+       "rounds",
+       "mevo"
+      ],
+      "drills": [
+       "AS02",
+       "D10",
+       "D08",
+       "D09"
+      ],
+      "challenges": [
+       "CH_7I_BOX"
+      ]
+     },
+     {
+      "id": "approach_strike",
+      "area": "approach",
+      "title": "Approach short",
+      "sub": "fat / thin strike",
+      "strokes": 1.02,
+      "side": null,
+      "evidence": [
+       "rounds"
+      ],
+      "drills": [
+       "D30",
+       "D29",
+       "D31",
+       "D05"
+      ],
+      "challenges": [
+       "CH_7I_BOX",
+       "CH_WEDGE_LADDER"
+      ]
+     },
+     {
+      "id": "tee_right",
+      "area": "driving",
+      "title": "Tee ball right",
+      "sub": "hook side",
+      "strokes": 0.68,
+      "side": "right",
+      "evidence": [
+       "rounds",
+       "taps",
+       "mevo"
+      ],
+      "drills": [
+       "AS03",
+       "D11",
+       "D12",
+       "D13"
+      ],
+      "challenges": [
+       "CH_GATE_DR"
+      ]
+     }
+    ],
+    "tee_counts": {
+     "left": 36,
+     "right": 17
+    },
+    "mevo_side": {
+     "driver": "left",
+     "irons": "left"
+    },
+    "has_rounds": true,
+    "n_rounds": 4,
+    "n_shots": 84
+   },
+   "plan": {
+    "weeks": [
+     {
+      "week": 1,
+      "sessions": [
+       {
+        "key": "w1-s1",
+        "week": 1,
+        "cat": "short_game",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D24"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_CHIP_ZONE"
+         }
+        ]
+       },
+       {
+        "key": "w1-s2",
+        "week": 1,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w1-s3",
+        "week": 1,
+        "cat": "tee_left",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 2,
+      "sessions": [
+       {
+        "key": "w2-s1",
+        "week": 2,
+        "cat": "short_game",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_UPDOWN_9"
+         }
+        ]
+       },
+       {
+        "key": "w2-s2",
+        "week": 2,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "WG01"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       },
+       {
+        "key": "w2-s3",
+        "week": 2,
+        "cat": "tee_left",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D08"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 3,
+      "sessions": [
+       {
+        "key": "w3-s1",
+        "week": 3,
+        "cat": "short_game",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D22"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_CHIP_ZONE"
+         }
+        ]
+       },
+       {
+        "key": "w3-s2",
+        "week": 3,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "PT02"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w3-s3",
+        "week": 3,
+        "cat": "tee_left",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D10"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 4,
+      "sessions": [
+       {
+        "key": "w4-s1",
+        "week": 4,
+        "cat": "short_game",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D23"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_UPDOWN_9"
+         }
+        ]
+       },
+       {
+        "key": "w4-s2",
+        "week": 4,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       },
+       {
+        "key": "w4-s3",
+        "week": 4,
+        "cat": "tee_left",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D09"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": [
+     "short_game",
+     "lag_putting",
+     "tee_left"
+    ],
+    "alloc": [
+     1,
+     1,
+     1
+    ],
+    "default_focus": false,
+    "sessions_per_week": 3,
+    "minutes": 60,
+    "tech_min": 15,
+    "challenge_min": 40
+   },
+   "plan_2x45": {
+    "weeks": [
+     {
+      "week": 1,
+      "sessions": [
+       {
+        "key": "w1-s1",
+        "week": 1,
+        "cat": "short_game",
+        "minutes": 45,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 10,
+          "drill": "D24"
+         },
+         {
+          "kind": "challenge",
+          "min": 30,
+          "challenge": "CH_CHIP_ZONE"
+         }
+        ]
+       },
+       {
+        "key": "w1-s2",
+        "week": 1,
+        "cat": "lag_putting",
+        "minutes": 45,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 10,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 30,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 2,
+      "sessions": [
+       {
+        "key": "w2-s1",
+        "week": 2,
+        "cat": "short_game",
+        "minutes": 45,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 10,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 30,
+          "challenge": "CH_UPDOWN_9"
+         }
+        ]
+       },
+       {
+        "key": "w2-s2",
+        "week": 2,
+        "cat": "lag_putting",
+        "minutes": 45,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 10,
+          "drill": "WG01"
+         },
+         {
+          "kind": "challenge",
+          "min": 30,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 3,
+      "sessions": [
+       {
+        "key": "w3-s1",
+        "week": 3,
+        "cat": "short_game",
+        "minutes": 45,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 10,
+          "drill": "D22"
+         },
+         {
+          "kind": "challenge",
+          "min": 30,
+          "challenge": "CH_CHIP_ZONE"
+         }
+        ]
+       },
+       {
+        "key": "w3-s2",
+        "week": 3,
+        "cat": "lag_putting",
+        "minutes": 45,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 10,
+          "drill": "PT02"
+         },
+         {
+          "kind": "challenge",
+          "min": 30,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 4,
+      "sessions": [
+       {
+        "key": "w4-s1",
+        "week": 4,
+        "cat": "short_game",
+        "minutes": 45,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 10,
+          "drill": "D23"
+         },
+         {
+          "kind": "challenge",
+          "min": 30,
+          "challenge": "CH_UPDOWN_9"
+         }
+        ]
+       },
+       {
+        "key": "w4-s2",
+        "week": 4,
+        "cat": "lag_putting",
+        "minutes": 45,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 10,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 30,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": [
+     "short_game",
+     "lag_putting"
+    ],
+    "alloc": [
+     1,
+     1
+    ],
+    "default_focus": false,
+    "sessions_per_week": 2,
+    "minutes": 45,
+    "tech_min": 10,
+    "challenge_min": 30
+   },
+   "plan_5x90": {
+    "weeks": [
+     {
+      "week": 1,
+      "sessions": [
+       {
+        "key": "w1-s1",
+        "week": 1,
+        "cat": "short_game",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D24"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_CHIP_ZONE"
+         }
+        ]
+       },
+       {
+        "key": "w1-s2",
+        "week": 1,
+        "cat": "lag_putting",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w1-s3",
+        "week": 1,
+        "cat": "tee_left",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       },
+       {
+        "key": "w1-s4",
+        "week": 1,
+        "cat": "short_game",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_UPDOWN_9"
+         }
+        ]
+       },
+       {
+        "key": "w1-s5",
+        "week": 1,
+        "cat": "lag_putting",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "WG01"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 2,
+      "sessions": [
+       {
+        "key": "w2-s1",
+        "week": 2,
+        "cat": "short_game",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_UPDOWN_9"
+         }
+        ]
+       },
+       {
+        "key": "w2-s2",
+        "week": 2,
+        "cat": "lag_putting",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "WG01"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       },
+       {
+        "key": "w2-s3",
+        "week": 2,
+        "cat": "tee_left",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D08"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       },
+       {
+        "key": "w2-s4",
+        "week": 2,
+        "cat": "short_game",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D22"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_CHIP_ZONE"
+         }
+        ]
+       },
+       {
+        "key": "w2-s5",
+        "week": 2,
+        "cat": "lag_putting",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "PT02"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 3,
+      "sessions": [
+       {
+        "key": "w3-s1",
+        "week": 3,
+        "cat": "short_game",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D22"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_CHIP_ZONE"
+         }
+        ]
+       },
+       {
+        "key": "w3-s2",
+        "week": 3,
+        "cat": "lag_putting",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "PT02"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w3-s3",
+        "week": 3,
+        "cat": "tee_left",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D10"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       },
+       {
+        "key": "w3-s4",
+        "week": 3,
+        "cat": "short_game",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D23"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_UPDOWN_9"
+         }
+        ]
+       },
+       {
+        "key": "w3-s5",
+        "week": 3,
+        "cat": "lag_putting",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 4,
+      "sessions": [
+       {
+        "key": "w4-s1",
+        "week": 4,
+        "cat": "short_game",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D23"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_UPDOWN_9"
+         }
+        ]
+       },
+       {
+        "key": "w4-s2",
+        "week": 4,
+        "cat": "lag_putting",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       },
+       {
+        "key": "w4-s3",
+        "week": 4,
+        "cat": "tee_left",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D09"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       },
+       {
+        "key": "w4-s4",
+        "week": 4,
+        "cat": "short_game",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D24"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_CHIP_ZONE"
+         }
+        ]
+       },
+       {
+        "key": "w4-s5",
+        "week": 4,
+        "cat": "lag_putting",
+        "minutes": 90,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "WG01"
+         },
+         {
+          "kind": "challenge",
+          "min": 65,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": [
+     "short_game",
+     "lag_putting",
+     "tee_left"
+    ],
+    "alloc": [
+     2,
+     2,
+     1
+    ],
+    "default_focus": false,
+    "sessions_per_week": 5,
+    "minutes": 90,
+    "tech_min": 20,
+    "challenge_min": 65
+   },
+   "plan_default": {
+    "weeks": [
+     {
+      "week": 1,
+      "sessions": [
+       {
+        "key": "w1-s1",
+        "week": 1,
+        "cat": "tee_left",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       },
+       {
+        "key": "w1-s2",
+        "week": 1,
+        "cat": "approach_strike",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_7I_BOX"
+         }
+        ]
+       },
+       {
+        "key": "w1-s3",
+        "week": 1,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 2,
+      "sessions": [
+       {
+        "key": "w2-s1",
+        "week": 2,
+        "cat": "tee_left",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D08"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       },
+       {
+        "key": "w2-s2",
+        "week": 2,
+        "cat": "approach_strike",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D29"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_WEDGE_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w2-s3",
+        "week": 2,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "WG01"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 3,
+      "sessions": [
+       {
+        "key": "w3-s1",
+        "week": 3,
+        "cat": "tee_left",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D10"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       },
+       {
+        "key": "w3-s2",
+        "week": 3,
+        "cat": "approach_strike",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D31"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_7I_BOX"
+         }
+        ]
+       },
+       {
+        "key": "w3-s3",
+        "week": 3,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "PT02"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 4,
+      "sessions": [
+       {
+        "key": "w4-s1",
+        "week": 4,
+        "cat": "tee_left",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D09"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_DR"
+         }
+        ]
+       },
+       {
+        "key": "w4-s2",
+        "week": 4,
+        "cat": "approach_strike",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "D05"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_WEDGE_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w4-s3",
+        "week": 4,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 5
+         },
+         {
+          "kind": "technique",
+          "min": 15,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 40,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": [
+     "tee_left",
+     "approach_strike",
+     "lag_putting"
+    ],
+    "alloc": [
+     1,
+     1,
+     1
+    ],
+    "default_focus": true,
+    "sessions_per_week": 3,
+    "minutes": 60,
+    "tech_min": 15,
+    "challenge_min": 40
+   },
+   "miss_mevo_only": {
+    "categories": [
+     {
+      "id": "tee_left",
+      "area": "driving",
+      "title": "Tee ball left",
+      "sub": "slice side",
+      "strokes": null,
+      "side": "left",
+      "evidence": [
+       "mevo"
+      ],
+      "drills": [
+       "AS02",
+       "D08",
+       "D10",
+       "D09"
+      ],
+      "challenges": [
+       "CH_GATE_DR"
+      ]
+     },
+     {
+      "id": "approach_line",
+      "area": "approach",
+      "title": "Approach offline",
+      "sub": "start line",
+      "strokes": null,
+      "side": "left",
+      "evidence": [
+       "mevo"
+      ],
+      "drills": [
+       "AS02",
+       "D10",
+       "D08",
+       "D09"
+      ],
+      "challenges": [
+       "CH_7I_BOX"
+      ]
+     }
+    ],
+    "tee_counts": {
+     "left": 0,
+     "right": 0
+    },
+    "mevo_side": {
+     "driver": "left",
+     "irons": "left"
+    },
+    "has_rounds": false,
+    "n_rounds": 0,
+    "n_shots": 84
+   },
+   "mevo_scores": {
+    "CH_GATE_DR": [
+     {
+      "id": "CH_GATE_DR",
+      "level": 1,
+      "n": 10,
+      "balls": 10,
+      "complete": true,
+      "score": 10,
+      "max": 10,
+      "shots": [
+       {
+        "carry": 203.6,
+        "lat": 2.3,
+        "pts": 1
+       },
+       {
+        "carry": 223.9,
+        "lat": 22.9,
+        "pts": 1
+       },
+       {
+        "carry": 223.4,
+        "lat": 2.9,
+        "pts": 1
+       },
+       {
+        "carry": 204.4,
+        "lat": 19.0,
+        "pts": 1
+       },
+       {
+        "carry": 193.9,
+        "lat": 20.3,
+        "pts": 1
+       },
+       {
+        "carry": 204.7,
+        "lat": -3.4,
+        "pts": 1
+       },
+       {
+        "carry": 184.8,
+        "lat": 24.5,
+        "pts": 1
+       },
+       {
+        "carry": 220.7,
+        "lat": -4.0,
+        "pts": 1
+       },
+       {
+        "carry": 216.7,
+        "lat": 14.7,
+        "pts": 1
+       },
+       {
+        "carry": 209.4,
+        "lat": -4.5,
+        "pts": 1
+       }
+      ],
+      "window": 25
+     },
+     {
+      "id": "CH_GATE_DR",
+      "level": 3,
+      "n": 10,
+      "balls": 10,
+      "complete": true,
+      "score": 6,
+      "max": 10,
+      "shots": [
+       {
+        "carry": 203.6,
+        "lat": 2.3,
+        "pts": 1
+       },
+       {
+        "carry": 223.9,
+        "lat": 22.9,
+        "pts": 0
+       },
+       {
+        "carry": 223.4,
+        "lat": 2.9,
+        "pts": 1
+       },
+       {
+        "carry": 204.4,
+        "lat": 19.0,
+        "pts": 0
+       },
+       {
+        "carry": 193.9,
+        "lat": 20.3,
+        "pts": 0
+       },
+       {
+        "carry": 204.7,
+        "lat": -3.4,
+        "pts": 1
+       },
+       {
+        "carry": 184.8,
+        "lat": 24.5,
+        "pts": 0
+       },
+       {
+        "carry": 220.7,
+        "lat": -4.0,
+        "pts": 1
+       },
+       {
+        "carry": 216.7,
+        "lat": 14.7,
+        "pts": 1
+       },
+       {
+        "carry": 209.4,
+        "lat": -4.5,
+        "pts": 1
+       }
+      ],
+      "window": 16
+     },
+     {
+      "id": "CH_GATE_DR",
+      "level": 5,
+      "n": 10,
+      "balls": 10,
+      "complete": true,
+      "score": 5,
+      "max": 10,
+      "shots": [
+       {
+        "carry": 203.6,
+        "lat": 2.3,
+        "pts": 1
+       },
+       {
+        "carry": 223.9,
+        "lat": 22.9,
+        "pts": 0
+       },
+       {
+        "carry": 223.4,
+        "lat": 2.9,
+        "pts": 1
+       },
+       {
+        "carry": 204.4,
+        "lat": 19.0,
+        "pts": 0
+       },
+       {
+        "carry": 193.9,
+        "lat": 20.3,
+        "pts": 0
+       },
+       {
+        "carry": 204.7,
+        "lat": -3.4,
+        "pts": 1
+       },
+       {
+        "carry": 184.8,
+        "lat": 24.5,
+        "pts": 0
+       },
+       {
+        "carry": 220.7,
+        "lat": -4.0,
+        "pts": 1
+       },
+       {
+        "carry": 216.7,
+        "lat": 14.7,
+        "pts": 0
+       },
+       {
+        "carry": 209.4,
+        "lat": -4.5,
+        "pts": 1
+       }
+      ],
+      "window": 10
+     }
+    ],
+    "CH_FAIRWAY_14": [
+     {
+      "id": "CH_FAIRWAY_14",
+      "level": 1,
+      "n": 14,
+      "balls": 14,
+      "complete": true,
+      "score": 14,
+      "max": 14,
+      "shots": [
+       {
+        "carry": 203.6,
+        "lat": 2.3,
+        "pts": 1
+       },
+       {
+        "carry": 223.9,
+        "lat": 22.9,
+        "pts": 1
+       },
+       {
+        "carry": 223.4,
+        "lat": 2.9,
+        "pts": 1
+       },
+       {
+        "carry": 204.4,
+        "lat": 19.0,
+        "pts": 1
+       },
+       {
+        "carry": 193.9,
+        "lat": 20.3,
+        "pts": 1
+       },
+       {
+        "carry": 204.7,
+        "lat": -3.4,
+        "pts": 1
+       },
+       {
+        "carry": 184.8,
+        "lat": 24.5,
+        "pts": 1
+       },
+       {
+        "carry": 220.7,
+        "lat": -4.0,
+        "pts": 1
+       },
+       {
+        "carry": 216.7,
+        "lat": 14.7,
+        "pts": 1
+       },
+       {
+        "carry": 209.4,
+        "lat": -4.5,
+        "pts": 1
+       },
+       {
+        "carry": 210.1,
+        "lat": -0.3,
+        "pts": 1
+       },
+       {
+        "carry": 213.2,
+        "lat": 19.5,
+        "pts": 1
+       },
+       {
+        "carry": 223.2,
+        "lat": 13.8,
+        "pts": 1
+       },
+       {
+        "carry": 178.5,
+        "lat": -9.4,
+        "pts": 1
+       }
+      ],
+      "window": 30
+     },
+     {
+      "id": "CH_FAIRWAY_14",
+      "level": 3,
+      "n": 14,
+      "balls": 14,
+      "complete": true,
+      "score": 11,
+      "max": 14,
+      "shots": [
+       {
+        "carry": 203.6,
+        "lat": 2.3,
+        "pts": 1
+       },
+       {
+        "carry": 223.9,
+        "lat": 22.9,
+        "pts": 0
+       },
+       {
+        "carry": 223.4,
+        "lat": 2.9,
+        "pts": 1
+       },
+       {
+        "carry": 204.4,
+        "lat": 19.0,
+        "pts": 1
+       },
+       {
+        "carry": 193.9,
+        "lat": 20.3,
+        "pts": 0
+       },
+       {
+        "carry": 204.7,
+        "lat": -3.4,
+        "pts": 1
+       },
+       {
+        "carry": 184.8,
+        "lat": 24.5,
+        "pts": 0
+       },
+       {
+        "carry": 220.7,
+        "lat": -4.0,
+        "pts": 1
+       },
+       {
+        "carry": 216.7,
+        "lat": 14.7,
+        "pts": 1
+       },
+       {
+        "carry": 209.4,
+        "lat": -4.5,
+        "pts": 1
+       },
+       {
+        "carry": 210.1,
+        "lat": -0.3,
+        "pts": 1
+       },
+       {
+        "carry": 213.2,
+        "lat": 19.5,
+        "pts": 1
+       },
+       {
+        "carry": 223.2,
+        "lat": 13.8,
+        "pts": 1
+       },
+       {
+        "carry": 178.5,
+        "lat": -9.4,
+        "pts": 1
+       }
+      ],
+      "window": 20
+     },
+     {
+      "id": "CH_FAIRWAY_14",
+      "level": 5,
+      "n": 14,
+      "balls": 14,
+      "complete": true,
+      "score": 9,
+      "max": 14,
+      "shots": [
+       {
+        "carry": 203.6,
+        "lat": 2.3,
+        "pts": 1
+       },
+       {
+        "carry": 223.9,
+        "lat": 22.9,
+        "pts": 0
+       },
+       {
+        "carry": 223.4,
+        "lat": 2.9,
+        "pts": 1
+       },
+       {
+        "carry": 204.4,
+        "lat": 19.0,
+        "pts": 0
+       },
+       {
+        "carry": 193.9,
+        "lat": 20.3,
+        "pts": 0
+       },
+       {
+        "carry": 204.7,
+        "lat": -3.4,
+        "pts": 1
+       },
+       {
+        "carry": 184.8,
+        "lat": 24.5,
+        "pts": 0
+       },
+       {
+        "carry": 220.7,
+        "lat": -4.0,
+        "pts": 1
+       },
+       {
+        "carry": 216.7,
+        "lat": 14.7,
+        "pts": 1
+       },
+       {
+        "carry": 209.4,
+        "lat": -4.5,
+        "pts": 1
+       },
+       {
+        "carry": 210.1,
+        "lat": -0.3,
+        "pts": 1
+       },
+       {
+        "carry": 213.2,
+        "lat": 19.5,
+        "pts": 0
+       },
+       {
+        "carry": 223.2,
+        "lat": 13.8,
+        "pts": 1
+       },
+       {
+        "carry": 178.5,
+        "lat": -9.4,
+        "pts": 1
+       }
+      ],
+      "window": 15
+     }
+    ],
+    "CH_7I_BOX": [
+     {
+      "id": "CH_7I_BOX",
+      "level": 1,
+      "n": 10,
+      "balls": 10,
+      "complete": true,
+      "score": 9,
+      "max": 10,
+      "shots": [
+       {
+        "carry": 144.4,
+        "lat": 10.0,
+        "pts": 1
+       },
+       {
+        "carry": 134.7,
+        "lat": 9.2,
+        "pts": 1
+       },
+       {
+        "carry": 139.0,
+        "lat": 2.6,
+        "pts": 1
+       },
+       {
+        "carry": 137.5,
+        "lat": -2.9,
+        "pts": 1
+       },
+       {
+        "carry": 114.7,
+        "lat": -4.8,
+        "pts": 0
+       },
+       {
+        "carry": 134.2,
+        "lat": -0.5,
+        "pts": 1
+       },
+       {
+        "carry": 137.3,
+        "lat": 13.7,
+        "pts": 1
+       },
+       {
+        "carry": 141.9,
+        "lat": -8.4,
+        "pts": 1
+       },
+       {
+        "carry": 134.9,
+        "lat": 1.5,
+        "pts": 1
+       },
+       {
+        "carry": 140.7,
+        "lat": 7.5,
+        "pts": 1
+       }
+      ],
+      "window": 15,
+      "depth": 15,
+      "stock": 137.4
+     },
+     {
+      "id": "CH_7I_BOX",
+      "level": 3,
+      "n": 10,
+      "balls": 10,
+      "complete": true,
+      "score": 8,
+      "max": 10,
+      "shots": [
+       {
+        "carry": 144.4,
+        "lat": 10.0,
+        "pts": 1
+       },
+       {
+        "carry": 134.7,
+        "lat": 9.2,
+        "pts": 1
+       },
+       {
+        "carry": 139.0,
+        "lat": 2.6,
+        "pts": 1
+       },
+       {
+        "carry": 137.5,
+        "lat": -2.9,
+        "pts": 1
+       },
+       {
+        "carry": 114.7,
+        "lat": -4.8,
+        "pts": 0
+       },
+       {
+        "carry": 134.2,
+        "lat": -0.5,
+        "pts": 1
+       },
+       {
+        "carry": 137.3,
+        "lat": 13.7,
+        "pts": 0
+       },
+       {
+        "carry": 141.9,
+        "lat": -8.4,
+        "pts": 1
+       },
+       {
+        "carry": 134.9,
+        "lat": 1.5,
+        "pts": 1
+       },
+       {
+        "carry": 140.7,
+        "lat": 7.5,
+        "pts": 1
+       }
+      ],
+      "window": 10,
+      "depth": 10,
+      "stock": 137.4
+     },
+     {
+      "id": "CH_7I_BOX",
+      "level": 5,
+      "n": 10,
+      "balls": 10,
+      "complete": true,
+      "score": 4,
+      "max": 10,
+      "shots": [
+       {
+        "carry": 144.4,
+        "lat": 10.0,
+        "pts": 0
+       },
+       {
+        "carry": 134.7,
+        "lat": 9.2,
+        "pts": 0
+       },
+       {
+        "carry": 139.0,
+        "lat": 2.6,
+        "pts": 1
+       },
+       {
+        "carry": 137.5,
+        "lat": -2.9,
+        "pts": 1
+       },
+       {
+        "carry": 114.7,
+        "lat": -4.8,
+        "pts": 0
+       },
+       {
+        "carry": 134.2,
+        "lat": -0.5,
+        "pts": 1
+       },
+       {
+        "carry": 137.3,
+        "lat": 13.7,
+        "pts": 0
+       },
+       {
+        "carry": 141.9,
+        "lat": -8.4,
+        "pts": 0
+       },
+       {
+        "carry": 134.9,
+        "lat": 1.5,
+        "pts": 1
+       },
+       {
+        "carry": 140.7,
+        "lat": 7.5,
+        "pts": 0
+       }
+      ],
+      "window": 7,
+      "depth": 7,
+      "stock": 137.4
+     }
+    ],
+    "CH_WEDGE_LADDER": [
+     {
+      "id": "CH_WEDGE_LADDER",
+      "level": 1,
+      "n": 9,
+      "balls": 9,
+      "complete": true,
+      "score": 2,
+      "max": 18,
+      "shots": [
+       {
+        "carry": 107.9,
+        "lat": 5.1,
+        "target": 50,
+        "pts": 0
+       },
+       {
+        "carry": 106.9,
+        "lat": -3.5,
+        "target": 70,
+        "pts": 0
+       },
+       {
+        "carry": 109.2,
+        "lat": 1.5,
+        "target": 90,
+        "pts": 0
+       },
+       {
+        "carry": 102.7,
+        "lat": 1.2,
+        "target": 50,
+        "pts": 0
+       },
+       {
+        "carry": 71.3,
+        "lat": 5.8,
+        "target": 70,
+        "pts": 2
+       },
+       {
+        "carry": 104.4,
+        "lat": 5.0,
+        "target": 90,
+        "pts": 0
+       },
+       {
+        "carry": 99.3,
+        "lat": -3.0,
+        "target": 50,
+        "pts": 0
+       },
+       {
+        "carry": 105.0,
+        "lat": -0.5,
+        "target": 70,
+        "pts": 0
+       },
+       {
+        "carry": 102.2,
+        "lat": 1.2,
+        "target": 90,
+        "pts": 0
+       }
+      ],
+      "inner": 5,
+      "outer": 10
+     },
+     {
+      "id": "CH_WEDGE_LADDER",
+      "level": 3,
+      "n": 9,
+      "balls": 9,
+      "complete": true,
+      "score": 2,
+      "max": 18,
+      "shots": [
+       {
+        "carry": 107.9,
+        "lat": 5.1,
+        "target": 50,
+        "pts": 0
+       },
+       {
+        "carry": 106.9,
+        "lat": -3.5,
+        "target": 70,
+        "pts": 0
+       },
+       {
+        "carry": 109.2,
+        "lat": 1.5,
+        "target": 90,
+        "pts": 0
+       },
+       {
+        "carry": 102.7,
+        "lat": 1.2,
+        "target": 50,
+        "pts": 0
+       },
+       {
+        "carry": 71.3,
+        "lat": 5.8,
+        "target": 70,
+        "pts": 2
+       },
+       {
+        "carry": 104.4,
+        "lat": 5.0,
+        "target": 90,
+        "pts": 0
+       },
+       {
+        "carry": 99.3,
+        "lat": -3.0,
+        "target": 50,
+        "pts": 0
+       },
+       {
+        "carry": 105.0,
+        "lat": -0.5,
+        "target": 70,
+        "pts": 0
+       },
+       {
+        "carry": 102.2,
+        "lat": 1.2,
+        "target": 90,
+        "pts": 0
+       }
+      ],
+      "inner": 4,
+      "outer": 7
+     },
+     {
+      "id": "CH_WEDGE_LADDER",
+      "level": 5,
+      "n": 9,
+      "balls": 9,
+      "complete": true,
+      "score": 2,
+      "max": 18,
+      "shots": [
+       {
+        "carry": 107.9,
+        "lat": 5.1,
+        "target": 50,
+        "pts": 0
+       },
+       {
+        "carry": 106.9,
+        "lat": -3.5,
+        "target": 70,
+        "pts": 0
+       },
+       {
+        "carry": 109.2,
+        "lat": 1.5,
+        "target": 90,
+        "pts": 0
+       },
+       {
+        "carry": 102.7,
+        "lat": 1.2,
+        "target": 50,
+        "pts": 0
+       },
+       {
+        "carry": 71.3,
+        "lat": 5.8,
+        "target": 70,
+        "pts": 2
+       },
+       {
+        "carry": 104.4,
+        "lat": 5.0,
+        "target": 90,
+        "pts": 0
+       },
+       {
+        "carry": 99.3,
+        "lat": -3.0,
+        "target": 50,
+        "pts": 0
+       },
+       {
+        "carry": 105.0,
+        "lat": -0.5,
+        "target": 70,
+        "pts": 0
+       },
+       {
+        "carry": 102.2,
+        "lat": 1.2,
+        "target": 90,
+        "pts": 0
+       }
+      ],
+      "inner": 3,
+      "outer": 5
+     }
+    ]
+   },
+   "levels": {
+    "CH_GATE_DR": {
+     "id": "CH_GATE_DR",
+     "level": 3,
+     "passes": 0,
+     "need": 2,
+     "target": 7,
+     "pb": 7,
+     "last": 5,
+     "avg5": 6.0,
+     "n": 7,
+     "leveled_up": false
+    },
+    "CH_7I_BOX": {
+     "id": "CH_7I_BOX",
+     "level": 2,
+     "passes": 0,
+     "need": 2,
+     "target": 5,
+     "pb": 6,
+     "last": 4,
+     "avg5": 4.4,
+     "n": 5,
+     "leveled_up": false
+    },
+    "CH_LAG_LADDER": {
+     "id": "CH_LAG_LADDER",
+     "level": 2,
+     "passes": 0,
+     "need": 2,
+     "target": 6,
+     "pb": 6,
+     "last": 6,
+     "avg5": 5.0,
+     "n": 3,
+     "leveled_up": true
+    },
+    "CH_CHIP_ZONE": {
+     "id": "CH_CHIP_ZONE",
+     "level": 2,
+     "passes": 0,
+     "need": 2,
+     "target": 12,
+     "pb": 13,
+     "last": 13,
+     "avg5": 11.3,
+     "n": 4,
+     "leveled_up": false
+    }
+   },
+   "index": {
+    "index": 14.4,
+    "rows": [
+     {
+      "id": "CH_GATE_DR",
+      "plays_like": 12.0,
+      "level": 3,
+      "pb": 7
+     },
+     {
+      "id": "CH_7I_BOX",
+      "plays_like": 13.8,
+      "level": 2,
+      "pb": 6
+     },
+     {
+      "id": "CH_CHIP_ZONE",
+      "plays_like": 16.8,
+      "level": 2,
+      "pb": 13
+     },
+     {
+      "id": "CH_LAG_LADDER",
+      "plays_like": 15.0,
+      "level": 2,
+      "pb": 6
+     }
+    ],
+    "goal": 9
+   },
+   "progress": [
+    {
+     "done": 0,
+     "planned": 9,
+     "need": 7,
+     "pct": 0,
+     "complete": false
+    },
+    {
+     "done": 6,
+     "planned": 9,
+     "need": 7,
+     "pct": 67,
+     "complete": false
+    },
+    {
+     "done": 7,
+     "planned": 9,
+     "need": 7,
+     "pct": 78,
+     "complete": true
+    },
+    {
+     "done": 2,
+     "planned": 4,
+     "need": 3,
+     "pct": 50,
+     "complete": false
+    },
+    {
+     "done": 8,
+     "planned": 12,
+     "need": 9,
+     "pct": 67,
+     "complete": false
+    },
+    {
+     "done": 9,
+     "planned": 12,
+     "need": 9,
+     "pct": 75,
+     "complete": true
+    },
+    {
+     "done": 11,
+     "planned": 15,
+     "need": 11,
+     "pct": 73,
+     "complete": true
+    },
+    {
+     "done": 1,
+     "planned": 2,
+     "need": 2,
+     "pct": 50,
+     "complete": false
+    }
+   ],
+   "plays_like": [
+    [
+     "CH_GATE_DR",
+     0,
+     25.0
+    ],
+    [
+     "CH_GATE_DR",
+     5,
+     15.0
+    ],
+    [
+     "CH_GATE_DR",
+     7.5,
+     6.8
+    ],
+    [
+     "CH_GATE_DR",
+     10,
+     0.0
+    ],
+    [
+     "CH_FAIRWAY_14",
+     0,
+     25.0
+    ],
+    [
+     "CH_FAIRWAY_14",
+     7,
+     15.0
+    ],
+    [
+     "CH_FAIRWAY_14",
+     9.5,
+     6.8
+    ],
+    [
+     "CH_FAIRWAY_14",
+     14,
+     0.0
+    ],
+    [
+     "CH_7I_BOX",
+     0,
+     25.0
+    ],
+    [
+     "CH_7I_BOX",
+     4,
+     15.0
+    ],
+    [
+     "CH_7I_BOX",
+     6.5,
+     6.8
+    ],
+    [
+     "CH_7I_BOX",
+     10,
+     0.0
+    ],
+    [
+     "CH_WEDGE_LADDER",
+     0,
+     25.0
+    ],
+    [
+     "CH_WEDGE_LADDER",
+     8,
+     15.0
+    ],
+    [
+     "CH_WEDGE_LADDER",
+     11.5,
+     7.5
+    ],
+    [
+     "CH_WEDGE_LADDER",
+     18,
+     0.0
+    ],
+    [
+     "CH_CHIP_ZONE",
+     0,
+     25.0
+    ],
+    [
+     "CH_CHIP_ZONE",
+     12,
+     15.0
+    ],
+    [
+     "CH_CHIP_ZONE",
+     16.5,
+     8.3
+    ],
+    [
+     "CH_CHIP_ZONE",
+     30,
+     0.0
+    ],
+    [
+     "CH_UPDOWN_9",
+     0,
+     25.0
+    ],
+    [
+     "CH_UPDOWN_9",
+     3,
+     15.0
+    ],
+    [
+     "CH_UPDOWN_9",
+     4.5,
+     6.8
+    ],
+    [
+     "CH_UPDOWN_9",
+     9,
+     0.0
+    ],
+    [
+     "CH_LAG_LADDER",
+     0,
+     25.0
+    ],
+    [
+     "CH_LAG_LADDER",
+     5,
+     15.0
+    ],
+    [
+     "CH_LAG_LADDER",
+     7.5,
+     4.5
+    ],
+    [
+     "CH_LAG_LADDER",
+     9,
+     0.0
+    ],
+    [
+     "CH_GATE_4FT",
+     0,
+     25.0
+    ],
+    [
+     "CH_GATE_4FT",
+     13,
+     15.0
+    ],
+    [
+     "CH_GATE_4FT",
+     15.5,
+     7.5
+    ],
+    [
+     "CH_GATE_4FT",
+     20,
+     0.0
+    ]
+   ],
+   "goal_bench": {
+    "label": "9 handicap",
+    "milestone": "Goal",
+    "fir_pct": 0.492,
+    "gir_pct": 0.384,
+    "up_and_down_pct": 0.33,
+    "putts_per_round": 30.82,
+    "three_putts_per_round": 1.368,
+    "penalties_per_round": 1.454,
+    "blowups_per_round": 1.2,
+    "over_par": 9.58
+   }
   }
  },
  "back_protocol": {
