@@ -1071,6 +1071,664 @@
     "note": ""
    },
    "mevo_rules": []
+  },
+  {
+   "id": "JM01",
+   "drill_name": "Mayo 1: Simple Stock Chip Setup",
+   "fault_id": "CHIP",
+   "fault_name": "Chipping contact (fat / thin chips)",
+   "what_it_fixes": "Low point behind the ball, the shared root of fat chips and the thin chips that come from trying to avoid them.",
+   "steps_summary": "Narrow stance, ball back toward your LEFT (trail) foot, about inside the left heel; weight favoring your RIGHT (lead) side, roughly 60/40, hands slightly ahead of the ball; lay a towel or tape line 1-2 inches behind the ball on the LEFT side and hit 10 chips of 15-30 yd with a 56-58 degree wedge, aiming to brush the mat at or just ahead of the ball and never touch the towel.",
+   "finish_position": "Weight stays on the RIGHT (lead) foot, chest moving toward the target. Lefty: ball sits back toward your LEFT foot; finish balanced on your RIGHT foot.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "ball back, weight right",
+   "back_safety": {
+    "level": "low",
+    "note": "Chip-length swings. Keep the lead-side lean modest; no need to force side bend."
+   },
+   "tags": [
+    "chipping",
+    "short_game",
+    "setup",
+    "low_point",
+    "mayo_chipping_cheat_code",
+    "sequence_step_1",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "alignment_sticks",
+    "towel_or_tape",
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Same low-point idea as D30 (towel low-point drill), applied to chips."
+   },
+   "micro_steps": [
+    "Ball back toward your LEFT (trail) foot, weight on your RIGHT side",
+    "Hands slightly ahead of the ball",
+    "Towel 1-2 in behind the ball: brush ahead, never touch it"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "JM02",
+   "drill_name": "Mayo 2: Thumbs Down Trick",
+   "fault_id": "CHIP",
+   "fault_name": "Chipping contact (fat / thin chips)",
+   "what_it_fixes": "Flipping the hands through impact, which raises the leading edge into the ball (thins) or drops the low point behind it (fats). Shaft lean itself is not the enemy.",
+   "steps_summary": "Keep the JM01 setup; through the strike feel your thumbs pointing down toward the ground and the handle leading the clubhead, so the RIGHT (lead) wrist stays flat and the face doesn't add loft; hit 10 chips of 15-30 yd, checking the shaft leans toward the target at the strike and the hands never scoop.",
+   "finish_position": "Handle still ahead of the clubhead just after impact, shaft leaning toward the target. Lefty: the RIGHT hand leads the clubhead; the LEFT wrist doesn't flip under.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo. ProSENDR note: it is a TRAIL-wrist (LEFT wrist) aid; it can help hold the lead wrist flat, but rehearse without it first so the feel is yours.",
+   "cue_phrase": "thumbs down",
+   "back_safety": {
+    "level": "low",
+    "note": "Chip-length swings; hands and wrists only."
+   },
+   "tags": [
+    "chipping",
+    "short_game",
+    "shaft_lean",
+    "anti_flip",
+    "mayo_chipping_cheat_code",
+    "sequence_step_2",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "alignment_sticks",
+    "towel_or_tape",
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "ProSENDR",
+    "note": "Optional: ProSENDR on the LEFT (trail) wrist can support a flat lead wrist through the chip."
+   },
+   "micro_steps": [
+    "Start from the JM01 stock setup",
+    "Thumbs down through the strike, handle leading",
+    "Shaft leans toward the target; no flip or scoop"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "JM03",
+   "drill_name": "Mayo 3: Stand-Up Finish",
+   "fault_id": "CHIP",
+   "fault_name": "Chipping contact (fat / thin chips)",
+   "what_it_fixes": "Dropping down or hanging back through the chip, which moves the club's low point back behind the ball.",
+   "steps_summary": "Keep the JM01 setup and JM02 thumbs-down delivery; swing through keeping your chest height and posture, and let your body keep moving forward toward the target instead of dipping or hanging back on your LEFT (trail) side; hold a tall, balanced finish and check that the brush mark on the mat starts at or ahead of the ball.",
+   "finish_position": "Tall, balanced finish, chest facing the target, weight on the RIGHT (lead) foot, LEFT heel released. Lefty: stand up tall onto your RIGHT side; don't sit back on your LEFT hip.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "stand up through it",
+   "back_safety": {
+    "level": "low",
+    "note": "Chip-length swings. Standing tall means keeping posture, not arching the lower back."
+   },
+   "tags": [
+    "chipping",
+    "short_game",
+    "posture",
+    "low_point",
+    "mayo_chipping_cheat_code",
+    "sequence_step_3",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "towel_or_tape",
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": ""
+   },
+   "micro_steps": [
+    "Keep the JM01 setup and JM02 thumbs-down delivery",
+    "Stay tall and keep moving toward the target",
+    "Finish balanced on your RIGHT foot, brush at or ahead of the ball"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "JM04",
+   "drill_name": "Mayo sequence: stock chip bay routine with setup, thumbs down and stand-up finish",
+   "fault_id": "CHIP",
+   "fault_name": "Chipping contact (fat / thin chips)",
+   "what_it_fixes": "Blends the three fundamentals into one repeatable stock chip, then adapts it to tight lies, wet grass, grain and thicker rough.",
+   "steps_summary": "About 30 minutes in the bay: 5 min rehearsal of setup, thumbs down and stand-up finish without a ball; 10 calibration chips of 15-30 yd with the Mevo recording low point, angle of attack, dynamic loft, spin loft, launch, spin and face impact; 10 chips of 5-10 yd with the towel behind the ball, since short flights may not track; 10 chips with a lie change (towel or tee-mat edge for tight, damp towel for wet, rough mat if you have one); finish with 10 chips to one landing spot, changing target each shot, and log the score.",
+   "finish_position": "Same tall finish on the RIGHT (lead) foot every ball. Lefty: finish balanced on your RIGHT foot, facing the target.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "setup, thumbs down, stand up",
+   "back_safety": {
+    "level": "low",
+    "note": "About 45 chip swings; stop if the left hip or back complains."
+   },
+   "tags": [
+    "chipping",
+    "short_game",
+    "routine",
+    "mayo_chipping_cheat_code",
+    "sequence",
+    "lefty",
+    "home_bay",
+    "beau_chene"
+   ],
+   "equipment": [
+    "alignment_sticks",
+    "towel_or_tape",
+    "mevo_gen2",
+    "phone_video"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Pairs with the Chip Zone 10 and Up & Down 9 challenges; D24 and D30 stay the lead short-game drills."
+   },
+   "micro_steps": [
+    "Rehearse setup, thumbs down, stand-up finish (5 min)",
+    "10 chips of 15-30 yd with the Mevo recording impact numbers",
+    "10 short chips with the towel, then lie changes and a scored finish"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "CC01",
+   "drill_name": "Como: wide-to-narrow drill (trail palm on the butt end)",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Casting / early release",
+   "what_it_fixes": "Casting: arms and club pulled in close on the backswing, then the clubhead thrown out on the way down, which costs consistency and power. High handicaps tend to swing narrow to wide; good swings go wide to narrow.",
+   "steps_summary": "Hold the club with your RIGHT (lead) hand only, and rest the palm of your LEFT (trail) hand on the butt end of the grip. On the backswing, push out with your LEFT hand: feel the stretch in your RIGHT shoulder and arm, and the upper-body muscles that create width. On the downswing, reverse the push and 'pull' with your RIGHT hand while your body leads; the stretch grows, and the club shallows, going wide to narrow. Make 5 slow rehearsals, then hit 10 half-to-three-quarter 7-irons with the normal grip, keeping that wide-back, shallow-down feel.",
+   "finish_position": "Arms extended through the ball, body turning toward the target. Lefty: finish balanced on your RIGHT (lead) foot.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "wide back, narrow down",
+   "back_safety": {
+    "level": "low",
+    "note": "Half to three-quarter swings at moderate speed."
+   },
+   "tags": [
+    "chris_como",
+    "top_instructors",
+    "casting",
+    "lag",
+    "width",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Same fault as D01-D03 (casting); use this when you want a width feel instead of an anti-cast barrier."
+   },
+   "micro_steps": [
+    "Right hand on the grip, left palm on the butt end",
+    "Backswing: push out with the left hand, feel the right arm stretch",
+    "Downswing: pull with the right hand, body leads, club shallows"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "CC02",
+   "drill_name": "Como: wring-the-towel shallowing drill (trail arm twist)",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Over-the-top / out-to-in path",
+   "what_it_fixes": "A steep, over-the-top delivery and an open face in transition. Twisting the towel with the trail arm helps the trail elbow work into external rotation and lets the shaft fall back and shallow.",
+   "steps_summary": "Hold a towel in both hands as if it were wet. Swing to the top, then from the top feel like you are squeezing or twisting water out of the towel, your palm twisting away from you. Let your RIGHT (lead) hand act as an anchor that doesn't do much, and twist with your LEFT (trail) arm; that helps the left elbow rotate outward a little and the shaft fall back behind you. Do 5 slow towel rehearsals, then hit 10 seven-irons or a tee'd-up iron copying the feel. Como warns about overdoing it: don't keep the trail elbow tucked too long, or the club gets stuck too far behind you and the face is hard to square.",
+   "finish_position": "Full turn through, club released. Lefty: finish on your RIGHT (lead) foot, chest facing the target.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "wring the towel",
+   "back_safety": {
+    "level": "low",
+    "note": "Slow rehearsals plus normal swings."
+   },
+   "tags": [
+    "chris_como",
+    "top_instructors",
+    "shallowing",
+    "transition",
+    "trail_arm",
+    "slice",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "towel_or_tape",
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Pairs with D16 (exaggerated flat-shaft shallowing) for the same steep/over-the-top pattern. Tee the iron up first, as Como suggests, then add body motion to restore angle of attack."
+   },
+   "micro_steps": [
+    "Towel in both hands, swing to the top",
+    "From the top, wring the towel: left arm twists, right hand anchors",
+    "Shaft falls back and shallows; then turn through"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "CC03",
+   "drill_name": "Como: transition drill, lower body turns while the upper body stays back",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Low speed from poor rotation / ground-force sequencing",
+   "what_it_fixes": "An upper body that unwinds first in transition, so the arms throw the club from the top. The drill separates the hips from the upper body so the lower body starts down and pulls the arms through.",
+   "steps_summary": "Stand with your back to a wall (or any flat surface) and swing to the top, touching your fingertips to the wall so your upper body stays rotated back: that is the top of your backswing. From there, feel your hips. Start the downswing with your lower body: your RIGHT (lead) knee, bent at the top, straightens as you feel like you push up and back with that leg, and you may feel a push forward with the other; together these rotate your pelvis. Keep your lead arm resting across your chest while the lower body does the work and pulls it through. Speed it up and you get the straight lead arm. Do 8 dry reps, then hit 10 drivers or 7-irons at about 80% with the same lower-body-first start.",
+   "finish_position": "Pelvis open to the target, lead leg straight. Lefty: finish tall on your RIGHT (lead) leg.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "hips first",
+   "back_safety": {
+    "level": "moderate",
+    "note": "Pelvis rotation from the top. Keep it smooth; stop if the left (trail) hip or lower back complains."
+   },
+   "tags": [
+    "chris_como",
+    "top_instructors",
+    "transition",
+    "sequencing",
+    "ground_force",
+    "speed",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "wall",
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Pairs with D28 (speed swoosh). D27 (TPI jumps) stays caution-rated."
+   },
+   "micro_steps": [
+    "Back to a wall, swing to the top, fingertips touch the wall",
+    "Upper body stays back; right knee straightens and hips turn",
+    "Lead arm rests across the chest and gets pulled through"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "BH01",
+   "drill_name": "Harmon: trail-hand hang check for distance from the ball",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Setup / aim / ball position",
+   "what_it_fixes": "Standing too far from the ball, which Harmon calls the most common fault in male golfers: it bends you over too much, so you stand up coming into the ball and usually hit a weak slice. Also catches standing too close.",
+   "steps_summary": "Grip the club and take your stance over the ball. Let go with your LEFT (trail) hand and let it hang straight down. It should hang right across from where it gripped the club: if it settles back on the grip, you're the right distance. If your LEFT hand comes back down the shaft, you're too close. If it settles on top of your RIGHT hand or above the club, you're too far away. Check every club, then hit 5 balls per club from the corrected distance.",
+   "finish_position": "Setup check only. Lefty: balanced, arms hanging naturally from the shoulders.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "let the left hand hang",
+   "back_safety": {
+    "level": "low",
+    "note": "Setup only."
+   },
+   "tags": [
+    "butch_harmon",
+    "top_instructors",
+    "setup",
+    "distance_from_ball",
+    "posture",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "alignment_sticks"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Use before AS01 (alignment-stick setup station)."
+   },
+   "micro_steps": [
+    "Grip the club and take your stance",
+    "Let your left hand go and hang",
+    "On the grip: right. Down the shaft: too close. On top: too far"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "BH02",
+   "drill_name": "Harmon: pump drill (two pumps to halfway down, then hit)",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Casting / early release",
+   "what_it_fixes": "Throwing or casting the club at the ball from the top, and poor weight shift back and through. The pumps rehearse the correct downswing positions right before you hit.",
+   "steps_summary": "Address the ball and take it back to the top. Start down and pause when you get about halfway down. Take the club back up to the top, go halfway down again, and back up. After two pumps, swing down, through, and hit the ball. Make the full-body turn Harmon shows, so you arrive with a downward angle of attack instead of helping the ball up. Hit 10 seven-irons this way.",
+   "finish_position": "Full turn through with weight on the lead side. Lefty: finish on your RIGHT (lead) foot, divot starting at or after the ball.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "pump, pump, hit",
+   "back_safety": {
+    "level": "low",
+    "note": "Slow pumps, normal swing speed on the hit."
+   },
+   "tags": [
+    "butch_harmon",
+    "top_instructors",
+    "transition",
+    "casting",
+    "weight_shift",
+    "irons",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Same fault as D01-D03 and CC01."
+   },
+   "micro_steps": [
+    "Take it to the top, start down, pause halfway down",
+    "Back to the top, halfway down again, back up",
+    "After two pumps, swing down and through and hit"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "BH03",
+   "drill_name": "Harmon: three-quarter backswing pause drill (keep the trail arm wide)",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Over-the-top / out-to-in path",
+   "what_it_fixes": "A backswing where the arms go back too far relative to the shoulder turn, so the trail arm bends or collapses and the swing gets long but narrow, with the hands too close to the head. That creates timing and consistency problems.",
+   "steps_summary": "Make a three-quarter length backswing and pause for a moment. Check that your LEFT (trail) arm is wide and your LEFT hand feels as far from your body as possible, not collapsed close to your head. Then finish the backswing and swing through. Harmon gave this to Harry Hall to stop him cheating his backswing turn past his natural range. Hit 10 balls, alternating 7-iron and driver.",
+   "finish_position": "Balanced finish facing the target. Lefty: on your RIGHT (lead) foot.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "wide and pause",
+   "back_safety": {
+    "level": "low",
+    "note": "Three-quarter backswing, pause, normal downswing."
+   },
+   "tags": [
+    "butch_harmon",
+    "top_instructors",
+    "backswing",
+    "width",
+    "over_the_top",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "mevo_gen2",
+    "phone_video"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Pairs with CC02: width at the top, then shallowing from the top."
+   },
+   "micro_steps": [
+    "Three-quarter backswing, pause",
+    "Left (trail) arm wide, left hand far from your body",
+    "Finish the backswing and swing through"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "MB01",
+   "drill_name": "Blackburn: push your butt back (lead toes into the shoe)",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Early extension (loss of posture)",
+   "what_it_fixes": "Early extension: the pelvis moves toward the ball and the chest rises, jamming the arms so there is no room to rotate through. That leads to erratic contact and usually a slice.",
+   "steps_summary": "Stand slightly closer to the ball; Blackburn points to Tiger Woods and Jon Rahm looking right over the ball at address, which encourages the body to push the butt back and create space. From the top, push your RIGHT (lead) foot toward the ball: drive the toes of your RIGHT foot into the tip of your shoe. The foot won't move, but that friction pushes your butt back, your chest moves down, and you create a clear path to swing into the ball. Check with a phone video from down the line, or an alignment stick angled behind your hips. Hit 10 seven-irons.",
+   "finish_position": "Hips back, chest down through impact, then full rotation. Lefty: finish on your RIGHT (lead) foot.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "toes in the shoe, hips back",
+   "back_safety": {
+    "level": "moderate",
+    "note": "Hip motion near the top. Keep it a push, not a thrust; stop if the left (trail) hip or back complains."
+   },
+   "tags": [
+    "mark_blackburn",
+    "top_instructors",
+    "early_extension",
+    "posture",
+    "space",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "alignment_sticks",
+    "phone_video",
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Same fault as D17 (tailbone alignment rod)."
+   },
+   "micro_steps": [
+    "Stand slightly closer to the ball",
+    "From the top, drive your right toes into the tip of the shoe",
+    "Hips push back, chest moves down, swing into the ball"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "MB02",
+   "drill_name": "Blackburn: transition pressure shift (stuff the toes, then push up)",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Hip sway (lateral slide)",
+   "what_it_fixes": "Sliding toward the target in the downswing, which makes low point hard to control and usually forces you to manipulate the face to save shots. Blackburn: eliminate the slide and get more power and control by pushing off the ground more during transition.",
+   "steps_summary": "In transition, feel like you're stuffing your toes into the front of your shoes. By the time the club reaches delivery, push up, straightening your RIGHT (lead) leg and feeling like your RIGHT (lead) shoulder is pulling up, back and around. That lines up the club so you can smash it. Rehearse 5 slow swings, then hit 10 seven-irons.",
+   "finish_position": "Lead leg straightening, lead shoulder pulling up, back and around. Lefty: finish tall on your RIGHT (lead) leg.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "stuff the toes, then push up",
+   "back_safety": {
+    "level": "moderate",
+    "note": "Pushing off the ground. Smooth effort; stop if the left (trail) hip or back complains."
+   },
+   "tags": [
+    "mark_blackburn",
+    "top_instructors",
+    "transition",
+    "pressure_shift",
+    "slide",
+    "low_point",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "mevo_gen2",
+    "phone_video"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Same fault as D25/D26 (sway)."
+   },
+   "micro_steps": [
+    "Transition: stuff your toes into the front of your shoes",
+    "Delivery: push up, straightening your right (lead) leg",
+    "Right shoulder pulls up, back and around"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "MB03",
+   "drill_name": "Blackburn: 'back-hit' tempo drill",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Poor low-point control (fat / thin)",
+   "what_it_fixes": "Rushed or uneven tempo. Blackburn calls tempo the glue that holds your swing together, and gives this as something to pull on under pressure.",
+   "steps_summary": "Swing to the top and say 'back' out loud at the top. At impact, say 'hit'. It should sound smooth and look rhythmical: 'Back. Hit.' Blackburn: a really useful tool to make good contact, especially under pressure. Hit 10 balls, mixing clubs.",
+   "finish_position": "Smooth, balanced finish. Lefty: on your RIGHT (lead) foot.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "back, hit",
+   "back_safety": {
+    "level": "low",
+    "note": "Normal swings."
+   },
+   "tags": [
+    "mark_blackburn",
+    "top_instructors",
+    "tempo",
+    "rhythm",
+    "pressure",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Good warm-up before any scored challenge."
+   },
+   "micro_steps": [
+    "Swing to the top and say 'back'",
+    "Swing down and say 'hit' at impact",
+    "Keep it smooth and rhythmical"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "SF01",
+   "drill_name": "Foley: 'ripping irons' half-swing drill (9-iron, arms extended)",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Poor low-point control (fat / thin)",
+   "what_it_fixes": "Poor face control, a path that doesn't come from the inside, and weak contact. Foley: keeping the arms stretched on both sides improves face control (less need to adjust with the hands), sends the club more on the ideal in-to-out path, and keeps the club moving down even past impact for solid contact.",
+   "steps_summary": "Use a 9-iron. Swing back to where your RIGHT (lead) arm is parallel to the ground, then swing through to where your LEFT (trail) arm is parallel to the ground. Keep your RIGHT arm extended going back and both arms extended swinging through, even well past impact. Foley's divot started in front of the ball: he hit down on it and the ball jumped off the face. Optional: lay a towel a few inches behind the ball. Hit 12 half shots.",
+   "finish_position": "Arms extended well past impact, divot in front of the ball. Lefty: finish turning toward the target.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "arms long, hit down",
+   "back_safety": {
+    "level": "low",
+    "note": "Half swings."
+   },
+   "tags": [
+    "sean_foley",
+    "top_instructors",
+    "half_swings",
+    "compression",
+    "arm_extension",
+    "irons",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "mevo_gen2",
+    "towel_or_tape"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Same fault as D30/D31 (low point)."
+   },
+   "micro_steps": [
+    "9-iron: back until your right (lead) arm is parallel to the ground",
+    "Through until your left (trail) arm is parallel to the ground",
+    "Arms extended well past impact, divot in front of the ball"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "SF02",
+   "drill_name": "Foley: push off the trail side and walk through (Gary Player finish)",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Poor low-point control (fat / thin)",
+   "what_it_fixes": "Overdoing the shift to the front leg so the upper body hangs back to make contact. Foley: instead of 'get to the left side', think 'get off the right side' (for a right-hander), like a baseball pitcher pushing off the rubber.",
+   "steps_summary": "Start down by pushing off with your LEFT (trail) leg, like a pitcher pushing off the rubber. Feel the muscles on the LEFT side of your pelvis fire and help rotate your body toward the target as your weight shifts to your RIGHT (lead) side. Then walk on toward the target after the strike, Gary Player's follow-through, which makes sure your weight gets through. Make sure you have room in front of the mat to step. Hit 10 seven-irons.",
+   "finish_position": "You step through toward the target after impact. Lefty: weight moves from your LEFT (trail) side to your RIGHT (lead) side, then a step toward the target.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "off the left side, walk through",
+   "back_safety": {
+    "level": "moderate",
+    "note": "Walking through adds a step after impact. Step onto level ground and stop if the left (trail) hip or back complains."
+   },
+   "tags": [
+    "sean_foley",
+    "top_instructors",
+    "weight_transfer",
+    "trail_side",
+    "walk_through",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Pairs with SF01: strike down, then move through."
+   },
+   "micro_steps": [
+    "Start down by pushing off your left (trail) leg",
+    "Left side of the pelvis rotates you toward the target",
+    "Hit the ball and walk on toward the target"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "DD01",
+   "drill_name": "Dahlquist: lead-foot slam for hip rotation",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Low speed from poor rotation / ground-force sequencing",
+   "what_it_fixes": "Not getting pressure onto the lead side before the hips spin. Spinning the hips while pressure stays on the trail side sends the hands out (over the top) instead of slotting, and costs speed and distance.",
+   "steps_summary": "Take your driver. Go to the top, load up, then feel your weight get to your RIGHT (lead) side with a small slam of your RIGHT (front) foot. Dahlquist: the bigger the slam gets, the easier it gets for the body to start rotating. If pressure doesn't go down and to the lead side, you won't get the right hip rotation; don't spin the hips with pressure still on the trail side, because the hands go out. You want the hands to slot. Rehearse 5 times, then hit 10 drivers.",
+   "finish_position": "Hips rotated, hands slotted in transition. Lefty: pressure down and to your RIGHT (lead) side; finish on your RIGHT foot.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "slam the right foot",
+   "back_safety": {
+    "level": "moderate",
+    "note": "Foot slam: keep it small on a hard bay floor. Stop if the left (trail) hip or back complains."
+   },
+   "tags": [
+    "dana_dahlquist",
+    "top_instructors",
+    "hip_rotation",
+    "transition",
+    "ground_force",
+    "driver",
+    "speed",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "driver",
+    "mevo_gen2"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Pairs with CC03 (lower body leads transition)."
+   },
+   "micro_steps": [
+    "Driver to the top, loaded up",
+    "Small slam with your right (lead) foot: pressure down and right",
+    "Hips rotate and the hands slot"
+   ],
+   "mevo_rules": []
+  },
+  {
+   "id": "DD02",
+   "drill_name": "Dahlquist: land and rotate before the club starts down",
+   "fault_id": "TOPCOACH",
+   "fault_name": "Over-the-top / out-to-in path",
+   "what_it_fixes": "Over the top. Dahlquist's general view: over the top comes from not enough rotation in the system, so the hands get further back, and then not landing on the lead side early enough for the lower body to go first.",
+   "steps_summary": "Make your backswing with a full turn. Then, in the downswing, land on your RIGHT (lead) side and rotate before the club starts down. Dahlquist cues landing on the lead side earlier so the lower body goes first; the club then wants to drop down rather than move out. Use a phone video face-on to check the order: pressure to the right foot, hips turn, then the club drops. Hit 10 balls, alternating 7-iron and driver.",
+   "finish_position": "Lower body ahead of the club through impact. Lefty: land on your RIGHT (lead) side first.",
+   "lefty_notes": "Lefty: your lead side is your RIGHT side (right foot, right hip, right hand); your trail side is your LEFT side, and your LEFT hip is the trail hip with the lumbar/hip issue. Mirror any right-handed demo.",
+   "cue_phrase": "land, rotate, drop",
+   "back_safety": {
+    "level": "low",
+    "note": "Normal swings with a sequence feel."
+   },
+   "tags": [
+    "dana_dahlquist",
+    "top_instructors",
+    "transition",
+    "sequence",
+    "over_the_top",
+    "rotation",
+    "lefty",
+    "home_bay"
+   ],
+   "equipment": [
+    "mevo_gen2",
+    "phone_video"
+   ],
+   "pairs_with": {
+    "system": "none",
+    "note": "Pairs with DD01 and CC02."
+   },
+   "micro_steps": [
+    "Full turn to the top",
+    "Land on your right (lead) side and rotate",
+    "Only then let the club start down and drop"
+   ],
+   "mevo_rules": []
   }
  ],
  "phases": [
