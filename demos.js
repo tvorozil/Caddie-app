@@ -123,7 +123,7 @@ S.read = {label: "Green read", view: "Top view · practice green", steps: ["Find
    + dline("M84,150Q196,28 252,88", GOOD, 3, 230, .68, .86) + '<circle r="6" fill="#fff">' + move("M84,150Q196,28 252,88", .68, .86) + '</circle>'
    + lbl(256, 176, "✓ Reader agrees", GOOD, appear(.88, .9), "middle"); }};
 
-var KIND_BY_ID = {AS01: "station", AS02: "gate", AS03: "path", WG01: "read", PT01: "lag", PT02: "mirror", D06: "path", D07: "pivot", D10: "path", D16: "path", D24: "chip"};
+var KIND_BY_ID = {AS01: "station", AS02: "gate", AS03: "path", WG01: "read", PT01: "lag", PT02: "mirror", D06: "path", D07: "pivot", D10: "path", D16: "path", D24: "chip", JM01: "chip", JM02: "chip", JM03: "chip", JM04: "chip", CC01: "strike", CC02: "path", CC03: "pivot", BH01: "station", BH02: "strike", BH03: "path", MB01: "pivot", MB02: "pivot", MB03: "strike", SF01: "strike", SF02: "strike", DD01: "speed", DD02: "path"};
 var KIND_BY_FAULT = {F01: "strike", F02: "strike", F03: "path", F04: "face", F05: "pathHook", F06: "driver", F07: "pivot", F08: "pivot", F09: "pivot", F10: "pivot", F11: "speed", F12: "strike", SETUP: "station", PUTT_READ: "read", PUTT_PACE: "lag", PUTT_START: "mirror"};
 function kindFor(d){ return KIND_BY_ID[d.id] || KIND_BY_FAULT[d.fault_id] || "station"; }
 
