@@ -1,14 +1,14 @@
-// Caddie service worker (v6 UI): network-first for HTML and core app assets so updates show on first open; cache fallback offline. All paths relative for GitHub Pages /Caddie-app/.
-const CACHE = "caddie-v6-1";
+// Caddie service worker (v7 UI): network-first for HTML and core app assets so updates show on first open; cache fallback offline. Relative paths for GitHub Pages /Caddie-app/.
+const CACHE = "caddie-v7-1";
 const SHELL = [
   "./",
   "./index.html",
-  "./app.css?v=10",
-  "./insights.js?v=10",
-  "./practice.js?v=10",
-  "./demos.js?v=10",
-  "./app.js?v=10",
-  "./data/caddie_data.json?v=10",
+  "./app.css?v=11",
+  "./insights.js?v=11",
+  "./practice.js?v=11",
+  "./demos.js?v=11",
+  "./app.js?v=11",
+  "./data/caddie_data.json?v=11",
   "./manifest.webmanifest",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png",
@@ -35,8 +35,7 @@ self.addEventListener("fetch", e => {
   const u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
 
-  const isIcon = u.pathname.includes("/icons/");
-  if (isIcon) {
+  if (u.pathname.includes("/icons/")) {
     e.respondWith(
       caches.open(CACHE).then(async c => {
         const hit = await c.match(r);
@@ -49,7 +48,6 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // Network-first for navigation, HTML, JS, CSS, JSON, manifest
   e.respondWith(
     caches.open(CACHE).then(async c => {
       try {
