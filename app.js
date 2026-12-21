@@ -1,4 +1,4 @@
-/* Caddie v6 — Refined flagship iOS PWA ("Start easy, go deep"). All personal data stays in localStorage. */
+/* Caddie v7 — Luxury Clubhouse Editorial iOS PWA (Masters Pine + Championship Brass + Warm Ivory). */
 (() => {
 "use strict";
 const KEY = "caddie.v1";
@@ -16,7 +16,7 @@ let D = null, S = null, flashTap = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* ---------- state ---------- */
+/* ---------- State ---------- */
 const defV5 = () => ({spw:3, min:60, pct:0.7, start:null, view:null, tv:"plan", labv:"lab", steps:{}, attempts:{}, src:{}, preview:{}, chalScore:{}, hideStart:false});
 const defIns = () => ({src:null, target:15, buffer:false, scope:"all", rounds:[], shots:[], tapArchive:[], lastClub:"7i", disp:["Dr","3W"], openClub:null});
 function defState(){
@@ -36,7 +36,7 @@ function load(){
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200); }
 
-/* ---------- dates ---------- */
+/* ---------- Dates ---------- */
 const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const fd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return fd(d); };
@@ -46,15 +46,19 @@ const dayNum = s => diffD(s, D.day_one) + 1;
 const calDay = s => D.calendar.onboarding.find(o => o.date === s);
 const FIRST = () => D.day_one, LAST = () => D.calendar.onboarding[D.calendar.onboarding.length - 1].date;
 const course = () => D.courses[S.course];
+function greeting(){
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning, Thad" : h < 17 ? "Good afternoon, Thad" : "Good evening, Thad";
+}
 
-/* ---------- check-in (Energy + Motivation only; no Back check-in, no sleep visuals) ---------- */
+/* ---------- Check-in (Energy + Motivation only; no Back check-in, no sleep visuals) ---------- */
 const CI_KEYS = ["energy","motivation"];
 function verdict(date){
   const ci = S.checkins[date] || {}, n = CI_KEYS.filter(k => ci[k]).length;
   if (!n) return {tone:"n", title:"Quick check-in", body:""};
   if (n < 2) return {tone:"n", title:"1 of 2 tapped", body:""};
   const worst = CI_KEYS.map(k => ci[k]).reduce((a, b) => RANK[b] > RANK[a] ? b : a, "green");
-  if (worst === "green") return {tone:"g", title:"All green", body:"Run today's plan as written."};
+  if (worst === "green") return {tone:"g", title:"All green", body:"Run today&rsquo;s plan as written."};
   if (worst === "red") return {tone:"r", title:"Short & light", body: ci.energy === "red" ? "Low tank: 10 minutes of putting keeps the streak." : "Start the first drill block, then decide."};
   return {tone:"y", title:"Easy tempo", body: ci.energy !== "green" ? "Keep it smooth and focused today." : "Hit 5 check shots, then decide."};
 }
@@ -127,7 +131,121 @@ function featuredFor(date){
 }
 const logsFor = id => S.drillLogs.filter(l => l.id === id);
 
-/* ---------- shared UI helpers ---------- */
+/* ---------- Bespoke Clubhouse SVG Visuals ---------- */
+const TOPO = '<svg class="topo-bg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  + '<g fill="none" stroke-linecap="round">'
+  + '<path d="M-20 42 C60 12, 130 68, 220 34 S330 20, 390 56" stroke="rgba(228,190,104,.09)" stroke-width="1.2"/>'
+  + '<path d="M-20 74 C70 40, 145 96, 235 64 S340 52, 390 88" stroke="rgba(228,190,104,.07)" stroke-width="1"/>'
+  + '<path d="M-20 118 C85 88, 165 138, 260 102 S345 92, 390 124" stroke="rgba(255,255,255,.05)" stroke-width="1"/>'
+  + '<path d="M-20 164 C90 132, 175 182, 275 148 S355 136, 390 172" stroke="rgba(228,190,104,.07)" stroke-width="1"/>'
+  + '<ellipse cx="292" cy="52" rx="58" ry="26" stroke="rgba(228,190,104,.08)" stroke-width="1"/>'
+  + '<ellipse cx="292" cy="52" rx="34" ry="15" stroke="rgba(255,255,255,.05)" stroke-width="1"/>'
+  + '</g></svg>';
+
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+
+function trajectorySVG(curIdx, goalIdx){
+  const t = Math.max(0, Math.min(1, (23 - curIdx) / (23 - goalIdx)));
+  const x = 18 + t * 184;
+  const y = 76 - Math.pow(t, 0.85) * 48;
+  return '<svg class="traj-svg" viewBox="0 0 226 108" aria-label="Handicap trajectory from 23.0 to 9.0">'
+    + '<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38C172" stop-opacity=".35"/><stop offset="100%" stop-color="#38C172" stop-opacity="0"/></linearGradient></defs>'
+    + '<path d="M18 76 C74 72, 128 46, 202 28 L202 90 L18 90 Z" fill="url(#tg)"/>'
+    + '<path d="M18 76 C74 72, 128 46, 202 28" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="2.5" stroke-dasharray="4 4"/>'
+    + '<path d="M18 76 C74 72, 128 46, 202 28" fill="none" stroke="#E4BE68" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="' + (28 + t * 180).toFixed(0) + ' 240"/>'
+    + '<circle cx="80" cy="64" r="3" fill="rgba(255,255,255,.35)"/><text x="80" y="95" text-anchor="middle" fill="#9BBAA7" font-size="9.5" font-weight="700">18</text>'
+    + '<circle cx="142" cy="44" r="3" fill="rgba(255,255,255,.35)"/><text x="142" y="95" text-anchor="middle" fill="#9BBAA7" font-size="9.5" font-weight="700">14</text>'
+    + '<line x1="202" y1="28" x2="202" y2="9" stroke="#E4BE68" stroke-width="2" stroke-linecap="round"/>'
+    + '<path d="M202 9 L216 14 L202 19 Z" fill="#E4BE68"/>'
+    + '<text x="202" y="95" text-anchor="middle" fill="#E4BE68" font-size="11" font-weight="800">' + goalIdx.toFixed(1) + '</text>'
+    + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8" fill="rgba(56,193,114,.28)"/>'
+    + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.8" fill="#38C172" stroke="#FFFFFF" stroke-width="2"/>'
+    + '<text x="18" y="64" fill="#FFFFFF" font-size="14" font-weight="800">' + curIdx.toFixed(1) + '</text>'
+    + '<text x="18" y="95" fill="#9BBAA7" font-size="9.5" font-weight="700">NOW</text>'
+    + '</svg>';
+}
+
+function weekRingSVG(pct, sz){
+  const r = sz / 2 - 6, C = 2 * Math.PI * r, off = C * (1 - Math.max(0, Math.min(100, pct)) / 100);
+  // 70% notch angle (starting at -90deg top)
+  const a70 = (-90 + 0.7 * 360) * Math.PI / 180;
+  const cx = sz / 2, cy = sz / 2;
+  const nx1 = cx + (r - 4.5) * Math.cos(a70), ny1 = cy + (r - 4.5) * Math.sin(a70);
+  const nx2 = cx + (r + 4.5) * Math.cos(a70), ny2 = cy + (r + 4.5) * Math.sin(a70);
+  return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 ' + sz + ' ' + sz + '" aria-hidden="true">'
+    + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/>'
+    + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + (pct >= 70 ? "#38C172" : "#E4BE68") + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>'
+    + '<line x1="' + nx1.toFixed(1) + '" y1="' + ny1.toFixed(1) + '" x2="' + nx2.toFixed(1) + '" y2="' + ny2.toFixed(1) + '" stroke="#E4BE68" stroke-width="2.4" stroke-linecap="round"/>'
+    + '</svg>';
+}
+
+function pillarArcSVG(sg, pct){
+  const r = 36, C = Math.PI * r;
+  const fillPct = sg == null ? 0.06 : Math.max(0.12, Math.min(1, sg >= 0 ? 0.85 : Math.max(0.15, 1 + sg / 3.5)));
+  const color = sg == null ? "#D6CFC1" : sg >= -0.4 ? "#1D7A4C" : sg >= -1.4 ? "#C89A3E" : "#C4493D";
+  return '<svg viewBox="0 0 96 54" aria-hidden="true">'
+    + '<path d="M12 46 A36 36 0 0 1 84 46" fill="none" stroke="#EAE4D8" stroke-width="7" stroke-linecap="round"/>'
+    + '<path d="M12 46 A36 36 0 0 1 84 46" fill="none" stroke="' + color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (C * fillPct).toFixed(1) + ' ' + C.toFixed(1) + '"/>'
+    + '</svg>';
+}
+
+function medalSVG(kind, earned){
+  const bg = earned ? "#E4BE68" : "#E8E3D9", fg = earned ? "#0D2B1E" : "#9BA39D", ring = earned ? "#C89A3E" : "#D6D0C4";
+  const glyph = {
+    week:'<path d="M13 18.5l3.2 3.2 6.8-7" stroke="' + fg + '" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    l2:'<path d="M18 11l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z" fill="' + fg + '"/>',
+    b90:'<text x="18" y="22" text-anchor="middle" fill="' + fg + '" font-size="11" font-weight="800">89</text>',
+    b85:'<text x="18" y="22" text-anchor="middle" fill="' + fg + '" font-size="11" font-weight="800">84</text>',
+    sd:'<path d="M14 24V12m0 0l9 3.2-9 3.2" stroke="' + fg + '" stroke-width="2.2" fill="' + fg + '" stroke-linecap="round" stroke-linejoin="round"/>'
+  }[kind] || "";
+  return '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="' + bg + '" stroke="' + ring + '" stroke-width="1.6"/>' + glyph + '</svg>';
+}
+
+function catArtSVG(area, dark){
+  const st = dark ? "#E4BE68" : "#0F3223", fl = dark ? "rgba(228,190,104,.22)" : "#FBF4E4";
+  if (area === "driving") return '<svg viewBox="0 0 28 28" fill="none"><path d="M7 22L17 8" stroke="' + st + '" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="18" cy="9" rx="5.5" ry="3.8" transform="rotate(-24 18 9)" fill="' + fl + '" stroke="' + st + '" stroke-width="2"/></svg>';
+  if (area === "approach") return '<svg viewBox="0 0 28 28" fill="none"><path d="M8 22L18 9" stroke="' + st + '" stroke-width="2.2" stroke-linecap="round"/><path d="M16 12l5-3 2 3-5 4z" fill="' + fl + '" stroke="' + st + '" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  if (area === "short_game") return '<svg viewBox="0 0 28 28" fill="none"><path d="M16 21V7" stroke="' + st + '" stroke-width="2" stroke-linecap="round"/><path d="M16 7l7 2.8-7 2.8z" fill="' + st + '"/><path d="M6 21c3-5 6-5 9 0" stroke="' + st + '" stroke-width="1.8" stroke-dasharray="2.5 2.5"/><ellipse cx="16" cy="21.5" rx="7" ry="2.2" fill="' + fl + '" stroke="' + st + '" stroke-width="1.5"/></svg>';
+  return '<svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="6" fill="' + fl + '" stroke="' + st + '" stroke-width="1.8"/><circle cx="14" cy="14" r="2" fill="' + st + '"/><path d="M6 22h16" stroke="' + st + '" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+
+function practiceGaugeSVG(index, goal){
+  const r = 82, cx = 120, cy = 114, C = Math.PI * r;
+  const clamped = index == null ? 25 : Math.max(0, Math.min(25, index));
+  const frac = (25 - clamped) / 25;
+  const gFrac = (25 - goal) / 25;
+  const gAng = Math.PI * (1 - gFrac);
+  const gx1 = cx + (r - 9) * Math.cos(gAng), gy1 = cy - (r - 9) * Math.sin(gAng);
+  const gx2 = cx + (r + 9) * Math.cos(gAng), gy2 = cy - (r + 9) * Math.sin(gAng);
+  return '<svg class="gauge-svg" viewBox="0 0 240 132" aria-label="Practice Index gauge">'
+    + '<path d="M38 114 A82 82 0 0 1 202 114" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12" stroke-linecap="round"/>'
+    + '<path d="M38 114 A82 82 0 0 1 202 114" fill="none" stroke="#38C172" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (C * Math.max(0.03, frac)).toFixed(1) + ' ' + C.toFixed(1) + '"/>'
+    + '<line x1="' + gx1.toFixed(1) + '" y1="' + gy1.toFixed(1) + '" x2="' + gx2.toFixed(1) + '" y2="' + gy2.toFixed(1) + '" stroke="#E4BE68" stroke-width="3" stroke-linecap="round"/>'
+    + '<text x="' + (gx2 + 4).toFixed(1) + '" y="' + (gy2 - 5).toFixed(1) + '" fill="#E4BE68" font-size="11" font-weight="800">' + goal + '.0</text>'
+    + '<text x="26" y="128" fill="#9BBAA7" font-size="10.5" font-weight="700">25</text>'
+    + '<text x="208" y="128" fill="#9BBAA7" font-size="10.5" font-weight="700">0</text>'
+    + '<text x="120" y="96" text-anchor="middle" fill="#FFFFFF" font-size="42" font-weight="800" font-family="Georgia,serif">' + (index == null ? "–" : index.toFixed(1)) + '</text>'
+    + '<text x="120" y="114" text-anchor="middle" fill="#B9D0C1" font-size="11" font-weight="700">' + (index == null ? "NO SCORES YET" : "PLAYS LIKE HCP") + '</text>'
+    + '</svg>';
+}
+
+function windingRoadSVG(){
+  return '<svg class="road-svg" viewBox="0 0 320 96" aria-label="23 to 9 handicap roadmap">'
+    + '<path d="M24 68 C78 68, 92 34, 152 38 C210 42, 224 22, 294 22" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3.5" stroke-dasharray="5 5"/>'
+    + '<path d="M24 68 C58 68, 76 54, 102 46" fill="none" stroke="#38C172" stroke-width="4" stroke-linecap="round"/>'
+    + '<circle cx="24" cy="68" r="9" fill="rgba(56,193,114,.28)"/><circle cx="24" cy="68" r="5.5" fill="#38C172" stroke="#fff" stroke-width="2"/>'
+    + '<text x="24" y="89" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">23.0</text>'
+    + '<circle cx="116" cy="42" r="5" fill="#E4BE68" stroke="#0D2B1E" stroke-width="2"/>'
+    + '<text x="116" y="62" text-anchor="middle" fill="#E4BE68" font-size="10.5" font-weight="800">18</text>'
+    + '<circle cx="204" cy="34" r="5" fill="rgba(255,255,255,.45)" stroke="#0D2B1E" stroke-width="2"/>'
+    + '<text x="204" y="54" text-anchor="middle" fill="#B9D0C1" font-size="10.5" font-weight="700">14</text>'
+    + '<line x1="294" y1="22" x2="294" y2="5" stroke="#E4BE68" stroke-width="2"/><path d="M294 5l12 4.5-12 4.5z" fill="#E4BE68"/>'
+    + '<circle cx="294" cy="22" r="5.5" fill="#E4BE68"/>'
+    + '<text x="294" y="42" text-anchor="middle" fill="#E4BE68" font-size="12" font-weight="800">9.0</text>'
+    + '</svg>';
+}
+
+/* ---------- Icons & UI Helpers ---------- */
 const ICON = {
   target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.3"/>',
   cal:'<rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M3.5 10h17"/>',
@@ -136,7 +254,8 @@ const ICON = {
   log:'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/>',
   feel:'<path d="M12 20c4.5-3.2 7-6.3 7-9.8A4.2 4.2 0 0 0 12 7a4.2 4.2 0 0 0-7 3.2c0 3.5 2.5 6.6 7 9.8Z"/>',
   flow:'<path d="M4 15c2.5-3.5 5-3.5 7.5 0S16.5 18.5 20 15"/><path d="M4 9c2.5-3.5 5-3.5 7.5 0S16.5 12.5 20 9"/>',
-  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a2 2 0 0 0 2 4h1M16 6h3a2 2 0 0 1-2 4h-1M12 13v5M9 18h6"/>'
 };
 const svgI = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[k] || ICON.target) + '</svg>';
 const isOpen = k => (S.open && S.open[k]) ? "open" : "";
@@ -144,19 +263,18 @@ const drawer = (k, ic, title, meta, inner) => '<details class="drawer" data-open
 const more = (k, title, inner) => '<details class="more" data-open="' + k + '" ' + isOpen(k) + '><summary><span>' + title + '</span><span class="chev">›</span></summary><div class="in">' + inner + '</div></details>';
 const TITLE = {home:"Caddie", train:"Train", cues:"Round", insights:"Stats", lab:"Lab"};
 const CD = window.CaddieDemos;
-const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
 const ring = (pct, sz, lt) => {
   const r = sz / 2 - 4, C = 2 * Math.PI * r, off = C * (1 - Math.max(0, Math.min(100, pct)) / 100);
   return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 ' + sz + ' ' + sz + '" aria-hidden="true">'
-    + '<circle cx="' + sz/2 + '" cy="' + sz/2 + '" r="' + r + '" fill="none" stroke="' + (lt ? "rgba(255,255,255,.18)" : "#DCE6E0") + '" stroke-width="4.5"/>'
-    + '<circle cx="' + sz/2 + '" cy="' + sz/2 + '" r="' + r + '" fill="none" stroke="' + (lt ? "#7BE0A0" : "#2E8B57") + '" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
+    + '<circle cx="' + sz/2 + '" cy="' + sz/2 + '" r="' + r + '" fill="none" stroke="' + (lt ? "rgba(255,255,255,.16)" : "#E8E3D9") + '" stroke-width="5"/>'
+    + '<circle cx="' + sz/2 + '" cy="' + sz/2 + '" r="' + r + '" fill="none" stroke="' + (lt ? "#E4BE68" : "#1D7A4C") + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
 };
 const CI_LBL = {energy:["High","OK","Low"], motivation:["High","OK","Low"]};
 const tri = (k, cur) => '<div class="tri" role="group" aria-label="' + k + '">' + ["green","yellow","red"].map((c, i) => '<button class="' + c[0] + ' ' + (cur === c ? "on" : "") + '" data-a="tapci" data-k="' + k + '" data-v="' + c + '" aria-pressed="' + (cur === c) + '"><i></i>' + CI_LBL[k][i] + '</button>').join("") + '</div>';
 const KIND_T = {range:"Range session", equipment:"Equipment test", round:"Round day", light:"Light day", rest:"Rest day", mobility:"Mobility day"};
 const sessionTitle = cd => KIND_T[cd.kind] || (cd.kind[0].toUpperCase() + cd.kind.slice(1) + " day");
 
-/* ---------- Practice & Insights engines ---------- */
+/* ---------- Practice & Insights Engines ---------- */
 const CI = window.CaddieInsights;
 const IB = () => D.insights;
 const PE = () => D._pe || (D._pe = window.CaddiePractice.make(D.practice.constants));
@@ -180,18 +298,13 @@ function realTaps(){
 function insData(){
   const x = S.ins, taps = realTaps(), hasReal = !!(x.rounds.length || x.shots.length || taps.length);
   const mode = x.src ? x.src : (hasReal ? "mine" : "example");
-  if (mode === "example") {
-    const e = IB().example;
-    return {mode, hasReal, rounds:e.rounds, taps:e.taps, shots:e.shots, realTaps:taps.length};
-  }
+  if (mode === "example") { const e = IB().example; return {mode, hasReal, rounds:e.rounds, taps:e.taps, shots:e.shots, realTaps:taps.length}; }
   return {mode, hasReal, rounds:x.rounds, taps, shots:x.shots, realTaps:taps.length};
 }
 function pdata(){
   const d = insData();
   const r = PE().computeAll(d.rounds, d.taps, d.shots, D.drills, IB().constants, S.v5.spw, S.v5.min);
-  r.mode = d.mode;
-  r.hasReal = d.hasReal;
-  return r;
+  r.mode = d.mode; r.hasReal = d.hasReal; return r;
 }
 const exTag = (mode, dark) => mode === "example"
   ? '<span class="pill ex' + (dark ? " dk" : "") + '">Example data</span>'
@@ -220,15 +333,15 @@ function nextSession(plan){
 const findSession = (plan, key) => { for (const w of plan.weeks) for (const s of w.sessions) if (s.key === key) return s; return null; };
 const realAttempts = () => Object.keys(S.v5.attempts).some(k => (S.v5.attempts[k] || []).length);
 
-/* ---------- Top bar & Bottom tabs ---------- */
+/* ---------- Header & Tabs ---------- */
 function topBar(){
   const t = S.tab, R = S.round, rc = D.courses[R.course || S.course], d = insData();
   const sub = {
     home: short(S.date) + " · Week " + curWeek() + " of 4",
-    train: "4-week plan · 70% target",
+    train: "Practice Studio · 70% goal",
     cues: rc.short + " · Hole " + Math.min(R.hole, 18),
     insights: d.mode === "example" ? "Example preview · 23 → 9" : "Logged rounds & Mevo",
-    lab: "23 → 9 · Practice Lab"
+    lab: "Trophy Room · 23 → 9"
   }[t];
   $("#top").innerHTML = '<div class="row"><div class="brand"><img src="./icons/apple-touch-icon.png" alt="">'
     + '<div style="min-width:0"><h1>' + esc(TITLE[t]) + '</h1><div class="sub">' + esc(sub) + '</div></div></div>'
@@ -241,72 +354,81 @@ function tabBar(){
   $("#tabs").innerHTML = TABS.map(([id, l, svg]) => '<button data-a="tab" data-v="' + id + '" class="' + (S.tab === id ? "on" : "") + '" aria-label="' + l + '" ' + (S.tab === id ? 'aria-current="page"' : "") + '><svg viewBox="0 0 24 24">' + svg + '</svg>' + l + '</button>').join("");
 }
 
-/* ---------- HOME: Start Easy, Go Deep ---------- */
+/* ---------- HOME: Editorial Journey Guide ---------- */
 function homeView(){
   const date = S.date, ci = S.checkins[date] || {}, v = verdict(date), P = pdata(), g = P.gaps, plan = P.plan, ns = nextSession(plan), ws = weekStat(plan, curWeek()), sk = streak(date);
-  const idx = D.player.handicap_index_start, closed = g.n_rounds ? Math.round(g.areas.reduce((a, x) => a + x.pct, 0) / 4) : 0;
+  const idx = D.player.handicap_index_start, focus = PE().focusOf(P.miss), topMiss = focus[0];
   const inProgress = ns && sDone(ns) > 0;
-  const ctaTitle = planOver() ? "Build Next 4-Week Plan" : ns ? (inProgress ? "Continue Session" : "Start Today's Practice") : "Week Complete · View Plan";
+  const ctaTitle = planOver() ? "Build Next 4-Week Plan" : ns ? (inProgress ? "Continue Today's Session" : "Start Today's Session") : "Week Complete · View Plan";
   const ctaSub = planOver() ? "Refresh priorities from your latest rounds" : ns ? (catT(ns.cat) + " · " + ns.minutes + " min · drill + challenge") : (ws.steps + " of " + ws.totalSteps + " steps done");
   const ctaAct = planOver() ? 'data-a="rebuild" data-v="1"' : ns ? 'data-a="session" data-v="' + esc(ns.key) + '"' : 'data-a="tab" data-v="train"';
 
-  const hero = '<div class="card fhero ghero">'
-    + '<div class="rowb"><span class="eyebrow">Handicap journey</span>' + exTag(P.mode, true) + '</div>'
-    + '<div class="g-journey">'
-    + '<div class="g-col"><span>Today</span><b class="num">' + idx.toFixed(1) + '</b></div>'
-    + '<div class="g-arrow" aria-hidden="true"><i></i>' + ARROW + '</div>'
-    + '<div class="g-col right goal"><span>Goal</span><b class="num">' + PC().goal_hcp + '.0</b></div>'
-    + '</div>'
-    + '<div class="g-meta">' + (g.score != null ? '<b>' + g.to_go.toFixed(1) + ' strokes to go</b><span>Avg ' + g.score.toFixed(1) + ' · target ' + g.goal_score.toFixed(1) + '</span>' : '<b>Baseline ready</b><span>Log a round to track gap</span>') + '</div>'
-    + '<div class="g-bar" aria-label="Progress ' + closed + '%"><i style="width:' + Math.max(4, closed) + '%"></i></div>'
-    + '<div class="g-foot"><span>Week ' + curWeek() + ' of 4 · ' + ws.pct + '% (' + ws.steps + '/' + ws.totalSteps + ' steps)</span>' + (sk ? '<span>' + sk + '-day streak</span>' : '<span>70% completes week</span>') + '</div>'
+  const greetRow = '<div class="greet-row"><div class="greet-txt">' + esc(greeting()) + '</div>'
+    + '<span class="streak-badge"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.5 4.9 17.2l1-5.7-4.1-4 5.7-.8Z"/></svg>' + (sk ? sk + 'd streak' : 'Phase 1') + '</span></div>';
+
+  // Buddy-voice 1-line cue grounded in #1 miss
+  let cueLine = "";
+  if (P.mode === "mine" && !P.hasReal){
+    cueLine = '<b>Your guide to single digits:</b> Start with today&rsquo;s baseline session or log your first round to calibrate priorities.';
+  } else if (topMiss && topMiss.strokes != null){
+    cueLine = '<b>Caddie&rsquo;s call:</b> ' + esc(topMiss.title) + ' (' + esc(topMiss.sub) + ') is costing <b>' + topMiss.strokes.toFixed(1) + ' shots/rd</b> — today&rsquo;s session targets that first.';
+  } else {
+    cueLine = '<b>Caddie&rsquo;s call:</b> Lock in your face-control baseline today and keep the weekly ring moving past 70%.';
+  }
+
+  const hero = '<div class="card fhero">' + TOPO
+    + '<div class="rowb"><span class="eyebrow">23 → 9 Fairway Trajectory</span>' + exTag(P.mode, true) + '</div>'
+    + '<div class="traj-grid">' + trajectorySVG(idx, PC().goal_hcp)
+    + '<div class="wk-ring-box">' + weekRingSVG(ws.pct, 82) + '<div class="wk-ring-lbl"><b class="num">' + ws.steps + '/' + ws.totalSteps + '</b><span>70% GOAL</span></div></div></div>'
+    + '<div class="caddie-cue">' + cueLine + '</div>'
     + '<button class="hero-cta" ' + ctaAct + '><span class="ct-txt"><span class="ct-main">' + esc(ctaTitle) + '</span><span class="ct-sub">' + esc(ctaSub) + '</span></span><span class="ct-ic">' + ARROW + '</span></button>'
     + '</div>';
 
-  // Dismissible 3-step Start Here orientation card
-  const hasSession = Object.values(S.v5.steps).some(x => STEP_K.some(k => x[k]));
-  const hasChal = realAttempts();
-  const hasRound = S.ins.rounds.length > 0;
-  const showStart = !S.v5.hideStart && !(hasSession && hasChal && hasRound);
-  const firstChal = ns ? ns.steps[2].challenge : "CH_GATE_DR";
-  const startCard = showStart ? '<div class="card start-card">'
-    + '<div class="start-head"><h2>Start here</h2><button class="start-close" data-a="hidestart" aria-label="Dismiss guide">×</button></div>'
-    + '<div class="start-list">'
-    + '<button class="start-row' + (hasSession ? " done" : "") + '" data-a="session" data-v="' + esc(ns ? ns.key : plan.weeks[0].sessions[0].key) + '"><span class="start-num">' + (hasSession ? "✓" : "1") + '</span><span class="start-txt"><b>Run a guided practice</b><span>Warm-up, lefty drill demo & scored challenge</span></span><span class="chev">›</span></button>'
-    + '<button class="start-row' + (hasChal ? " done" : "") + '" data-a="chal" data-v="' + esc(firstChal) + '"><span class="start-num">' + (hasChal ? "✓" : "2") + '</span><span class="start-txt"><b>Score a challenge</b><span>Auto-score from Mevo Gen 2 or enter manually</span></span><span class="chev">›</span></button>'
-    + '<button class="start-row' + (hasRound ? " done" : "") + '" data-a="insopen" data-v="log:round"><span class="start-num">' + (hasRound ? "✓" : "3") + '</span><span class="start-txt"><b>Log a round to tune your plan</b><span>18Birdies totals calibrate your 4-week priorities</span></span><span class="chev">›</span></button>'
-    + '</div></div>' : "";
-
-  // This week's focus (top 3 priorities — or crisp My data empty state)
-  const focus = PE().focusOf(P.miss), wss = plan.weeks[curWeek() - 1].sessions;
-  let priCard = "";
+  // 4-Pillar Arc Gauges (Visual Game at a Glance)
+  let pillarsCard = "";
   if (P.mode === "mine" && !P.hasReal){
-    priCard = '<div class="card empty-card"><span class="empty-ic">' + svgI("target") + '</span><h2>No logged rounds or Mevo shots yet</h2>'
-      + '<p>Your starter 4-week plan is ready in Train. Log a round or Mevo shots anytime to tailor priorities to your real misses.</p>'
+    pillarsCard = '<div class="card empty-card"><span class="empty-ic">' + svgI("target") + '</span><h2>Log your first round to light up your gauges</h2>'
+      + '<p>Your 4-week starter plan is ready now. Add an 18Birdies round or Mevo Gen 2 shots anytime to see your real strengths and leaks.</p>'
       + '<div class="grid2"><button class="btn sm" data-a="insopen" data-v="log:round">+ Log Round</button><button class="btn alt sm" data-a="insopen" data-v="log:mevo">+ Mevo Shots</button></div></div>';
   } else {
-    priCard = '<div class="card list-card"><div class="rowb"><h2>This week&rsquo;s focus</h2>' + exTag(P.mode, false) + '</div>'
-      + (focus.length ? focus.map((c, i) => {
-          const ss = wss.filter(s => s.cat === c.id), dn = ss.filter(s => sDone(s) === 3).length;
-          return '<button class="drow" data-a="drill" data-v="' + esc(c.drills[0]) + '">'
-            + '<span class="rk-badge">' + (i + 1) + '</span>'
-            + '<span class="drow-mid"><b>' + esc(c.title) + ' <small>· ' + esc(c.sub) + '</small></b>'
-            + '<span class="drow-sub">' + esc(clean(drillMeta(c.drills[0]).name)) + '</span>'
-            + '<span class="pips">' + ss.map(s => '<i class="' + (sDone(s) === 3 ? "on" : sDone(s) ? "half" : "") + '"></i>').join("") + '<em>' + dn + '/' + ss.length + ' this week</em></span></span>'
-            + '<span class="drow-val"><b>' + (c.strokes != null ? MINUS + c.strokes.toFixed(1) : "Mevo") + '</b><span>' + (c.strokes != null ? "shots/rd" : "lean") + '</span></span>'
-            + '<span class="chev">›</span></button>';
-        }).join("") : '<div class="small muted" style="padding:10px 0 14px">No major miss detected. Follow your starter plan in Train.</div>')
-      + '</div>';
+    pillarsCard = '<div class="card"><div class="rowb"><h2>Your game vs a 9</h2>' + exTag(P.mode, false) + '</div>'
+      + '<div class="pillars">' + g.areas.map(a => {
+          const tone = a.sg == null ? "neu" : a.sg >= -0.4 ? "pos" : "neg";
+          const lbl = a.sg == null ? "Baseline" : a.sg >= -0.4 ? "On pace" : a.sg >= -1.5 ? "Focus" : "Top leak";
+          return '<button class="pillar" data-a="tab" data-v="insights">' + pillarArcSVG(a.sg, a.pct)
+            + '<div class="pillar-v num ' + tone + '">' + fmtSG(a.sg) + '</div>'
+            + '<div class="pillar-n">' + esc(AREA_N[a.id]) + '</div>'
+            + '<span class="pillar-s ' + tone + '">' + lbl + '</span></button>';
+        }).join("") + '</div></div>';
   }
 
-  // 4-Area Game vs 9 Snapshot (tappable to go deep in Stats)
-  const areasCard = '<div class="card"><div class="rowb"><h2>Game vs a 9</h2><button class="btn line sm" data-a="tab" data-v="insights" style="min-height:30px;padding:4px 10px;font-size:12px">Deep dive ›</button></div>'
-    + '<div class="areas">' + g.areas.map(a =>
-        '<button class="area" data-a="tab" data-v="insights"><div class="aring">' + ring(a.pct, 48, false) + '<b>' + a.pct + '%</b></div>'
-        + '<div class="at"><b>' + esc(AREA_N[a.id]) + '</b><span>SG <em class="' + (a.sg != null && a.sg < 0 ? "neg" : "") + '">' + fmtSG(a.sg) + '</em></span></div></button>'
-      ).join("") + '</div></div>';
+  // Clubhouse Milestones Strip (subtle gamification)
+  const att = P.mode === "mine" ? S.v5.attempts : D.practice.example_attempts;
+  const anyL2 = PC().challenges.some(c => PE().levelState(c, att[c.id] || []).level >= 2);
+  const bestScore = (P.mode === "mine" ? S.ins.rounds : IB().example.rounds).reduce((m, r) => Math.min(m, r.score || 999), 999);
+  const medals = [
+    ["week", "70% Week", ws.complete ? "Earned" : "7 of 9", ws.complete],
+    ["l2", "First L2", anyL2 ? "Earned" : "2 passes", anyL2],
+    ["b90", "Break 90", bestScore < 90 ? "Earned" : "Phase 1", bestScore < 90],
+    ["b85", "Break 85", bestScore < 85 ? "Earned" : "Phase 2", bestScore < 85],
+    ["sd", "Single Digit", "Goal 9.0", false]
+  ];
+  const medalStrip = '<div class="sec"><span class="sec-l">' + svgI("trophy") + 'Clubhouse milestones</span><span>' + medals.filter(m => m[3]).length + ' of 5</span></div>'
+    + '<div class="medals">' + medals.map(([k, t, s, on]) => '<div class="medal' + (on ? " earned" : "") + '">' + medalSVG(k, on) + '<b>' + t + '</b><span>' + s + '</span></div>').join("") + '</div>';
 
-  // Compact Quick Check-in drawer (Energy + Motivation only; no Back check-in, no sleep visuals)
+  // Visual Concierge Start Here (dismissible)
+  const hasSession = Object.values(S.v5.steps).some(x => STEP_K.some(k => x[k]));
+  const hasChal = realAttempts(), hasRound = S.ins.rounds.length > 0;
+  const showStart = !S.v5.hideStart && !(hasSession && hasChal && hasRound);
+  const firstChal = ns ? ns.steps[2].challenge : "CH_GATE_DR";
+  const concierge = showStart ? '<div class="card concierge"><div class="concierge-h"><h2>How Caddie guides you</h2><button class="start-close" data-a="hidestart" aria-label="Dismiss">×</button></div>'
+    + '<div class="c-steps">'
+    + '<button class="c-step' + (hasSession ? " done" : "") + '" data-a="session" data-v="' + esc(ns ? ns.key : plan.weeks[0].sessions[0].key) + '"><span class="c-ic">' + svgI("target") + '</span><b>1. Practice</b><span>Guided lefty drill</span></button>'
+    + '<button class="c-step' + (hasChal ? " done" : "") + '" data-a="chal" data-v="' + esc(firstChal) + '"><span class="c-ic">' + svgI("trophy") + '</span><b>2. Prove It</b><span>Mevo L1–L5 test</span></button>'
+    + '<button class="c-step' + (hasRound ? " done" : "") + '" data-a="insopen" data-v="log:round"><span class="c-ic">' + svgI("flag") + '</span><b>3. Play</b><span>Log & tune plan</span></button>'
+    + '</div></div>' : "";
+
+  // Compact Quick Check-in (Energy + Motivation only; no Back check-in, no sleep visuals)
   const ciMeta = ciDone(ci) ? v.title : (CI_KEYS.filter(k => ci[k]).length + "/2");
   const ciBody = '<div class="ci-row"><span class="lbl">Energy</span>' + tri("energy", ci.energy) + '</div>'
     + '<div class="ci-row"><span class="lbl">Motivation</span>' + tri("motivation", ci.motivation) + '</div>'
@@ -314,10 +436,10 @@ function homeView(){
     + ((ci.energy || ci.motivation) ? '<button class="btn line sm" style="margin-top:10px" data-a="clearci">Clear today</button>' : "");
   const checkDrawer = drawer("ci", "check", "Quick check-in", ciMeta, ciBody);
 
-  return hero + startCard + priCard + areasCard + checkDrawer;
+  return greetRow + hero + pillarsCard + medalStrip + concierge + checkDrawer;
 }
 
-/* ---------- TRAIN: 4-Week Plan + Drill Library ---------- */
+/* ---------- TRAIN: Visual Practice Studio ---------- */
 function trainView(){
   const tv = S.v5.tv;
   return '<div class="seg full tvseg" role="group" aria-label="Train view">'
@@ -325,25 +447,24 @@ function trainView(){
     + '<button data-a="tv" data-v="drills" class="' + (tv === "drills" ? "on" : "") + '">Drill Library</button></div>'
     + (tv === "drills" ? drillsView() : planTab());
 }
-const PLAY_SM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 function sessRow(s, ns){
-  const n = sDone(s), ch = PE().CH(s.steps[2].challenge), dm = drillMeta(s.steps[1].drill), rec = ns && ns.key === s.key;
+  const n = sDone(s), ch = PE().CH(s.steps[2].challenge), dm = drillMeta(s.steps[1].drill), rec = ns && ns.key === s.key, area = CATS()[s.cat].area;
   return '<button class="srow' + (n === 3 ? " done" : "") + (rec ? " rec" : "") + '" data-a="session" data-v="' + esc(s.key) + '">'
-    + '<span class="sp">' + (n === 3 ? "✓" : PLAY_SM) + '</span>'
-    + '<span class="smid">' + (rec ? '<span class="tag">Next up</span>' : "") + '<b>' + esc(catT(s.cat)) + '</b><span>' + esc(clean(dm.name)) + ' → ' + esc(ch.name) + '</span></span>'
-    + '<span class="sr"><b>' + s.minutes + ' min</b><span class="pips">' + STEP_K.map(k => '<i class="' + (stepsOf(s)[k] ? "on" : "") + '"></i>').join("") + '</span></span></button>';
+    + '<span class="s-art">' + catArtSVG(area, rec) + '</span>'
+    + '<span class="smid">' + (rec ? '<span class="tag">Next up</span>' : "") + '<b>' + esc(catT(s.cat)) + '</b><span>' + esc(clean(dm.name)) + ' → ' + esc(ch.name) + '</span>'
+    + '<span class="step-bar">' + STEP_K.map(k => '<i class="' + (stepsOf(s)[k] ? "on" : "") + '"></i>').join("") + '</span></span>'
+    + '<span class="sr"><b>' + s.minutes + ' min</b><span class="tiny muted">' + n + '/3</span></span></button>';
 }
 function planTab(){
   const P = pdata(), plan = P.plan, w = Math.min(4, Math.max(1, S.v5.view || curWeek())), wk = plan.weeks[w - 1], ws = weekStat(plan, w), ns = w === curWeek() ? nextSession(plan) : null;
   const pc = Math.round(S.v5.pct * 100), firstOpen = ns || wk.sessions.find(s => sDone(s) < 3) || wk.sessions[0];
-  const hero = '<div class="card fhero">'
+  const hero = '<div class="card fhero">' + TOPO
     + '<div class="wkbar"><button data-a="pwk" data-v="-1" aria-label="Previous week" ' + (w <= 1 ? "disabled" : "") + '>‹</button>'
     + '<b>Week ' + w + ' <span>of 4</span></b>'
     + '<button data-a="pwk" data-v="1" aria-label="Next week" ' + (w >= 4 ? "disabled" : "") + '>›</button></div>'
-    + '<div class="wk-big"><div class="wk-pct num">' + ws.pct + '<small>%</small></div>'
-    + '<div class="wk-stat"><b>' + (ws.complete ? "Week complete ✓" : ws.steps + " of " + ws.totalSteps + " steps") + '</b><span>' + ws.sessions + '/' + ws.of + ' sessions · done at ' + pc + '%</span></div></div>'
-    + '<div class="wprog"><i style="width:' + Math.min(100, ws.pct) + '%"></i><em style="left:' + pc + '%" title="70% completion"></em></div>'
-    + '<div class="wprog-lbl"><span>0%</span><span>' + pc + '% goal (7 of 9)</span><span>100%</span></div>'
+    + '<div class="train-hero-mid"><div class="train-ring">' + weekRingSVG(ws.pct, 92) + '<div class="tr-lbl"><b class="num">' + ws.pct + '%</b><span>70% GOAL</span></div></div>'
+    + '<div class="train-meta"><b>' + (ws.complete ? "Week Complete ✓" : ws.steps + " of " + ws.totalSteps + " steps done") + '</b>'
+    + '<span>' + ws.sessions + ' of ' + ws.of + ' sessions finished. Hit <em>7 of 9 steps</em> to lock in the week.</span></div></div>'
     + '<button class="hero-cta" data-a="session" data-v="' + esc(firstOpen.key) + '"><span class="ct-txt"><span class="ct-main">' + (ws.complete ? "Review Session" : "Start " + esc(catT(firstOpen.cat))) + '</span><span class="ct-sub">' + firstOpen.minutes + ' min · warm-up, drill & challenge</span></span><span class="ct-ic">' + ARROW + '</span></button>'
     + '</div>';
 
@@ -401,8 +522,8 @@ function sessionSheet(key){
   if (!s) return '<div class="bar"><button data-a="close" aria-label="Back">‹ Back</button><b>Session</b></div><div class="body"><div class="card muted">This session is no longer in your plan.</div></div>';
   const st = stepsOf(s), n = sDone(s), d = drillById(s.steps[1].drill), ch = PE().CH(s.steps[2].challenge), ls = PE().levelState(ch, S.v5.attempts[ch.id] || []);
   const mins = s.steps.filter(x => st[x.kind]).reduce((a, x) => a + x.min, 0), nextK = STEP_K.find(k => !st[k]), pct = Math.round(n / 3 * 100);
-  const hero = '<div class="card fhero"><div class="sh-top"><div class="sh-l"><span class="eyebrow">' + esc(AREA_N[CATS()[s.cat].area]) + ' · Week ' + s.week + '</span><h2>' + esc(catT(s.cat)) + '</h2><div class="sh-sub">' + esc(catS(s.cat)) + ' · ' + s.minutes + ' min</div></div>'
-    + '<div class="sh-ring">' + ring(pct, 62, true) + '<b>' + pct + '%</b></div></div>'
+  const hero = '<div class="card fhero">' + TOPO + '<div class="sh-top"><div class="sh-l"><span class="eyebrow">' + esc(AREA_N[CATS()[s.cat].area]) + ' · Week ' + s.week + '</span><h2>' + esc(catT(s.cat)) + '</h2><div class="sh-sub">' + esc(catS(s.cat)) + ' · ' + s.minutes + ' min</div></div>'
+    + '<div class="sh-ring">' + ring(pct, 64, true) + '<b>' + pct + '%</b></div></div>'
     + '<div class="sh-foot"><span class="pill dk">' + mins + ' of ' + s.minutes + ' min</span><span class="pill dk">' + (n === 3 ? "✓ Session done" : n + "/3 steps") + '</span></div></div>';
   const step = (k, i, title, sub, btn) => '<div class="pstep ' + (st[k] ? "done" : nextK === k ? "cur" : "") + '"><span class="pdot">' + (st[k] ? "✓" : (i + 1)) + '</span><div class="pcard"><div class="rowb"><b>' + title + '</b><span class="pill">' + s.steps[i].min + ' min</span></div><div class="pc-sub">' + sub + '</div>' + btn + '</div></div>';
   const path = '<div class="sec"><span class="sec-l">Session path</span></div><div class="ppath">'
@@ -425,7 +546,7 @@ function drillSheet(id){
   const logs = logsFor(id), unit = repUnit(id), reps = S.sheetReps ?? defReps(id), k = DKIND(d), sc = CD.scene(k), m = matchFor(id);
   const tot = logs.reduce((a, l) => a + l.reps, 0), fromS = S.ctx && S.ctx.session;
   return '<div class="bar"><button data-a="close" aria-label="Back">‹ Back</button><b>Drill Demo</b>' + (logs.length ? '<span class="done">✓ ' + logs.length + ' logged</span>' : "") + '</div><div class="body">'
-    + '<div class="card fhero demo" id="demo"><div class="rowb"><span class="eyebrow">' + esc(sc.label) + ' · lefty</span><span class="dview">' + esc(sc.view) + '</span></div>'
+    + '<div class="card fhero demo" id="demo">' + TOPO + '<div class="rowb"><span class="eyebrow">' + esc(sc.label) + ' · lefty</span><span class="dview">' + esc(sc.view) + '</span></div>'
     + '<div class="demo-stage">' + CD.svg(k) + '</div>'
     + '<div class="demo-ctl"><button class="dplay" data-a="demo" data-v="play" data-demo="play" aria-label="Pause">' + PLAY_I + '</button>'
     + '<div class="dsteps">' + sc.steps.map((s, i) => '<button data-a="demo" data-v="step' + i + '" data-step="' + i + '" aria-label="Step ' + (i + 1) + '">' + (i + 1) + '</button>').join("") + '</div>'
@@ -443,7 +564,7 @@ function drillSheet(id){
     + '<button class="btn" data-a="logdrill" data-v="' + esc(id) + '"><span>' + (fromS ? "Log & return to session" : 'Log ' + reps + ' ' + unit) + '</span></button></div>';
 }
 
-/* ---------- Scored Challenge Sheet (Mevo + Manual + Lefty Plot) ---------- */
+/* ---------- Scored Challenge Sheet ---------- */
 const CLUBN = {Dr:"driver", "7i":"7-iron", wedge:"wedge"};
 function chalShots(ch){ const W = PC().wedges;
   const pool = S.ins.shots.filter(s => s.club && (ch.club === "wedge" ? W.includes(s.club) : s.club === ch.club) && s.carry && !s.calibration && (ch.rule === "ladder" || s.lateral_ss != null));
@@ -483,7 +604,7 @@ function challengeSheet(id){
   let res = null;
   if (src === "mevo") res = PE().scoreMevo(ch, prev ? IB().example.shots : chalShots(ch), lv);
   const man = S.v5.chalScore[id] != null ? S.v5.chalScore[id] : 0, score = src === "mevo" ? (res.n ? res.score : null) : man, pl = PE().playsLike(ch, score);
-  const hero = '<div class="card fhero"><div class="rowb"><span class="eyebrow">' + esc(AREA_N[ch.area]) + ' · ' + (isM ? "Mevo-scored" : "Manual score") + '</span><span class="lvbadge">L' + lv + '</span></div>'
+  const hero = '<div class="card fhero">' + TOPO + '<div class="rowb"><span class="eyebrow">' + esc(AREA_N[ch.area]) + ' · ' + (isM ? "Mevo-scored" : "Manual score") + '</span><span class="lvbadge">L' + lv + '</span></div>'
     + '<h2 class="ch-t">' + esc(ch.name) + '</h2><div class="ch-how">' + esc(ch.how) + '</div>'
     + '<div class="lvl-ladder">' + [1,2,3,4,5].map(i => '<div class="lstep ' + (i < lv ? "done" : i === lv ? "cur" : "") + '"><i></i><span>L' + i + '</span><b>' + ch.target[i - 1] + '</b></div>').join("") + '</div>'
     + '<div class="tiles dk"><div><b>' + ls.target + '<small>/' + ch.max + '</small></b><span>L' + lv + ' target</span></div><div><b>' + (ls.pb == null ? "–" : ls.pb) + '</b><span>PB</span></div><div><b>' + ls.passes + '<small>/' + ls.need + '</small></b><span>passes to L' + Math.min(5, lv + 1) + '</span></div></div></div>';
@@ -494,7 +615,6 @@ function challengeSheet(id){
       ? '<div class="card"><div class="rowb"><h2>' + (prev ? "Example Mevo card" : "Latest Mevo shots") + '</h2>' + (prev ? '<span class="pill ex">Example data</span>' : '<span class="pill g">' + res.n + '/' + ch.balls + ' shots</span>') + '</div>'
         + chalPlot(ch, res)
         + '<div class="ch-score"><b>' + res.score + '</b><span>/' + ch.max + ' ' + esc(ch.unit) + (res.window ? ' · ±' + res.window + ' yd' : '') + (res.depth ? ' · ±' + res.depth + ' yd of ' + Math.round(res.stock) : '') + '</span></div>'
-        + (res.complete ? "" : '<div class="tiny muted" style="margin-top:4px">' + (ch.balls - res.n) + ' more ' + esc(CLUBN[ch.club] || ch.club) + ' shots for a full card.</div>')
         + (prev ? '<div class="grid2" style="margin-top:12px"><button class="btn sm" data-a="insopen" data-v="log:mevo">+ Add Mevo Shots</button><button class="btn line sm" data-a="chsrc" data-v="manual">Score Manually</button></div>' : "") + '</div>'
       : '<div class="card empty-card"><span class="empty-ic">' + svgI("target") + '</span><h2>No ' + esc(CLUBN[ch.club] || ch.club) + ' Mevo shots yet</h2>'
         + '<p>Add your Mevo Gen 2 shots to auto-score this card, or switch to Manual scoring.</p>'
@@ -506,7 +626,7 @@ function challengeSheet(id){
       + '<button data-a="chsc" data-v="1" aria-label="Plus one">+</button></div>'
       + '<input type="range" min="0" max="' + ch.max + '" value="' + man + '" data-a="chslider" aria-label="Score"></div>';
   }
-  const bench = '<div class="card"><div class="rowb"><h2>Plays like</h2><b style="color:var(--forest)">' + (pl == null ? "–" : (pl === 0 ? "Scratch" : pl.toFixed(1) + " hcp")) + '</b></div>' + benchBar(ch, score) + '<div class="tiny muted">Caddie targets: 25 · 15 · 9 · scratch</div></div>';
+  const bench = '<div class="card"><div class="rowb"><h2>Plays like</h2><b style="color:var(--pine)">' + (pl == null ? "–" : (pl === 0 ? "Scratch" : pl.toFixed(1) + " hcp")) + '</b></div>' + benchBar(ch, score) + '<div class="tiny muted">Caddie targets: 25 · 15 · 9 · scratch</div></div>';
   const hist = at.length ? '<div class="card"><div class="rowb"><h2>Recent attempts</h2><span class="tiny muted">avg ' + ls.avg5 + '</span></div><div class="hbars">'
     + at.slice(-8).map(a => '<i class="' + (a.score >= ch.target[(a.level || 1) - 1] ? "ok" : "") + '" style="height:' + Math.max(18, Math.round(a.score / ch.max * 72)) + 'px"><span>' + a.score + '</span></i>').join("") + '</div></div>' : "";
   const canSave = score != null && !(src === "mevo" && prev);
@@ -514,7 +634,7 @@ function challengeSheet(id){
   return '<div class="bar"><button data-a="close" aria-label="Back">‹ Back</button><b>Challenge</b></div><div class="body">' + hero + segM + body + bench + hist + '</div>' + bar;
 }
 
-/* ---------- ROUND (On-Course Quick Tap) ---------- */
+/* ---------- ROUND (Clubhouse On-Course Tap) ---------- */
 function cuesView(){
   const R = S.round, cid = R.course || S.course, c = D.courses[cid], done = R.hole > 18, hn = Math.min(R.hole, 18), hole = c.holes[hn - 1];
   const good = S.flow, act = R.taps.filter(t => !t.undone), last = act[act.length - 1];
@@ -523,7 +643,8 @@ function cuesView(){
   const track = Array.from({length:18}, (_, i) => '<i class="' + (cls(byHole[i + 1]) || (!done && i + 1 === hn ? "cur" : "")) + '"></i>').join("");
   const side = t => t === "Left" ? " (slice side)" : t === "Right" ? " (hook side)" : "";
   const locked = act.length > 0;
-  return '<div class="card fhero">'
+  const gCnt = act.filter(t => t.tap === "Good").length, bCnt = act.filter(t => t.tap === "Blow-up").length;
+  return '<div class="card fhero">' + TOPO
     + '<div class="hole-top"><span class="eyebrow">' + esc(c.short) + ' · White tees</span>'
     + '<div class="seg dk" role="group" aria-label="Course"><button data-a="course" data-v="beau_chene_magnolia" class="' + (cid.includes("magnolia") ? "on" : "") + '" ' + (locked ? "disabled" : "") + '>Magnolia</button><button data-a="course" data-v="beau_chene_oak" class="' + (cid.includes("oak") ? "on" : "") + '" ' + (locked ? "disabled" : "") + '>Oak</button></div></div>'
     + '<div class="hole-main"><div class="hn"><small>HOLE</small>' + hn + '</div>'
@@ -537,6 +658,9 @@ function cuesView(){
     + '<button data-a="hole" data-v="Short"><span class="ar">↓</span>Short<small>came up short</small></button>'
     + '<button class="blow" data-a="hole" data-v="Blow-up">Blow-up<small>double +</small></button></div>'
     + '<div class="pillbar"><button data-a="hole" data-v="Undo">↶ Undo</button><button class="' + (R.quiet ? "on" : "") + '" data-a="hole" data-v="Quiet" aria-pressed="' + R.quiet + '">' + (R.quiet ? "Quiet on" : "Quiet") + '</button><button data-a="newround">New round</button></div>'
+    + (act.length ? '<div class="card" style="padding:14px 16px"><div class="rowb"><span class="small muted">Live round pulse</span><button class="btn line sm" data-a="insopen" data-v="log:round" style="min-height:30px;padding:4px 10px;font-size:12px">+ Full Scorecard</button></div>'
+        + '<div class="tiles" style="margin-top:10px"><div><b>' + gCnt + '</b><span>in play</span></div><div><b>' + (act.length - gCnt - bCnt) + '</b><span>misses</span></div><div><b style="color:var(--crimson)">' + bCnt + '</b><span>blow-ups</span></div></div></div>'
+      : '<div class="card" style="padding:14px 16px"><div class="rowb"><div><b style="font-size:14.5px">Finished an 18Birdies round?</b><div class="tiny muted">Log totals to update Strokes Gained & priorities.</div></div><button class="btn sm nowrap" data-a="insopen" data-v="log:round">+ Log</button></div></div>')
     + drawer("shadow", "log", "Shadow log", R.shadow.length ? R.shadow.length + " cues" : "",
        R.shadow.length ? '<ul class="log">' + R.shadow.slice(-5).reverse().map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>' : '<div class="small muted">No shadow cues triggered yet.</div>')
     + drawer("feel", "feel", "Log a feel", S.feels.length ? S.feels.length + " saved" : "",
@@ -550,8 +674,72 @@ function cuesView(){
 }
 function activeStreakGood(){ let n = 0; for (const t of S.round.taps.filter(t => !t.undone).reverse()){ if (t.tap === "Good") n++; else break; } return n; }
 
-/* ---------- STATS (Arccos-style Strokes Gained & Dispersion) ---------- */
-function focusCue(k, st){
+/* ---------- STATS: Diverging SG + Stylized Fairway Dispersion + Smart Bag ---------- */
+const DISP_COL = ["#0F3223", "#C89A3E"];
+function dispClubs(avail){
+  const cur = (S.ins.disp || []).filter(c => avail.includes(c));
+  if (cur.length) return cur.slice(0, 2);
+  const pref = ["Dr","3W","7i","5i","9i","PW"].filter(c => avail.includes(c));
+  return pref.length ? pref.slice(0, 2) : avail.slice(0, 2);
+}
+function ellPath(e, X, Y){
+  const pts = [], ct = Math.cos(e.theta), st = Math.sin(e.theta);
+  for (let i = 0; i < 48; i++){
+    const t = i / 48 * 2 * Math.PI, u = e.a * Math.cos(t), w = e.b * Math.sin(t);
+    pts.push([e.cx + u * ct - w * st, e.cy + u * st + w * ct]);
+  }
+  return "M" + pts.map(p => X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("L") + "Z";
+}
+function fairwayDispPlot(d, res){
+  const disp = CI.dispersion(d.shots, IB().constants), avail = Object.keys(disp);
+  if (!avail.length) return '<div class="plot-empty"><div class="small muted">Add Mevo Gen 2 shots to plot your lefty fairway dispersion.</div></div>';
+  const sel = dispClubs(avail), W = 330, H = 250, L = 38, R = 10, T = 12, B = 40, pw = W - L - R, ph = H - T - B, cx = L + pw / 2;
+  const sm = Object.fromEntries(res.smart_distances.clubs.map(c => [c.club, c]));
+  const pts = sel.map(c => d.shots.filter(s => s.club === c && s.carry && s.lateral_ss != null && !s.calibration));
+  let xm = 25, y0 = 1e9, y1 = -1e9;
+  sel.forEach((c, i) => {
+    const e = disp[c].ellipse;
+    pts[i].forEach(s => { xm = Math.max(xm, Math.abs(s.lateral_ss)); y0 = Math.min(y0, s.carry); y1 = Math.max(y1, s.carry); });
+    if (e){
+      const ex = Math.hypot(e.a * Math.cos(e.theta), e.b * Math.sin(e.theta)), ey = Math.hypot(e.a * Math.sin(e.theta), e.b * Math.cos(e.theta));
+      xm = Math.max(xm, Math.abs(e.cx) + ex); y0 = Math.min(y0, e.cy - ey); y1 = Math.max(y1, e.cy + ey);
+    }
+  });
+  xm = Math.ceil((xm + 3) / 5) * 5; y0 = Math.floor((y0 - 4) / 10) * 10; y1 = Math.ceil((y1 + 4) / 10) * 10;
+  const X = x => cx - x / xm * (pw / 2), Y = y => T + ph - (y - y0) / Math.max(10, y1 - y0) * ph;
+  const step = (y1 - y0) <= 60 ? 10 : (y1 - y0) <= 120 ? 20 : 50, ticks = [];
+  for (let t = y0; t <= y1; t += step) ticks.push(t);
+  if (ticks[ticks.length - 1] !== y1) ticks.push(y1);
+
+  let stripes = "";
+  const nS = 6, sw = pw / nS;
+  for (let i = 0; i < nS; i++) stripes += '<rect x="' + (L + i * sw).toFixed(1) + '" y="' + T + '" width="' + sw.toFixed(1) + '" height="' + ph + '" fill="' + (i % 2 ? "#DCEBDD" : "#E7F2E8") + '"/>';
+  const grid = ticks.map(t => '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '" class="gl"/><text x="' + (L - 5) + '" y="' + (Y(t) + 3.5).toFixed(1) + '" text-anchor="end" class="tk">' + t + '</text>').join("");
+  const green = '<ellipse cx="' + cx + '" cy="' + (T + 13) + '" rx="26" ry="7.5" fill="#B6D8BE" stroke="#1D7A4C" stroke-width="1" opacity=".8"/>'
+    + '<line x1="' + cx + '" y1="' + (T + 13) + '" x2="' + cx + '" y2="' + (T + 2) + '" stroke="#C89A3E" stroke-width="1.6"/>'
+    + '<path d="M' + cx + ' ' + (T + 2) + ' l8 3 -8 3 z" fill="#C89A3E"/>';
+
+  const layers = sel.map((c, i) => {
+    const col = DISP_COL[i], e = disp[c].ellipse;
+    return '<g>' + (e ? '<path d="' + ellPath(e, X, Y) + '" fill="' + col + '" fill-opacity=".16" stroke="' + col + '" stroke-width="1.8"/>' : "")
+      + pts[i].map(s => '<circle cx="' + X(s.lateral_ss).toFixed(1) + '" cy="' + Y(s.carry).toFixed(1) + '" r="3.4" fill="' + col + '" stroke="#fff" stroke-width="1.1"/>').join("") + '</g>';
+  }).join("");
+  const legend = sel.map((c, i) => '<span class="lg"><i style="background:' + DISP_COL[i] + '"></i>' + esc(c) + ' · ' + (sm[c] ? Math.round(sm[c].carry_raw) : "–") + ' yd</span>').join("");
+  const chips = '<div class="chips-c">' + avail.map(c => {
+    const i = sel.indexOf(c);
+    return '<button data-a="insdisp" data-v="' + esc(c) + '" class="' + (i >= 0 ? "on" : "") + '" ' + (i >= 0 ? 'style="background:' + DISP_COL[i] + ';border-color:' + DISP_COL[i] + ';color:#fff"' : "") + '>' + esc(c) + '</button>';
+  }).join("") + '</div>';
+  return chips + '<div class="plot"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Left-handed 2D fairway shot dispersion">'
+    + '<clipPath id="fc"><rect x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '" rx="8"/></clipPath>'
+    + '<g clip-path="url(#fc)">' + stripes + grid + green + '<line x1="' + cx + '" x2="' + cx + '" y1="' + T + '" y2="' + (T + ph) + '" class="tgt"/>' + layers + '</g>'
+    + '<text x="11" y="' + (T + ph / 2) + '" transform="rotate(-90 11 ' + (T + ph / 2) + ')" text-anchor="middle" class="ax">Carry (yd)</text>'
+    + '<text x="' + L + '" y="' + (H - 16) + '" class="ax">← Slice (Left)</text>'
+    + '<text x="' + (W - R) + '" y="' + (H - 16) + '" text-anchor="end" class="ax">Hook (Right) →</text>'
+    + '<text x="' + cx + '" y="' + (H - 3) + '" text-anchor="middle" class="ax2">±' + xm + ' yd offline · 1.5σ dispersion</text></svg></div>'
+    + '<div class="legend">' + legend + '</div>';
+}
+
+function focusCue(k){
   switch(k.id){
     case "three_putts": return ["Putting lag speed", "Averaging " + k.stat.you.toFixed(1) + " three-putts/rd vs " + k.stat.bench + " target."];
     case "short_game": return ["Up-and-downs", "Getting up & down " + k.stat.you + "% vs " + k.stat.bench + "% benchmark."];
@@ -561,51 +749,6 @@ function focusCue(k, st){
     default: return [k.name, ""];
   }
 }
-/* ---- 2D shot dispersion plot (x = offline, left = slice side; y = carry) ---- */
-const DISP_COL = ["#1b4332", "#7FA67F"];
-function dispClubs(avail){
-  let sel = (S.ins.disp || []).filter(c => avail.includes(c));
-  if (!sel.length){ const first = avail.includes("Dr") ? "Dr" : avail[0]; const sec = ["3W","7i"].find(c => avail.includes(c) && c !== first) || avail.find(c => c !== first); sel = sec ? [first, sec] : [first]; }
-  return sel.slice(0, 2);
-}
-function ellPath(e, X, Y){
-  const pts = [], ct = Math.cos(e.theta), st = Math.sin(e.theta);
-  for (let i = 0; i < 48; i++){ const t = i / 48 * 2 * Math.PI, u = e.a * Math.cos(t), w = e.b * Math.sin(t);
-    pts.push([e.cx + u * ct - w * st, e.cy + u * st + w * ct]); }
-  return "M" + pts.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join("L") + "Z";
-}
-function insPlot(d, res){
-  const disp = CI.dispersion(d.shots, IB().constants), avail = Object.keys(disp);
-  if (!avail.length) return `<div class="plot-empty small muted">${d.mode === "mine" ? "No Mevo shots with left/right data yet. Add shots (with an offline side) to see your dispersion." : "No dispersion data."}</div>`;
-  const sel = dispClubs(avail), W = 326, H = 258, L = 40, R = 8, T = 10, B = 42, pw = W - L - R, ph = H - T - B;
-  const sm = Object.fromEntries(res.smart_distances.clubs.map(c => [c.club, c]));
-  const pts = sel.map(c => d.shots.filter(s => s.club === c && s.carry && s.lateral_ss != null && !s.calibration));
-  let xm = 25, y0 = 1e9, y1 = -1e9;
-  sel.forEach((c, i) => { const e = disp[c].ellipse; pts[i].forEach(s => { xm = Math.max(xm, Math.abs(s.lateral_ss)); y0 = Math.min(y0, s.carry); y1 = Math.max(y1, s.carry); });
-    if (e){ const ex = Math.hypot(e.a * Math.cos(e.theta), e.b * Math.sin(e.theta)), ey = Math.hypot(e.a * Math.sin(e.theta), e.b * Math.cos(e.theta));
-      xm = Math.max(xm, Math.abs(e.cx) + ex); y0 = Math.min(y0, e.cy - ey); y1 = Math.max(y1, e.cy + ey); } });
-  xm = Math.ceil((xm + 3) / 5) * 5; y0 = Math.floor((y0 - 4) / 10) * 10; y1 = Math.ceil((y1 + 4) / 10) * 10;
-  const X = x => L + pw / 2 - x / xm * (pw / 2), Y = y => T + ph - (y - y0) / (y1 - y0) * ph;   // lateral_ss > 0 (LEFT) plots on the left
-  const step = (y1 - y0) <= 60 ? 10 : (y1 - y0) <= 120 ? 20 : 50, ticks = []; for (let t = y0; t <= y1; t += step) ticks.push(t); if (ticks[ticks.length-1] !== y1) ticks.push(y1);
-  const cx = L + pw / 2;
-  const grid = ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" class="gl"/><text x="${L - 5}" y="${(Y(t) + 3.5).toFixed(1)}" text-anchor="end" class="tk">${t}</text>`).join("");
-  const vgrid = [-.5, .5].map(f => `<line x1="${(cx + f * pw / 2).toFixed(1)}" x2="${(cx + f * pw / 2).toFixed(1)}" y1="${T}" y2="${T + ph}" class="gl"/>`).join("");
-  const layers = sel.map((c, i) => { const col = DISP_COL[i], e = disp[c].ellipse;
-    return `<g>${e ? `<path d="${ellPath(e, X, Y)}" fill="${col}" fill-opacity=".13" stroke="${col}" stroke-width="1.6" stroke-opacity=".9" class="ell" data-club="${esc(c)}" data-method="${e.method}"/>` : ""}
-      ${pts[i].map(s => `<circle cx="${X(s.lateral_ss).toFixed(1)}" cy="${Y(s.carry).toFixed(1)}" r="3.3" fill="${col}" fill-opacity=".45" class="dot-pt"/>`).join("")}</g>`; }).join("");
-  const legend = sel.map((c, i) => `<span class="lg"><i style="background:${DISP_COL[i]}"></i>${esc(c)} · ${sm[c] ? Math.round(sm[c].carry_raw) : "–"} yd</span>`).join("");
-  const chips = avail.map(c => { const i = sel.indexOf(c); return `<button class="chip ${i >= 0 ? "on" : ""}" data-a="insdisp" data-v="${esc(c)}" ${i >= 0 ? `style="background:${DISP_COL[i]};border-color:${DISP_COL[i]}"` : ""}>${esc(c)}</button>`; }).join("");
-  const meth = sel.map(c => disp[c].ellipse ? (disp[c].ellipse.method === "axis" ? `${c}: axis-aligned (under ${IB().constants.thresholds.ellipse_min_points_cov} shots)` : "") : `${c}: need 2+ shots`).filter(Boolean);
-  return `<div class="chips" style="padding-bottom:6px">${chips}</div><div class="tiny muted" style="margin:-2px 2px 6px">Tap up to 2 clubs to compare.</div>
-    <div class="plot"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Shot dispersion scatter: offline yards vs carry yards">
-      <rect x="${L}" y="${T}" width="${pw}" height="${ph}" class="pbg"/>${grid}${vgrid}
-      <line x1="${cx}" x2="${cx}" y1="${T}" y2="${T + ph}" class="tgt"/>
-      ${layers}
-      <text x="11" y="${T + ph / 2}" transform="rotate(-90 11 ${T + ph / 2})" text-anchor="middle" class="ax">Distance (yd)</text>
-      <text x="${L}" y="${H - 16}" text-anchor="start" class="ax">← Left (slice side)</text><text x="${W - R}" y="${H - 16}" text-anchor="end" class="ax">Right (hook side) →</text>
-      <text x="${cx}" y="${H - 3}" text-anchor="middle" class="ax2">${xm} yd offline each way · 1.5σ ellipse</text></svg></div>
-    <div class="legend">${legend}</div>${meth.length ? `<div class="tiny muted" style="text-align:center">${esc(meth.join(" · "))}</div>` : ""}`;
-}
 
 function insSG(d, res){
   const sg = res.strokes_gained, x = S.ins;
@@ -613,9 +756,10 @@ function insSG(d, res){
   const bars = sg.categories.map(c => {
     const v = c.sg, w = v == null ? 0 : Math.min(50, Math.abs(v) / maxAbs * 50);
     const fill = v == null ? "" : (v >= 0 ? '<i class="sg-fill pos" style="left:50%;width:' + w.toFixed(1) + '%"></i>' : '<i class="sg-fill neg" style="right:50%;width:' + w.toFixed(1) + '%"></i>');
-    return '<div class="sg-row"><span class="sg-lbl">' + esc(c.name) + '</span><div class="sg-track"><span class="sg-mid"></span>' + fill + '</div><span class="sg-num">' + sgFmt(v) + '</span></div>';
+    const cls = v == null ? "" : v >= 0 ? "pos" : "neg";
+    return '<div class="sg-row"><span class="sg-lbl">' + esc(c.name) + '</span><div class="sg-track"><span class="sg-mid"></span>' + fill + '</div><span class="sg-num ' + cls + '">' + sgFmt(v) + '</span></div>';
   }).join("");
-  return '<div class="card fhero"><div class="rowb"><span class="eyebrow">Strokes gained (est.)</span>' + exTag(d.mode, true) + '</div>'
+  return '<div class="card fhero">' + TOPO + '<div class="rowb"><span class="eyebrow">Strokes gained (est.)</span>' + exTag(d.mode, true) + '</div>'
     + '<div class="sg-hero-top"><div class="sg-total num">' + sgFmt(sg.total) + '<small>shots/rd vs ' + x.target + ' handicap</small></div>'
     + '<div class="seg dk" role="group" aria-label="Target handicap"><button data-a="instarget" data-v="15" class="' + (x.target === 15 ? "on" : "") + '">vs 15</button><button data-a="instarget" data-v="10" class="' + (x.target === 10 ? "on" : "") + '">vs 10</button></div></div>'
     + '<div class="sg-bars">' + bars + '</div></div>';
@@ -624,27 +768,24 @@ function insSG(d, res){
 function insOpportunities(d, res){
   const opps = res.opportunities || [];
   if (!opps.length) return "";
-  const top = opps[0], [h, sub] = focusCue(top, res.strokes_gained.stats);
-  return '<div class="card list-card"><div class="rowb"><h2>Top opportunities</h2>' + exTag(d.mode, false) + '</div>'
+  const top = opps[0], [h, sub] = focusCue(top);
+  return '<div class="card list-card"><div class="rowb"><h2>Biggest stroke-savers</h2>' + exTag(d.mode, false) + '</div>'
     + '<div class="opp-head"><div><b style="font-size:15.5px;color:var(--ink)">' + esc(h) + '</b><div class="small muted" style="margin-top:2px">' + esc(sub) + '</div></div>'
     + '<div class="opp-val"><b class="num">' + MINUS + Math.abs(top.strokes).toFixed(1) + '</b><span>shots/rd</span></div></div>'
     + (top.drills || []).slice(0, 2).map(id => drillLink(id)).join("")
     + (opps.length > 1 ? more("opp-more", "Next " + (opps.length - 1) + " opportunities", opps.slice(1).map(o => {
-        const [oh, os] = focusCue(o, res.strokes_gained.stats);
-        return '<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="rowb"><b>' + esc(oh) + '</b><b class="num" style="color:var(--forest)">' + MINUS + Math.abs(o.strokes).toFixed(1) + '/rd</b></div><div class="tiny muted" style="margin:2px 0 4px">' + esc(os) + '</div>' + (o.drills || []).slice(0, 1).map(id => drillLink(id)).join("") + '</div>';
+        const [oh, os] = focusCue(o);
+        return '<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="rowb"><b>' + esc(oh) + '</b><b class="num" style="color:var(--crimson)">' + MINUS + Math.abs(o.strokes).toFixed(1) + '/rd</b></div><div class="tiny muted" style="margin:2px 0 4px">' + esc(os) + '</div>' + (o.drills || []).slice(0, 1).map(id => drillLink(id)).join("") + '</div>';
       }).join("")) : "")
     + '</div>';
 }
 
 function insMiss(d, res){
   const m = res.miss_patterns, sc = m.scopes[S.ins.scope] || m.scopes.all;
-  const disp = CI.dispersion(d.shots, IB().constants), avail = Object.keys(disp), chosen = dispClubs(avail);
-  const pills = avail.length ? '<div class="clubpick">' + avail.map(c => '<button data-a="insdisp" data-v="' + esc(c) + '" class="' + (chosen.includes(c) ? "on" : "") + '">' + esc(c) + '</button>').join("") + '</div>' : "";
   const missRows = sc && sc.n ? '<div class="missbar"><i class="ml" style="width:' + sc.left_pct + '%"></i><i class="ms" style="width:' + sc.short_pct + '%"></i><i class="mr" style="width:' + sc.right_pct + '%"></i></div>'
     + '<div class="missleg"><span><b>' + sc.left_pct + '%</b> Left (slice)</span><span><b>' + sc.short_pct + '%</b> Short</span><span><b>' + sc.right_pct + '%</b> Right (hook)</span></div>'
-    : '<div class="small muted" style="margin-top:8px">Log a round or tap holes in Round to map your miss direction.</div>';
-  return '<div class="card"><div class="rowb"><h2>Shot dispersion (lefty)</h2>' + exTag(d.mode, false) + '</div>'
-    + insPlot(d, res) + '</div>'
+    : '<div class="small muted" style="margin-top:8px">Log a round or tap holes in Round to map miss direction.</div>';
+  return '<div class="card"><div class="rowb"><h2>Fairway dispersion (lefty)</h2>' + exTag(d.mode, false) + '</div>' + fairwayDispPlot(d, res) + '</div>'
     + '<div class="card"><div class="rowb"><h2>Miss direction</h2>' + seg("insscope", S.ins.scope, [["all","All"],["tee","Tee"],["app","Approach"]]) + '</div>' + missRows + '</div>';
 }
 
@@ -661,8 +802,8 @@ function insDist(d, res){
     return '<div class="club ' + (open ? "open" : "") + '"><button class="club-h" data-a="insclub" data-v="' + esc(c.club) + '" aria-expanded="' + open + '"><span class="cn">' + esc(c.club) + '</span><span class="cy"><b class="num">' + Math.round(c.carry) + '</b> yd <span class="chev">›</span></span></button>'
       + '<div class="cbar"><i style="width:' + (c.carry / mx * 100).toFixed(1) + '%"></i></div>'
       + (open ? '<div class="club-d"><div><span>Carry</span><b>' + Math.round(c.carry) + ' yd</b></div><div><span>Total</span><b>' + (c.total == null ? "–" : Math.round(c.total) + " yd") + '</b></div><div><span>Avg offline</span><b>' + lr(c.left_yd, c.right_yd) + '</b></div><div><span>Sample</span><b>' + c.n + ' shots</b></div></div>' : "") + '</div>';
-  }).join("") : '<div class="small muted" style="margin-top:10px">Add Mevo Gen 2 shots to build your carry table.</div>';
-  return '<div class="card"><div class="rowb"><h2>Smart distances</h2>' + seg("insbuf", S.ins.buffer ? "on" : "off", [["off","Mat"],["on","Course " + pm + "%"]]) + '</div>' + body + '</div>';
+  }).join("") : '<div class="small muted" style="margin-top:10px">Add Mevo Gen 2 shots to build your carry bag.</div>';
+  return '<div class="card"><div class="rowb"><h2>Smart distances bag</h2>' + seg("insbuf", S.ins.buffer ? "on" : "off", [["off","Mat"],["on","Course " + pm + "%"]]) + '</div>' + body + '</div>';
 }
 
 function insightsView(){
@@ -674,7 +815,7 @@ function insightsView(){
 
   if (d.mode === "mine" && !d.hasReal){
     return actionBar + '<div class="card empty-card"><span class="empty-ic">' + svgI("target") + '</span><h2>Your stats start with one round</h2>'
-      + '<p>Log an 18Birdies round summary or paste Mevo Gen 2 shots to unlock Strokes Gained, dispersion plots, and Smart Distances.</p>'
+      + '<p>Log an 18Birdies round summary or paste Mevo Gen 2 shots to unlock Strokes Gained, fairway dispersion, and Smart Distances.</p>'
       + '<button class="btn line sm" data-a="inssrc" data-v="example">Preview with Example data</button></div>';
   }
 
@@ -687,7 +828,7 @@ function insightsView(){
   return actionBar + insSG(d, res) + insOpportunities(d, res) + insMiss(d, res) + insDist(d, res) + mine;
 }
 
-/* ---------- LAB: Challenges, Roadmap, Scoreboard ---------- */
+/* ---------- LAB: Trophy Room, Winding Roadmap & Augusta Clubhouse Leaderboard ---------- */
 function labView(){
   const lv = S.v5.labv;
   return '<div class="seg full tvseg" role="group" aria-label="Lab sections">'
@@ -697,22 +838,23 @@ function labView(){
 
 function labMain(){
   const P = pdata(), mode = P.mode, att = mode === "mine" ? S.v5.attempts : D.practice.example_attempts, pi = PE().practiceIndex(att);
-  const X = h => ((25 - Math.max(0, Math.min(25, h))) / 25 * 100).toFixed(1);
-  const hero = '<div class="card fhero"><div class="rowb"><span class="eyebrow">Practice index</span>' + exTag(mode, true) + '</div>'
-    + '<div class="li-main"><b class="num">' + (pi.index == null ? "–" : pi.index.toFixed(1)) + '</b><div><span>' + (pi.index == null ? "Score a challenge to set index" : "Your practice plays like") + '</span><span>Goal ' + pi.goal + '.0</span></div></div>'
-    + '<div class="li-bar"><div class="lt"><i style="width:' + (pi.index == null ? 0 : X(pi.index)) + '%"></i></div><span class="lg" style="left:' + X(pi.goal) + '%"><em></em>' + pi.goal + '</span><span class="l0">25</span><span class="l1">0</span></div></div>';
+  const hero = '<div class="card fhero">' + TOPO + '<div class="rowb"><span class="eyebrow">Practice index</span>' + exTag(mode, true) + '</div>'
+    + '<div class="gauge-wrap">' + practiceGaugeSVG(pi.index, pi.goal)
+    + '<div class="gauge-sub">' + (pi.index == null ? 'Score a challenge to set your index' : 'Target pin at <b>' + pi.goal + '.0 handicap</b>') + '</div></div></div>';
 
-  const lvls = '<div class="card list-card"><div class="rowb"><h2>Scored challenges</h2>' + exTag(mode, false) + '</div>'
+  const lvls = '<div class="card list-card"><div class="rowb"><h2>Challenge ladder</h2>' + exTag(mode, false) + '</div>'
     + PC().challenges.map(c => {
         const st = PE().levelState(c, att[c.id] || []), pl = st.n ? PE().playsLike(c, st.avg5) : null;
-        return '<button class="lvrow" data-a="chal" data-v="' + c.id + '"><span class="lv-n"><b>' + esc(c.name) + '</b><span>'
-          + (st.n ? "PB " + st.pb + " · plays like " + (pl === 0 ? "scratch" : pl.toFixed(1)) : (c.src === "mevo" ? "Mevo-scored" : "Manual") + " · tap to start") + '</span></span>'
+        return '<button class="lvrow" data-a="chal" data-v="' + c.id + '">'
+          + '<span class="lv-ic">' + catArtSVG(c.area, false) + '</span>'
+          + '<span class="lv-n"><b>' + esc(c.name) + '</b><span>'
+          + (st.n ? 'PB ' + st.pb + ' · plays like ' + (pl === 0 ? "scratch" : pl.toFixed(1)) : (c.src === "mevo" ? "Mevo-scored" : "Manual") + " · tap to start") + '</span></span>'
           + '<span class="lpips">' + [1,2,3,4,5].map(i => '<i class="' + (st.n && i <= st.level ? "on" : "") + '"></i>').join("") + '</span><span class="lv-l">L' + st.level + '</span></button>';
       }).join("") + '</div>';
 
   const wkS = [1,2,3,4].map(w => weekStat(P.plan, w)), pc = Math.round(S.v5.pct * 100);
   const doneS = Object.values(S.v5.steps).filter(x => STEP_K.every(k => x[k])).length, wk70 = wkS.filter(x => x.complete).length;
-  const weeks = '<div class="card"><div class="rowb"><h2>4-week consistency</h2><span class="pill">Done at ' + pc + '%</span></div>'
+  const weeks = '<div class="card"><div class="rowb"><h2>4-week consistency</h2><span class="pill gold">Goal ' + pc + '%</span></div>'
     + '<div class="tiles"><div><b>' + wk70 + '<small>/4</small></b><span>weeks hit</span></div><div><b>' + doneS + '</b><span>sessions</span></div><div><b>' + Object.values(S.v5.attempts).reduce((a, x) => a + x.length, 0) + '</b><span>scores</span></div></div>'
     + '<div class="wkbars">' + wkS.map((x, i) => '<div class="wkb' + (i + 1 === curWeek() ? " cur" : "") + '"><div class="wkt"><i class="' + (x.complete ? "ok" : "") + '" style="height:' + Math.max(4, Math.min(100, x.pct)) + '%"></i><em style="bottom:' + pc + '%"></em></div><span>W' + (i + 1) + '</span></div>').join("") + '</div></div>';
 
@@ -730,11 +872,11 @@ function labMain(){
 
 /* ---------- Roadmap ---------- */
 const METRIC = {double_plus_per_round:"double-bogeys-or-worse per round", penalty_strokes_per_round:"penalty strokes per round", double_chips_per_3_rounds:"double chips per 3 rounds", handicap_index:"handicap index", handicap_trend_3m:"handicap index vs 3 months ago", three_putt_pct:"three-putt %", up_and_down_pct:"up-and-down %", gir_pct:"greens in regulation"};
-const SHORT_M = {double_plus_per_round:"Doubles or worse / round", penalty_strokes_per_round:"Penalty strokes / round", double_chips_per_3_rounds:"Double chips", handicap_index:"Handicap index", handicap_trend_3m:"3-month trend"};
+const SHORT_M = {double_plus_per_round:"Doubles or worse / round", penalty_strokes_per_round:"Penalty strokes / round", double_chips_per_round:"Double chips", double_chips_per_3_rounds:"Double chips", index:"Handicap index", handicap_index:"Handicap index", index_lower_than_3_months_ago:"Index below 3 months ago", handicap_trend_3m:"Index below 3 months ago"};
 const SYM = {"<":"<","<=":"≤",">=":"≥","==":""};
-const splitName = s => String(s || "").split(/\s*[—–-]\s*/).slice(0, 2);
+const splitName = s => { const a = String(s || "").split(/\s*:\s*/); return a.length >= 2 ? [a[0], a[1][0].toUpperCase() + a[1].slice(1)] : [String(s || ""), ""]; };
 const crit = c => (METRIC[c.metric] || c.metric) + " " + (SYM[c.op] || c.op) + " " + c.value;
-const critVal = c => c.metric === "handicap_trend_3m" ? "Trending ↓" : c.metric === "double_chips_per_3_rounds" ? "≤ 1 / 3 rds" : ((SYM[c.op] || "") + " " + c.value).trim();
+const critVal = c => (c.metric === "handicap_trend_3m" || c.metric === "index_lower_than_3_months_ago") ? "Trending ↓" : (c.metric === "double_chips_per_3_rounds" || c.metric === "double_chips_per_round") ? "≤ 1 per 3 rds" : ((SYM[c.op] || "") + " " + c.value).trim();
 
 function planView(){
   const wk = D.calendar.onboarding_weeks, w = wk[S.planWeek] || wk[0], pc = D.courses[S.planCourse];
@@ -744,10 +886,10 @@ function planView(){
   const n = Math.min(10, S.ins.rounds.length);
   const eqDone = D.calendar.equipment_sessions.filter(e => eq[e.id]).length;
 
-  return '<div class="card fhero"><div class="rowb"><span class="eyebrow">23 → 9 Roadmap</span><span class="pill dk">2–3 yrs</span></div>'
-    + '<div class="jrow"><div class="jn"><b class="num">23.0</b><span>Start</span></div><div class="jline"><i></i></div><div class="jn goal"><b class="num">' + PC().goal_hcp + '.0</b><span>Goal</span></div></div>'
+  return '<div class="card fhero">' + TOPO + '<div class="rowb"><span class="eyebrow">23 → 9 Journey Map</span><span class="pill dk">2–3 yrs</span></div>'
+    + windingRoadSVG()
     + '<div class="jsegs">' + D.phases.map((p, i) => { const [, f] = splitName(p.name); return '<div class="jseg ' + (i === 0 ? "cur" : "") + '"><i></i><b>Phase ' + p.id + '</b><span>' + esc(f) + '</span></div>'; }).join("") + '</div></div>'
-    + '<div class="card"><div class="rowb"><h2>Phase ' + p1.id + ' · ' + esc(f1) + '</h2><span class="pill g">Current</span></div>'
+    + '<div class="card"><div class="rowb"><h2>Phase ' + p1.id + ' · ' + esc(f1) + '</h2><span class="pill gold">You&rsquo;re here</span></div>'
     + '<div class="p1prog"><div class="rowb"><span class="small muted">' + esc(r1) + ' · exit check</span><b class="num small">' + n + '/10 rounds</b></div><div class="pbar"><i style="width:' + Math.max(4, n * 10) + '%"></i></div></div>'
     + '<ul class="targets">' + p1.exit_all.map(c => '<li><span class="cb"></span><span class="t">' + esc(SHORT_M[c.metric] || crit(c)) + '</span><span class="tv">' + esc(critVal(c)) + '</span></li>').join("") + '</ul>'
     + more("plan-next", "Phases 2 & 3 targets", rest.map(p => { const [r, f] = splitName(p.name); return '<div style="margin:6px 0 10px"><b class="small">Phase ' + p.id + ' · ' + esc(r) + ' · ' + esc(f) + '</b><ul class="small muted" style="margin:4px 0 0;padding-left:18px">' + p.exit_all.map(c => '<li>' + esc(crit(c)) + '</li>').join("") + '</ul></div>'; }).join("")
@@ -766,9 +908,9 @@ function planView(){
      + '<table><tr><th>Tee</th><th>Yds</th><th>Rating</th><th>Slope</th></tr>' + pc.tees.map(t => '<tr class="' + (t.name === tee ? "me" : "") + '"><td>' + esc(t.name) + (t.name === tee ? " ★" : "") + '</td><td>' + t.yards + '</td><td>' + t.rating + '</td><td>' + t.slope + '</td></tr>').join("") + '</table>');
 }
 
-/* ---------- Sunday Scoreboard ---------- */
+/* ---------- Augusta Clubhouse Leaderboard (Sunday Scoreboard) ---------- */
 function weekOf(date){ const d = pd(date), off = (d.getDay() + 6) % 7, mon = addD(date, -off); return [mon, addD(mon, 6)]; }
-const SB_KEYS = ["Streak","Month-one number","PBs","Next week's focus"];
+const SB_KEYS = ["Streak","Month-one number","Personal best","Next week's focus"];
 const sbLines = a => a.map((t, i) => '<div class="sbline"><span class="ck">✓</span><div><span class="k">' + SB_KEYS[i] + '</span>' + esc(t) + '</div></div>').join("");
 const cap = s => s[0].toUpperCase() + s.slice(1);
 function boardView(){
@@ -779,23 +921,25 @@ function boardView(){
   const live = [st + " day" + (st === 1 ? "" : "s") + ".", "7-iron face-to-path spread: waiting on your Day 1 Mevo baseline.", "None logged yet — start a session to log your first PB.", nw ? cap(nw.focus) + "." : "Face control."];
   const ex = ["7 days, your longest yet.", "7-iron face-to-path spread 4.8° → 3.9° (goal hit).", "7-iron smash 1.31.", cap(D.calendar.onboarding_weeks[1].focus) + "."];
 
-  const hero = d.mode === "example"
-    ? '<div class="card fhero"><div class="rowb"><span class="eyebrow">Sunday scoreboard · W1</span><span class="pill ex dk">Example data</span></div>'
-      + '<div class="sb-big"><b class="num">19<small>%</small></b><span>tighter 7-iron face-to-path spread</span></div>'
-      + '<div class="tiles dk"><div><b>7</b><span>day streak</span></div><div><b>3.9°</b><span>face-to-path</span></div><div><b>1.31</b><span>7i smash</span></div></div>'
-      + '<div class="sb-wins">' + sbLines(ex) + '</div></div>'
-    : '<div class="card fhero"><div class="rowb"><span class="eyebrow">This week · ' + short(mon) + ' – ' + short(sun) + '</span><span class="pill dk">My data</span></div>'
-      + '<div class="sb-big"><b class="num">' + wkLogs.length + '</b><span>drill session' + (wkLogs.length === 1 ? "" : "s") + ' logged this week</span></div>'
-      + '<div class="tiles dk"><div><b>' + st + '</b><span>streak</span></div><div><b>' + inWk.length + '<small>/7</small></b><span>check-ins</span></div><div><b>' + wkReps + '</b><span>reps</span></div></div>'
-      + '<div class="sb-wins">' + sbLines(live) + '</div></div>';
+  const isEx = d.mode === "example";
+  const board = '<div class="card board-card">'
+    + '<div class="board-head">' + TOPO
+    + '<div class="rowb"><span class="eyebrow">Sunday Scoreboard · ' + (isEx ? "Week 1" : short(mon) + " – " + short(sun)) + '</span>' + exTag(d.mode, true) + '</div>'
+    + '<h2>Clubhouse Leaderboard</h2>'
+    + (isEx
+        ? '<div class="board-big"><b class="num">19%</b><span>tighter 7-iron face-to-path spread</span></div>'
+          + '<div class="tiles dk" style="margin-top:14px"><div><b>7</b><span>streak</span></div><div><b>3.9°</b><span>face-to-path</span></div><div><b>1.31</b><span>7i smash</span></div></div>'
+        : '<div class="board-big"><b class="num">' + wkLogs.length + '</b><span>drill session' + (wkLogs.length === 1 ? "" : "s") + ' logged this week</span></div>'
+          + '<div class="tiles dk" style="margin-top:14px"><div><b>' + st + '</b><span>streak</span></div><div><b>' + inWk.length + '<small>/7</small></b><span>check-ins</span></div><div><b>' + wkReps + '</b><span>reps</span></div></div>')
+    + '</div><div class="board-body">' + sbLines(isEx ? ex : live) + '</div></div>';
 
-  const summary = '<div class="card"><div class="rowb"><h2>Your live week</h2><span class="pill line">' + short(mon) + ' – ' + short(sun) + '</span></div>'
+  const summary = '<div class="card"><div class="rowb"><h2>Live week tally</h2><span class="pill line">' + short(mon) + ' – ' + short(sun) + '</span></div>'
     + '<div class="tiles c4"><div><b>' + st + '</b><span>streak</span></div><div><b>' + inWk.length + '<small>/7</small></b><span>check-ins</span></div><div><b>' + wkLogs.length + '</b><span>drills</span></div><div><b>' + wkReps + '</b><span>reps</span></div></div></div>';
 
-  return hero + summary;
+  return board + summary;
 }
 
-/* ---------- Log Forms & insAction (preserved from v5) ---------- */
+/* ---------- Log Forms & insAction ---------- */
 const fld = (id, label, ph, extra="") => `<label class="f"><span>${label}</span><input id="${id}" type="number" inputmode="numeric" min="0" placeholder="${ph||""}" ${extra}></label>`;
 function roundSheet(){
   return `<div class="bar"><button data-a="close">‹ Back</button><b>Log 18Birdies round</b></div><div class="body">
@@ -887,7 +1031,7 @@ function insAction(a, v, el){
   return false;
 }
 
-/* ---------- Render & Sheet lifecycle ---------- */
+/* ---------- Render & Sheet Lifecycle ---------- */
 const demo = {cur:null};
 function sheetHTML(){
   const sv = String(S.sheet);
@@ -1037,7 +1181,7 @@ window.addEventListener("scroll", () => { const t = $("#top"); if (t) t.classLis
 /* ---------- Boot & SW Auto-Update ---------- */
 async function boot(){
   S = load();
-  try { D = await (await fetch("./data/caddie_data.json?v=10")).json(); }
+  try { D = await (await fetch("./data/caddie_data.json?v=11")).json(); }
   catch(e){ $("#view").innerHTML = '<div class="card"><b>Could not load Caddie data.</b><div class="small muted">Check your connection and reopen.</div></div>'; return; }
   if (!S.date || S.date < D.day_one) S.date = D.day_one;
   const h0 = (location.hash || "").replace("#/", ""), h = OLD_TAB[h0] || h0;
