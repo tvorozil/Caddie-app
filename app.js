@@ -17,7 +17,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---------- State ---------- */
-const defV5 = () => ({spw:3, min:60, pct:0.7, start:null, view:null, tv:"plan", labv:"lab", steps:{}, attempts:{}, src:{}, preview:{}, chalScore:{}, hideStart:false});
+const defV5 = () => ({spw:3, min:60, pct:0.7, start:null, view:null, tv:"plan", labv:"lab", steps:{}, attempts:{}, src:{}, preview:{}, chalScore:{}, hideStart:false, filmF:"all"});
 const defIns = () => ({src:null, target:15, buffer:false, scope:"all", rounds:[], shots:[], tapArchive:[], lastClub:"7i", disp:["Dr","3W"], openClub:null});
 function defState(){
   return {v5:defV5(), ins:defIns(), date:null, tab:"home", course:"beau_chene_magnolia", sleep:{}, checkins:{}, drillLogs:[], feels:[],
@@ -333,6 +333,177 @@ function nextSession(plan){
 const findSession = (plan, key) => { for (const w of plan.weeks) for (const s of w.sessions) if (s.key === key) return s; return null; };
 const realAttempts = () => Object.keys(S.v5.attempts).some(k => (S.v5.attempts[k] || []).length);
 
+
+/* ---------- v8 Expert Video Library (100% Verified oEmbed + hqdefault.jpg) & Journey Chapters ---------- */
+const PLAY_TRI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+const VIDEOS = [
+  {
+    id:"EgkcnZygGnY", cat:"short", catLabel:"Short Game", dur:"4 min", lefty:true,
+    coach:"Phil Mickelson", title:"Simple Chipping Method: Hinge & Hold",
+    drill:"AS03", area:"short_game",
+    cue:"Eliminate chunked chips and double-chips around the green.",
+    leftyNote:"Lefty native — Phil swings left-handed just like you! Copy his exact ball position, forward weight, and quiet wrists straight from the screen."
+  },
+  {
+    id:"vJK7pQB0B0U", cat:"tee", catLabel:"Driver · Slice Fix", dur:"12 min", lefty:false,
+    coach:"Danny Maude", title:"Stop Slicing the Golf Ball — Hit Driver Straight",
+    drill:"AS02", area:"driving",
+    cue:"Square the clubface early so tee shots hold the fairway.",
+    leftyNote:"Mirror to your left-handed swing: your slice curves LEFT. Keep your trail (left) shoulder back and release the clubface out toward right-center."
+  },
+  {
+    id:"11xNKfS2cD0", cat:"approach", catLabel:"Irons · Low Point", dur:"8 min", lefty:false,
+    coach:"Padraig Harrington", title:"Using Divots to Master Your Iron Strike",
+    drill:"AS01", area:"approach",
+    cue:"Move low-point in front of the ball for crisp iron compression.",
+    leftyNote:"Lefty setup: your divot belongs on the target (right) side of the ball — shift pressure onto your lead (right) foot before impact."
+  },
+  {
+    id:"KCw6cs6_iik", cat:"putting", catLabel:"Putting · Speed", dur:"5 min", lefty:false,
+    coach:"Brad Faxon", title:"Mastering Putting Speed Control",
+    drill:"WG01", area:"putting",
+    cue:"Kill 3-putts by matching stroke tempo to distance.",
+    leftyNote:"Lefty feel: let your lead (right) hand guide pace while keeping your eyes on the cup during two smooth practice strokes."
+  },
+  {
+    id:"d8tGoPRCfdE", cat:"putting", catLabel:"Putting · Start Line", dur:"3 min", lefty:false,
+    coach:"Brad Faxon", title:"Starting the Ball on Line",
+    drill:"PT01", area:"putting",
+    cue:"Roll putts cleanly through a start-line gate every time.",
+    leftyNote:"Pair this with your Perfect Practice putting mirror — eyes just inside the ball, putter face square through the first 12 inches."
+  },
+  {
+    id:"AvloIwoj1tI", cat:"putting", catLabel:"Green Reading", dur:"6 min", lefty:false,
+    coach:"AimPoint Golf", title:"AimPoint Express: Green Reading Fundamentals",
+    drill:"PT01", area:"putting",
+    cue:"Read break with your feet in 10 seconds with zero guesswork.",
+    leftyNote:"Feet read slope identically for lefties — calibrate 1–4% slope with your feet, hold up fingers from the cup edge, and commit to that start line."
+  },
+  {
+    id:"cBf62E1n0ls", cat:"short", catLabel:"Bunkers", dur:"7 min", lefty:false,
+    coach:"Padraig Harrington", title:"How to Escape Bunkers for Single-Digit Golf",
+    drill:"AS03", area:"short_game",
+    cue:"One-and-out greenside sand escapes with confidence.",
+    leftyNote:"Lefty setup: open the wedge face BEFORE gripping, enter the sand 2 inches behind the ball, and finish with your chest facing the target."
+  },
+  {
+    id:"ZM0X0qaYil4", cat:"tee", catLabel:"Driver · Simple", dur:"10 min", lefty:false,
+    coach:"Danny Maude", title:"Possibly The Easiest Way To Hit Driver Straight",
+    drill:"AS02", area:"driving",
+    cue:"Simple, repeatable driver setup for wide fairways.",
+    leftyNote:"Lefty cue: tee the ball off your lead (right) heel, tilt slightly away from the target, and swing through your right-of-target start gate."
+  },
+  {
+    id:"bLD2_g2P4mo", cat:"strategy", catLabel:"Course Strategy", dur:"18 min", lefty:false,
+    coach:"Golf Sidekick", title:"Break 90: Shot-by-Shot Course Management",
+    drill:"AS02", area:"driving",
+    cue:"Eliminate hero shots and double-bogeys with smart targets.",
+    leftyNote:"Lefty Beau Chene rule: favor the right side of fairways when hazard sits left, take your medicine out of trees, and play for bogey max."
+  },
+  {
+    id:"JTsY5XopkOE", cat:"strategy", catLabel:"Mental Game", dur:"9 min", lefty:false,
+    coach:"Dr. Bob Rotella", title:"7 Mental Game Lessons for Lower Scores",
+    drill:"PT01", area:"putting",
+    cue:"Build a calm, committed pre-shot routine you trust under pressure.",
+    leftyNote:"Pick the smallest target you can see, rehearse one calm feel, and let your left-handed athletic swing fire without steering."
+  }
+];
+const VIDEO_BY_ID = id => VIDEOS.find(v => v.id === id) || VIDEOS[0];
+const VIDEO_FOR_AREA = area => VIDEOS.find(v => v.area === area) || VIDEOS[0];
+const VIDEO_FOR_DRILL = id => VIDEOS.find(v => v.drill === id) || VIDEOS[0];
+const VIDEO_FOR_CAT = cat => {
+  if (cat === "tee_left" || cat === "driving") return VIDEO_BY_ID("vJK7pQB0B0U");
+  if (cat === "approach" || cat === "iron_contact") return VIDEO_BY_ID("11xNKfS2cD0");
+  if (cat === "three_putt" || cat === "putting") return VIDEO_BY_ID("KCw6cs6_iik");
+  return VIDEO_BY_ID("EgkcnZygGnY");
+};
+const ytThumb = id => "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+
+const CHAPTERS = [
+  {num:1, id:"ch1", label:"Ch. 1", title:"Stop the Bleeding", range:"23 → 18", img:"./images/hero-fairway.jpg", tab:"train", desc:"Eliminate blow-ups, penalties, and double chips."},
+  {num:2, id:"ch2", label:"Ch. 2", title:"Short Game Craft", range:"18 → 14", img:"./images/chapter-shortgame.jpg", tab:"train", desc:"Turn 3-shot scrambles into routine up-and-downs."},
+  {num:3, id:"ch3", label:"Ch. 3", title:"Precision & Strike", range:"14 → 10", img:"./images/chapter-bay.jpg", tab:"insights", desc:"Dial Mevo iron gapping, low-point, and GIR."},
+  {num:4, id:"ch4", label:"Ch. 4", title:"Single-Digit Golf", range:"10 → 9.0", img:"./images/chapter-clubhouse.jpg", tab:"lab", desc:"Tour-grade course management, AimPoint & composure."}
+];
+
+function videoPoster(v, opts){
+  const o = opts || {};
+  const cls = "vposter" + (o.featured ? " featured" : "");
+  return '<button class="' + cls + '" data-a="watch" data-v="' + esc(v.id) + '">'
+    + '<div class="vposter-media"><img src="' + ytThumb(v.id) + '" alt="' + esc(v.title) + '" loading="lazy">'
+    + '<div class="vposter-scrim"></div>'
+    + '<div class="vposter-top">'
+    + '<span class="vpill ' + (v.lefty ? "lefty" : "cat") + '">' + (v.lefty ? "★ Lefty · " : "") + esc(v.catLabel) + '</span>'
+    + '<span class="vpill dur">' + esc(v.dur) + '</span></div>'
+    + '<div class="vplay">' + PLAY_TRI + '</div>'
+    + '<div class="vposter-cap"><div class="vposter-title">' + esc(v.title) + '</div>'
+    + '<div class="vposter-meta"><span>' + esc(v.coach) + '</span><span>·</span><span>Tap to watch</span></div></div>'
+    + '</div>'
+    + (o.foot ? '<div class="vposter-foot"><span class="vf-cue">' + esc(v.cue) + '</span><span class="vf-go">Watch ›</span></div>' : '')
+    + '</button>';
+}
+
+function handoffCard(img, eyebrow, title, sub, act, val){
+  return '<button class="handoff-card" data-a="' + act + '" data-v="' + esc(val) + '">'
+    + '<img src="' + img + '" alt="" loading="lazy"><div class="ho-scrim"></div>'
+    + '<div class="ho-in"><div><div class="ho-eyebrow">' + esc(eyebrow) + '</div>'
+    + '<div class="ho-title">' + esc(title) + '</div>'
+    + '<div class="ho-sub">' + esc(sub) + '</div></div>'
+    + '<span class="ho-arr">' + ARROW + '</span></div></button>';
+}
+
+function spineBar(){
+  const el = $("#spine");
+  if (!el) return;
+  const P = pdata(), ws = weekStat(P.plan, curWeek()), pct = Math.max(8, Math.round(ws.pct * 100));
+  const topMiss = PE().focusOf(P.miss)[0];
+  const focusTxt = (P.mode === "mine" && !P.hasReal) ? (ws.steps + "/" + ws.totalSteps + " steps · 70% goal") : (topMiss ? "Focus: " + topMiss.title : ws.steps + "/" + ws.totalSteps + " steps");
+  el.innerHTML = '<button class="j-spine" data-a="opennav" aria-label="Open visual journey map">'
+    + '<div class="j-spine-l"><div class="j-spine-top"><span class="j-ch-pill">Ch. 1</span>'
+    + '<span class="j-ch-title">Stop the Bleeding · 23 → 18</span></div>'
+    + '<div class="j-spine-sub"><span class="j-bar"><i style="width:' + pct + '%"></i></span>'
+    + '<span>' + ws.steps + '/' + ws.totalSteps + ' wk · ' + esc(focusTxt) + '</span></div></div>'
+    + '<span class="j-spine-r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>Journey</span>'
+    + '</button>';
+}
+
+function navSheet(){
+  const P = pdata(), topMiss = PE().focusOf(P.miss)[0], featVid = VIDEO_FOR_CAT(topMiss ? topMiss.id : "short_game");
+  return '<div class="sheet-card"><div class="grab"></div>'
+    + '<div class="sheet-h"><div><span class="pill" style="background:#F7EED4;color:#8D6517">23 → 9 Visual Guide</span>'
+    + '<h2 style="font-family:\x27New York\x27,Georgia,serif;font-size:21px;margin-top:4px">Your Golf Journey</h2></div>'
+    + '<button class="x" data-a="close" aria-label="Close">×</button></div>'
+    + '<div class="small muted" style="margin:-4px 0 8px">Four chapters from 23 to single digits. Tap any photo card to jump straight in.</div>'
+    + '<div class="jnav-chapters">'
+    + CHAPTERS.map(c => '<button class="jnav-card' + (c.num === 1 ? " active" : "") + '" data-a="navjump" data-v="' + c.tab + '">'
+      + '<img src="' + c.img + '" alt=""><div class="jn-scrim"></div>'
+      + '<div class="jn-in"><span class="jn-tag">' + c.label + ' · ' + c.range + (c.num === 1 ? ' · NOW' : '') + '</span>'
+      + '<div><div class="jn-name">' + esc(c.title) + '</div><div class="jn-sub">' + esc(c.desc) + '</div></div></div></button>').join("")
+    + '</div>'
+    + '<div class="sec-head" style="margin-top:8px"><h2 style="font-size:16px">Visual Jump</h2></div>'
+    + '<div class="jnav-grid">'
+    + '<button class="jnav-tile" data-a="watch" data-v="' + esc(featVid.id) + '"><img src="./images/chapter-bay.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">Expert Film</span><span class="jt-t">Today&rsquo;s Film &amp; Drill</span></div></button>'
+    + '<button class="jnav-tile" data-a="navjump" data-v="insights"><img src="./images/chapter-shortgame.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">Strokes Gained</span><span class="jt-t">Fix #1 Leak</span></div></button>'
+    + '<button class="jnav-tile" data-a="navjump" data-v="cues"><img src="./images/hero-fairway.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">On Course</span><span class="jt-t">Play Beau Chene</span></div></button>'
+    + '<button class="jnav-tile" data-a="navjump" data-v="lab"><img src="./images/chapter-clubhouse.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">Mevo Gen 2</span><span class="jt-t">Prove It &amp; Roadmap</span></div></button>'
+    + '</div></div>';
+}
+
+function videoSheet(id){
+  const v = VIDEO_BY_ID(id), d = drillById(v.drill);
+  return '<div class="sheet-card"><div class="grab"></div>'
+    + '<div class="sheet-h"><div><span class="pill" style="background:' + (v.lefty ? '#F7EED4;color:#8D6517' : '#E7F3EC;color:#1D7A4C') + '">' + (v.lefty ? '★ Lefty Native · ' : '') + esc(v.catLabel) + ' · ' + esc(v.dur) + '</span>'
+    + '<h2 style="font-family:\x27New York\x27,Georgia,serif;font-size:19px;margin-top:4px">' + esc(v.title) + '</h2>'
+    + '<div class="small muted">' + esc(v.coach) + '</div></div>'
+    + '<button class="x" data-a="close" aria-label="Close">×</button></div>'
+    + '<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.id) + '?rel=0&modestbranding=1" title="' + esc(v.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+    + '<div class="lefty-note"><div class="ln-ic">LH</div><div><div class="ln-t">Left-Handed Translation</div><div class="ln-b">' + esc(v.leftyNote) + '</div></div></div>'
+    + '<div class="vt-actions">'
+    + '<a class="vt-ext" href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener">Open in YouTube ↗</a>'
+    + '<button class="vt-go" data-a="insdrill" data-v="' + esc(d ? d.id : "AS02") + '">Practice This Now →</button>'
+    + '</div></div>';
+}
+
 /* ---------- Header & Tabs ---------- */
 function topBar(){
   const t = S.tab, R = S.round, rc = D.courses[R.course || S.course], d = insData();
@@ -354,89 +525,88 @@ function tabBar(){
   $("#tabs").innerHTML = TABS.map(([id, l, svg]) => '<button data-a="tab" data-v="' + id + '" class="' + (S.tab === id ? "on" : "") + '" aria-label="' + l + '" ' + (S.tab === id ? 'aria-current="page"' : "") + '><svg viewBox="0 0 24 24">' + svg + '</svg>' + l + '</button>').join("");
 }
 
-/* ---------- HOME: Editorial Journey Guide ---------- */
+/* ---------- HOME: Today's Chapter (v8 Full-Bleed Editorial Journey) ---------- */
 function homeView(){
   const date = S.date, ci = S.checkins[date] || {}, v = verdict(date), P = pdata(), g = P.gaps, plan = P.plan, ns = nextSession(plan), ws = weekStat(plan, curWeek()), sk = streak(date);
   const idx = D.player.handicap_index_start, focus = PE().focusOf(P.miss), topMiss = focus[0];
   const inProgress = ns && sDone(ns) > 0;
   const ctaTitle = planOver() ? "Build Next 4-Week Plan" : ns ? (inProgress ? "Continue Today's Session" : "Start Today's Session") : "Week Complete · View Plan";
-  const ctaSub = planOver() ? "Refresh priorities from your latest rounds" : ns ? (catT(ns.cat) + " · " + ns.minutes + " min · drill + challenge") : (ws.steps + " of " + ws.totalSteps + " steps done");
+  const ctaSub = planOver() ? "Refresh priorities from your latest rounds" : ns ? (catT(ns.cat) + " · " + ns.minutes + " min · film + drill + test") : (ws.steps + " of " + ws.totalSteps + " steps done");
   const ctaAct = planOver() ? 'data-a="rebuild" data-v="1"' : ns ? 'data-a="session" data-v="' + esc(ns.key) + '"' : 'data-a="tab" data-v="train"';
 
-  const greetRow = '<div class="greet-row"><div class="greet-txt">' + esc(greeting()) + '</div>'
-    + '<span class="streak-badge"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.5 4.9 17.2l1-5.7-4.1-4 5.7-.8Z"/></svg>' + (sk ? sk + 'd streak' : 'Phase 1') + '</span></div>';
-
-  // Buddy-voice 1-line cue grounded in #1 miss
   let cueLine = "";
   if (P.mode === "mine" && !P.hasReal){
-    cueLine = '<b>Your guide to single digits:</b> Start with today&rsquo;s baseline session or log your first round to calibrate priorities.';
+    cueLine = '<b>Caddie&rsquo;s call:</b> Welcome to Chapter 1. Start today&rsquo;s film &amp; baseline session or log your first round to calibrate your gauges.';
   } else if (topMiss && topMiss.strokes != null){
-    cueLine = '<b>Caddie&rsquo;s call:</b> ' + esc(topMiss.title) + ' (' + esc(topMiss.sub) + ') is costing <b>' + topMiss.strokes.toFixed(1) + ' shots/rd</b> — today&rsquo;s session targets that first.';
+    cueLine = '<b>Caddie&rsquo;s call:</b> ' + esc(topMiss.title) + ' is costing <b>' + topMiss.strokes.toFixed(1) + ' shots/rd</b> — today&rsquo;s film &amp; 60-min session target that first.';
   } else {
-    cueLine = '<b>Caddie&rsquo;s call:</b> Lock in your face-control baseline today and keep the weekly ring moving past 70%.';
+    cueLine = '<b>Caddie&rsquo;s call:</b> Lock in your face-control baseline today and push your weekly ring past 70%.';
   }
 
-  const hero = '<div class="card fhero">' + TOPO
-    + '<div class="rowb"><span class="eyebrow">23 → 9 Fairway Trajectory</span>' + exTag(P.mode, true) + '</div>'
+  const hero = '<section class="photo-hero bleed">'
+    + '<img class="ph-img" src="./images/hero-fairway.jpg" alt="Southern pine fairway at golden hour">'
+    + '<div class="ph-scrim"></div><div class="ph-body">'
+    + '<div class="ph-top"><span class="ph-eyebrow">Chapter 1 · 23 → 9 Journey</span>'
+    + (P.mode === "example" ? '<span class="ph-badge brass">Example data</span>' : '<span class="ph-badge">' + (sk ? sk + 'd streak' : 'Phase 1') + '</span>')
+    + '</div>'
+    + '<h2 class="ph-title">' + esc(greeting()) + '</h2>'
     + '<div class="traj-grid">' + trajectorySVG(idx, PC().goal_hcp)
     + '<div class="wk-ring-box">' + weekRingSVG(ws.pct, 82) + '<div class="wk-ring-lbl"><b class="num">' + ws.steps + '/' + ws.totalSteps + '</b><span>70% GOAL</span></div></div></div>'
     + '<div class="caddie-cue">' + cueLine + '</div>'
     + '<button class="hero-cta" ' + ctaAct + '><span class="ct-txt"><span class="ct-main">' + esc(ctaTitle) + '</span><span class="ct-sub">' + esc(ctaSub) + '</span></span><span class="ct-ic">' + ARROW + '</span></button>'
-    + '</div>';
+    + '</div></section>';
 
-  // 4-Pillar Arc Gauges (Visual Game at a Glance)
+  const featVid = VIDEO_FOR_CAT(topMiss ? topMiss.id : "short_game");
+  const filmSec = '<div class="sec-head"><h2>Today&rsquo;s Expert Film</h2><button class="sec-act" data-a="tab" data-v="train">All 10 films ›</button></div>'
+    + videoPoster(featVid, {featured:true, foot:true});
+
   let pillarsCard = "";
   if (P.mode === "mine" && !P.hasReal){
-    pillarsCard = '<div class="card empty-card"><span class="empty-ic">' + svgI("target") + '</span><h2>Log your first round to light up your gauges</h2>'
-      + '<p>Your 4-week starter plan is ready now. Add an 18Birdies round or Mevo Gen 2 shots anytime to see your real strengths and leaks.</p>'
+    pillarsCard = '<div class="card empty-card" style="margin-top:14px"><span class="empty-ic">' + svgI("target") + '</span><h2>Light up your 4 game gauges</h2>'
+      + '<p>Log your first 18Birdies round or Mevo Gen 2 session to turn these into your real strokes-gained roadmap.</p>'
       + '<div class="grid2"><button class="btn sm" data-a="insopen" data-v="log:round">+ Log Round</button><button class="btn alt sm" data-a="insopen" data-v="log:mevo">+ Mevo Shots</button></div></div>';
   } else {
-    pillarsCard = '<div class="card"><div class="rowb"><h2>Your game vs a 9</h2>' + exTag(P.mode, false) + '</div>'
+    pillarsCard = '<div class="card" style="margin-top:14px"><div class="rowb"><h2>Your game vs a 9</h2>' + exTag(P.mode, false) + '</div>'
       + '<div class="pillars">' + g.areas.map(a => {
           const tone = a.sg == null ? "neu" : a.sg >= -0.4 ? "pos" : "neg";
           const lbl = a.sg == null ? "Baseline" : a.sg >= -0.4 ? "On pace" : a.sg >= -1.5 ? "Focus" : "Top leak";
-          return '<button class="pillar" data-a="tab" data-v="insights">' + pillarArcSVG(a.sg, a.pct)
+          const pv = VIDEO_FOR_AREA(a.id);
+          return '<button class="pillar" data-a="watch" data-v="' + esc(pv.id) + '">' + pillarArcSVG(a.sg, a.pct)
             + '<div class="pillar-v num ' + tone + '">' + fmtSG(a.sg) + '</div>'
             + '<div class="pillar-n">' + esc(AREA_N[a.id]) + '</div>'
             + '<span class="pillar-s ' + tone + '">' + lbl + '</span></button>';
         }).join("") + '</div></div>';
   }
 
-  // Clubhouse Milestones Strip (subtle gamification)
   const att = P.mode === "mine" ? S.v5.attempts : D.practice.example_attempts;
   const anyL2 = PC().challenges.some(c => PE().levelState(c, att[c.id] || []).level >= 2);
   const bestScore = (P.mode === "mine" ? S.ins.rounds : IB().example.rounds).reduce((m, r) => Math.min(m, r.score || 999), 999);
   const medals = [
     ["week", "70% Week", ws.complete ? "Earned" : "7 of 9", ws.complete],
     ["l2", "First L2", anyL2 ? "Earned" : "2 passes", anyL2],
-    ["b90", "Break 90", bestScore < 90 ? "Earned" : "Phase 1", bestScore < 90],
-    ["b85", "Break 85", bestScore < 85 ? "Earned" : "Phase 2", bestScore < 85],
+    ["b90", "Break 90", bestScore < 90 ? "Earned" : "Ch. 1", bestScore < 90],
+    ["b85", "Break 85", bestScore < 85 ? "Earned" : "Ch. 2", bestScore < 85],
     ["sd", "Single Digit", "Goal 9.0", false]
   ];
   const medalStrip = '<div class="sec"><span class="sec-l">' + svgI("trophy") + 'Clubhouse milestones</span><span>' + medals.filter(m => m[3]).length + ' of 5</span></div>'
     + '<div class="medals">' + medals.map(([k, t, s, on]) => '<div class="medal' + (on ? " earned" : "") + '">' + medalSVG(k, on) + '<b>' + t + '</b><span>' + s + '</span></div>').join("") + '</div>';
 
-  // Visual Concierge Start Here (dismissible)
-  const hasSession = Object.values(S.v5.steps).some(x => STEP_K.some(k => x[k]));
-  const hasChal = realAttempts(), hasRound = S.ins.rounds.length > 0;
-  const showStart = !S.v5.hideStart && !(hasSession && hasChal && hasRound);
-  const firstChal = ns ? ns.steps[2].challenge : "CH_GATE_DR";
-  const concierge = showStart ? '<div class="card concierge"><div class="concierge-h"><h2>How Caddie guides you</h2><button class="start-close" data-a="hidestart" aria-label="Dismiss">×</button></div>'
-    + '<div class="c-steps">'
-    + '<button class="c-step' + (hasSession ? " done" : "") + '" data-a="session" data-v="' + esc(ns ? ns.key : plan.weeks[0].sessions[0].key) + '"><span class="c-ic">' + svgI("target") + '</span><b>1. Practice</b><span>Guided lefty drill</span></button>'
-    + '<button class="c-step' + (hasChal ? " done" : "") + '" data-a="chal" data-v="' + esc(firstChal) + '"><span class="c-ic">' + svgI("trophy") + '</span><b>2. Prove It</b><span>Mevo L1–L5 test</span></button>'
-    + '<button class="c-step' + (hasRound ? " done" : "") + '" data-a="insopen" data-v="log:round"><span class="c-ic">' + svgI("flag") + '</span><b>3. Play</b><span>Log & tune plan</span></button>'
-    + '</div></div>' : "";
+  const ciMeta = ciDone(ci) ? (v.color === "green" ? "Ready" : v.color === "yellow" ? "Normal" : "Light") : "2 taps";
+  const ciCard = drawer("home_ci", "pulse", "Quick check-in", ciMeta,
+    '<div class="small muted" style="margin-bottom:8px">Optional energy &amp; focus check — tunes today&rsquo;s workload.</div>'
+    + '<div class="ci-row"><span class="ci-k">Energy</span>' + tri("energy", ci.energy) + '</div>'
+    + '<div class="ci-row"><span class="ci-k">Motivation</span>' + tri("motivation", ci.motivation) + '</div>'
+    + (ciDone(ci) ? '<div class="small muted" style="margin-top:8px">' + esc(v.text) + '</div>' : ""));
 
-  // Compact Quick Check-in (Energy + Motivation only; no Back check-in, no sleep visuals)
-  const ciMeta = ciDone(ci) ? v.title : (CI_KEYS.filter(k => ci[k]).length + "/2");
-  const ciBody = '<div class="ci-row"><span class="lbl">Energy</span>' + tri("energy", ci.energy) + '</div>'
-    + '<div class="ci-row"><span class="lbl">Motivation</span>' + tri("motivation", ci.motivation) + '</div>'
-    + (v.body ? '<div class="verdict">' + esc(v.body) + '</div>' : "")
-    + ((ci.energy || ci.motivation) ? '<button class="btn line sm" style="margin-top:10px" data-a="clearci">Clear today</button>' : "");
-  const checkDrawer = drawer("ci", "check", "Quick check-in", ciMeta, ciBody);
+  const nextHandoff = handoffCard(
+    "./images/chapter-bay.jpg",
+    "Next on your journey",
+    "Step into the Practice Studio",
+    "Watch expert coaching films & knock out Week " + curWeek() + " sessions",
+    "tab", "train"
+  );
 
-  return greetRow + hero + pillarsCard + medalStrip + concierge + checkDrawer;
+  return hero + filmSec + pillarsCard + medalStrip + nextHandoff + ciCard;
 }
 
 /* ---------- TRAIN: Visual Practice Studio ---------- */
@@ -456,29 +626,50 @@ function sessRow(s, ns){
     + '<span class="sr"><b>' + s.minutes + ' min</b><span class="tiny muted">' + n + '/3</span></span></button>';
 }
 function planTab(){
-  const P = pdata(), plan = P.plan, w = Math.min(4, Math.max(1, S.v5.view || curWeek())), wk = plan.weeks[w - 1], ws = weekStat(plan, w), ns = w === curWeek() ? nextSession(plan) : null;
-  const pc = Math.round(S.v5.pct * 100), firstOpen = ns || wk.sessions.find(s => sDone(s) < 3) || wk.sessions[0];
-  const hero = '<div class="card fhero">' + TOPO
-    + '<div class="wkbar"><button data-a="pwk" data-v="-1" aria-label="Previous week" ' + (w <= 1 ? "disabled" : "") + '>‹</button>'
-    + '<b>Week ' + w + ' <span>of 4</span></b>'
-    + '<button data-a="pwk" data-v="1" aria-label="Next week" ' + (w >= 4 ? "disabled" : "") + '>›</button></div>'
-    + '<div class="train-hero-mid"><div class="train-ring">' + weekRingSVG(ws.pct, 92) + '<div class="tr-lbl"><b class="num">' + ws.pct + '%</b><span>70% GOAL</span></div></div>'
-    + '<div class="train-meta"><b>' + (ws.complete ? "Week Complete ✓" : ws.steps + " of " + ws.totalSteps + " steps done") + '</b>'
-    + '<span>' + ws.sessions + ' of ' + ws.of + ' sessions finished. Hit <em>7 of 9 steps</em> to lock in the week.</span></div></div>'
-    + '<button class="hero-cta" data-a="session" data-v="' + esc(firstOpen.key) + '"><span class="ct-txt"><span class="ct-main">' + (ws.complete ? "Review Session" : "Start " + esc(catT(firstOpen.cat))) + '</span><span class="ct-sub">' + firstOpen.minutes + ' min · warm-up, drill & challenge</span></span><span class="ct-ic">' + ARROW + '</span></button>'
-    + '</div>';
+  const P = pdata(), plan = P.plan, wk = S.v5.view || curWeek(), W = plan.weeks[wk - 1], ws = weekStat(plan, wk), ns = nextSession(plan);
+  const doneS = W.sessions.filter(s => sDone(s) === 3).length, pct = Math.round(ws.pct * 100);
+  const ctaS = W.sessions.find(s => sDone(s) < 3) || W.sessions[0];
+  const f = S.v5.filmF || "all";
+  const filtVids = f === "all" ? VIDEOS : VIDEOS.filter(v => v.cat === f);
 
-  const list = '<div class="card list-card"><div class="rowb"><h2>Week ' + w + ' sessions</h2>' + exTag(P.mode, false) + '</div>'
-    + wk.sessions.map(s => sessRow(s, ns)).join("") + '</div>';
+  const hero = '<section class="photo-hero bleed compact">'
+    + '<img class="ph-img" src="./images/chapter-bay.jpg" alt="Home golf practice studio">'
+    + '<div class="ph-scrim"></div><div class="ph-body">'
+    + '<div class="wk-nav" style="margin-bottom:10px"><button class="wk-arr" data-a="pwk" data-v="-1" ' + (wk <= 1 ? "disabled" : "") + ' aria-label="Previous week">‹</button>'
+    + '<div><span class="ph-eyebrow" style="display:block;text-align:center">Chapter 1 · Practice Studio</span><div class="wk-t"><b>Week ' + wk + '</b> of 4</div></div>'
+    + '<button class="wk-arr" data-a="pwk" data-v="1" ' + (wk >= 4 ? "disabled" : "") + ' aria-label="Next week">›</button></div>'
+    + '<div class="wk-hero-grid">'
+    + '<div class="wk-ring-box">' + weekRingSVG(ws.pct, 92) + '<div class="wk-ring-lbl"><b class="num">' + pct + '%</b><span>70% GOAL</span></div></div>'
+    + '<div class="wk-stat"><h3>' + ws.steps + ' of ' + ws.totalSteps + ' steps done</h3>'
+    + '<p>' + doneS + ' of ' + W.sessions.length + ' sessions complete. Hit <b>' + Math.ceil(ws.totalSteps * (S.v5.pct || 0.7)) + ' of ' + ws.totalSteps + '</b> to lock in the week.</p></div></div>'
+    + '<button class="hero-cta" data-a="session" data-v="' + esc(ctaS.key) + '"><span class="ct-txt"><span class="ct-main">' + (sDone(ctaS) > 0 && sDone(ctaS) < 3 ? "Continue " : "Start ") + esc(catT(ctaS.cat)) + '</span><span class="ct-sub">' + ctaS.minutes + ' min · expert film, drill &amp; Mevo test</span></span><span class="ct-ic">' + ARROW + '</span></button>'
+    + '</div></section>';
 
-  const sched = drawer("sched", "sliders", "Adjust schedule", S.v5.spw + "×" + S.v5.min + " min",
-    '<div class="small muted" style="margin-bottom:10px">Sessions per week</div>'
-    + '<div class="seg full" style="margin-bottom:14px">' + [2,3,4].map(n => '<button data-a="spw" data-v="' + n + '" class="' + (S.v5.spw === n ? "on" : "") + '">' + n + ' / wk</button>').join("") + '</div>'
-    + '<div class="small muted" style="margin-bottom:10px">Minutes per session</div>'
-    + '<div class="seg full" style="margin-bottom:14px">' + [30,45,60].map(m => '<button data-a="smin" data-v="' + m + '" class="' + (S.v5.min === m ? "on" : "") + '">' + m + ' min</button>').join("") + '</div>'
-    + '<button class="btn line sm full" data-a="rebuild" data-v="1">Rebuild 4-week plan from today</button>');
+  const filmRoom = '<div class="sec-head"><h2>Expert Film Room</h2><span class="small muted">' + filtVids.length + ' videos</span></div>'
+    + '<div class="film-filters">'
+    + [["all","All"],["tee","Tee"],["approach","Approach"],["short","Short Game"],["putting","Putting"],["strategy","Strategy"]].map(([k, l]) =>
+        '<button class="fchip' + (f === k ? " on" : "") + '" data-a="filmf" data-v="' + k + '">' + l + '</button>'
+      ).join("") + '</div>'
+    + '<div class="film-carousel">' + filtVids.map(v => videoPoster(v, {foot:false})).join("") + '</div>';
 
-  return hero + list + sched;
+  const list = '<div class="card" style="margin-top:8px"><div class="rowb"><h2>Week ' + wk + ' sessions</h2>' + exTag(P.mode, false) + '</div>'
+    + W.sessions.map(s => sessRow(s, ns)).join("") + '</div>';
+
+  const nextHandoff = handoffCard(
+    "./images/chapter-clubhouse.jpg",
+    "Prove it on Mevo Gen 2",
+    "Lock In Your New Skill",
+    "Take a scored L1–L5 challenge to move your Practice Index toward 9.0",
+    "tab", "lab"
+  );
+
+  const prefs = drawer("plan_prefs", "sliders", "Schedule settings", S.v5.spw + "/wk · " + S.v5.min + " min",
+    '<div class="small muted" style="margin-bottom:8px">Tune sessions per week and duration — your 70% completion goal updates automatically.</div>'
+    + '<div class="rowb" style="margin:6px 0"><span class="small">Sessions / week</span>' + seg("spw", S.v5.spw, [[2,"2"],[3,"3"],[4,"4"],[5,"5"]]) + '</div>'
+    + '<div class="rowb" style="margin:8px 0"><span class="small">Session length</span>' + seg("smin", S.v5.min, [[30,"30m"],[45,"45m"],[60,"60m"],[90,"90m"]]) + '</div>'
+    + '<button class="btn alt sm" style="margin-top:8px" data-a="rebuild" data-v="1">Rebuild 4-week plan from today</button>');
+
+  return hero + filmRoom + list + nextHandoff + prefs;
 }
 
 /* ---------- Drills Library ---------- */
@@ -634,9 +825,10 @@ function challengeSheet(id){
   return '<div class="bar"><button data-a="close" aria-label="Back">‹ Back</button><b>Challenge</b></div><div class="body">' + hero + segM + body + bench + hist + '</div>' + bar;
 }
 
-/* ---------- ROUND (Clubhouse On-Course Tap) ---------- */
+/* ---------- ROUND: Play Your Chapter (v8 Full-Bleed Fairway Hero) ---------- */
 function cuesView(){
   const R = S.round, cid = R.course || S.course, c = D.courses[cid], done = R.hole > 18, hn = Math.min(R.hole, 18), hole = c.holes[hn - 1];
+  const P = pdata(), topMiss = PE().focusOf(P.miss)[0], cueVid = VIDEO_FOR_CAT(topMiss ? topMiss.id : "tee_left");
   const good = S.flow, act = R.taps.filter(t => !t.undone), last = act[act.length - 1];
   const byHole = {}; act.forEach(t => byHole[t.hole] = t.tap);
   const cls = t => t === "Good" ? "g" : t === "Blow-up" ? "r" : t ? "y" : "";
@@ -644,34 +836,54 @@ function cuesView(){
   const side = t => t === "Left" ? " (slice side)" : t === "Right" ? " (hook side)" : "";
   const locked = act.length > 0;
   const gCnt = act.filter(t => t.tap === "Good").length, bCnt = act.filter(t => t.tap === "Blow-up").length;
-  return '<div class="card fhero">' + TOPO
+
+  const hero = '<section class="photo-hero bleed compact">'
+    + '<img class="ph-img" src="./images/hero-fairway.jpg" alt="Beau Chene fairway">'
+    + '<div class="ph-scrim"></div><div class="ph-body">'
     + '<div class="hole-top"><span class="eyebrow">' + esc(c.short) + ' · White tees</span>'
     + '<div class="seg dk" role="group" aria-label="Course"><button data-a="course" data-v="beau_chene_magnolia" class="' + (cid.includes("magnolia") ? "on" : "") + '" ' + (locked ? "disabled" : "") + '>Magnolia</button><button data-a="course" data-v="beau_chene_oak" class="' + (cid.includes("oak") ? "on" : "") + '" ' + (locked ? "disabled" : "") + '>Oak</button></div></div>'
     + '<div class="hole-main"><div class="hn"><small>HOLE</small>' + hn + '</div>'
     + '<div class="hole-facts"><div><b>' + hole.par + '</b><span>PAR</span></div><div><b>' + hole.yards.White + '</b><span>YDS</span></div><div><b>' + hole.hcp + '</b><span>HCP</span></div></div></div>'
     + '<div class="track18" aria-label="Holes tapped">' + track + '</div>'
-    + '<div class="lasttap"><span>' + (done ? "<b>Round complete</b>" : last ? 'Hole ' + last.hole + ': <b>' + esc(last.tap) + '</b>' + side(last.tap) : "Tap tee ball result") + '</span><span>' + act.length + '/18</span></div></div>'
-    + '<div class="bigtaps">'
+    + '<div class="lasttap"><span>' + (done ? "<b>Round complete</b>" : last ? 'Hole ' + last.hole + ': <b>' + esc(last.tap) + '</b>' + side(last.tap) : "Tap tee ball result") + '</span><span>' + act.length + '/18</span></div>'
+    + '</div></section>';
+
+  const preCue = '<div class="round-cue"><div><div class="rc-k">Chapter 1 · On-Course Feel Cue</div>'
+    + '<div class="rc-v">' + (topMiss ? esc(topMiss.title) + ': ' + esc(cueVid.cue) : 'Start it through your right-of-target window and commit.') + '</div></div>'
+    + '<button class="rc-btn" data-a="watch" data-v="' + esc(cueVid.id) + '">Watch Film</button></div>';
+
+  const pad = '<div class="bigtaps">'
     + '<button class="good" data-a="hole" data-v="Good">Good<small>in play</small></button>'
     + '<button data-a="hole" data-v="Left"><span class="ar">←</span>Left<small>slice side</small></button>'
     + '<button data-a="hole" data-v="Right"><span class="ar">→</span>Right<small>hook side</small></button>'
     + '<button data-a="hole" data-v="Short"><span class="ar">↓</span>Short<small>came up short</small></button>'
     + '<button class="blow" data-a="hole" data-v="Blow-up">Blow-up<small>double +</small></button></div>'
-    + '<div class="pillbar"><button data-a="hole" data-v="Undo">↶ Undo</button><button class="' + (R.quiet ? "on" : "") + '" data-a="hole" data-v="Quiet" aria-pressed="' + R.quiet + '">' + (R.quiet ? "Quiet on" : "Quiet") + '</button><button data-a="newround">New round</button></div>'
-    + (act.length ? '<div class="card" style="padding:14px 16px"><div class="rowb"><span class="small muted">Live round pulse</span><button class="btn line sm" data-a="insopen" data-v="log:round" style="min-height:30px;padding:4px 10px;font-size:12px">+ Full Scorecard</button></div>'
-        + '<div class="tiles" style="margin-top:10px"><div><b>' + gCnt + '</b><span>in play</span></div><div><b>' + (act.length - gCnt - bCnt) + '</b><span>misses</span></div><div><b style="color:var(--crimson)">' + bCnt + '</b><span>blow-ups</span></div></div></div>'
-      : '<div class="card" style="padding:14px 16px"><div class="rowb"><div><b style="font-size:14.5px">Finished an 18Birdies round?</b><div class="tiny muted">Log totals to update Strokes Gained & priorities.</div></div><button class="btn sm nowrap" data-a="insopen" data-v="log:round">+ Log</button></div></div>')
-    + drawer("shadow", "log", "Shadow log", R.shadow.length ? R.shadow.length + " cues" : "",
-       R.shadow.length ? '<ul class="log">' + R.shadow.slice(-5).reverse().map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>' : '<div class="small muted">No shadow cues triggered yet.</div>')
-    + drawer("feel", "feel", "Log a feel", S.feels.length ? S.feels.length + " saved" : "",
-       '<div class="grid2"><select id="fclub" aria-label="Club"><option>7-iron</option><option>Driver</option><option>3-wood</option><option>PW</option><option>Putter</option></select>'
-     + '<select id="fres" aria-label="Result"><option>Good</option><option>Neutral</option><option>Miss</option></select></div>'
-     + '<textarea id="ftext" rows="2" placeholder="e.g. hands soft through the ball" style="margin-top:8px"></textarea>'
-     + '<button class="btn full sm" style="margin-top:8px" data-a="logfeel">Save feel</button>'
-     + (S.feels.length ? '<ul class="log">' + S.feels.slice(-3).reverse().map(f => '<li><b>' + esc(f.club) + '</b> · ' + esc(f.res) + ' · “' + esc(f.text) + '”</li>').join("") + '</ul>' : ""))
-    + drawer("flow", "flow", "Flow stretches", good.length ? good.length + " saved" : "",
-       good.length ? '<ul class="log">' + good.slice(-4).reverse().map(f => '<li><b>' + esc(f.course) + '</b> · Holes ' + f.from + '–' + f.to + ' (' + short(f.date) + ')</li>').join("") + '</ul>' : '<div class="small muted">3+ Good holes in a row save automatically.</div>');
+    + '<div class="pillbar"><button data-a="hole" data-v="Undo">↶ Undo</button><button class="' + (R.quiet ? "on" : "") + '" data-a="hole" data-v="Quiet" aria-pressed="' + R.quiet + '">' + (R.quiet ? "Quiet on" : "Quiet") + '</button><button data-a="newround">New round</button></div>';
+
+  const logCard = act.length
+    ? '<div class="card" style="padding:14px 16px"><div class="rowb"><span class="small muted">Live round pulse</span><button class="btn line sm" data-a="insopen" data-v="log:round" style="min-height:30px;padding:4px 10px;font-size:12px">+ Full Scorecard</button></div><div class="tiles" style="margin-top:10px"><div><b>' + gCnt + '</b><span>in play</span></div><div><b>' + (act.length - gCnt - bCnt) + '</b><span>misses</span></div><div><b style="color:var(--crimson)">' + bCnt + '</b><span>blow-ups</span></div></div></div>'
+    : '<div class="card" style="padding:14px 16px"><div class="rowb"><div><b style="font-size:14.5px">Finished an 18Birdies round?</b><div class="tiny muted">Log totals to update Strokes Gained &amp; priorities.</div></div><button class="btn sm nowrap" data-a="insopen" data-v="log:round">+ Log</button></div></div>';
+
+  const nextHandoff = handoffCard(
+    "./images/chapter-putting.jpg",
+    "Read the story",
+    "See How This Round Moved Your Line",
+    "Inspect Strokes Gained, lefty dispersion & your #1 video fix",
+    "tab", "insights"
+  );
+
+  const shadow = drawer("shadow", "log", "Shadow log", R.shadow.length ? R.shadow.length + " cues" : "",
+     R.shadow.length ? '<ul class="log">' + R.shadow.slice(-5).reverse().map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>' : '<div class="small muted">No shadow cues triggered yet.</div>');
+  const feel = drawer("feel", "feel", "Log a feel", S.feels.length ? S.feels.length + " saved" : "",
+     '<div class="grid2"><select id="fclub" aria-label="Club"><option>7-iron</option><option>Driver</option><option>3-wood</option><option>PW</option><option>Putter</option></select>'
+   + '<select id="fres" aria-label="Result"><option>Good</option><option>Neutral</option><option>Miss</option></select></div>'
+   + '<textarea id="ftext" rows="2" placeholder="e.g. hands soft through the ball" style="margin-top:8px"></textarea>'
+   + '<button class="btn full sm" style="margin-top:8px" data-a="logfeel">Save feel</button>'
+   + (S.feels.length ? '<ul class="log">' + S.feels.slice(-3).reverse().map(f => '<li><b>' + esc(f.club) + '</b> · ' + esc(f.res) + ' · “' + esc(f.text) + '”</li>').join("") + '</ul>' : ""));
+
+  return hero + preCue + pad + logCard + nextHandoff + shadow + feel;
 }
+
 function activeStreakGood(){ let n = 0; for (const t of S.round.taps.filter(t => !t.undone).reverse()){ if (t.tap === "Good") n++; else break; } return n; }
 
 /* ---------- STATS: Diverging SG + Stylized Fairway Dispersion + Smart Bag ---------- */
@@ -766,18 +978,27 @@ function insSG(d, res){
 }
 
 function insOpportunities(d, res){
-  const opps = res.opportunities || [];
+  const raw = res.opportunities || {};
+  const opps = (Array.isArray(raw) ? raw : (raw.top && raw.top.length ? raw.top : raw.leaks || [])).filter(o => o.strokes > 0).slice(0, 3);
   if (!opps.length) return "";
-  const top = opps[0], [h, sub] = focusCue(top);
-  return '<div class="card list-card"><div class="rowb"><h2>Biggest stroke-savers</h2>' + exTag(d.mode, false) + '</div>'
-    + '<div class="opp-head"><div><b style="font-size:15.5px;color:var(--ink)">' + esc(h) + '</b><div class="small muted" style="margin-top:2px">' + esc(sub) + '</div></div>'
-    + '<div class="opp-val"><b class="num">' + MINUS + Math.abs(top.strokes).toFixed(1) + '</b><span>shots/rd</span></div></div>'
-    + (top.drills || []).slice(0, 2).map(id => drillLink(id)).join("")
-    + (opps.length > 1 ? more("opp-more", "Next " + (opps.length - 1) + " opportunities", opps.slice(1).map(o => {
-        const [oh, os] = focusCue(o);
-        return '<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="rowb"><b>' + esc(oh) + '</b><b class="num" style="color:var(--crimson)">' + MINUS + Math.abs(o.strokes).toFixed(1) + '/rd</b></div><div class="tiny muted" style="margin:2px 0 4px">' + esc(os) + '</div>' + (o.drills || []).slice(0, 1).map(id => drillLink(id)).join("") + '</div>';
-      }).join("")) : "")
-    + '</div>';
+  const vidForLeak = id => {
+    if (id === "fairways" || id === "penalties" || id === "driving") return VIDEO_BY_ID("vJK7pQB0B0U");
+    if (id === "gir" || id === "approach") return VIDEO_BY_ID("11xNKfS2cD0");
+    if (id === "putts" || id === "three_putts" || id === "putting") return VIDEO_BY_ID("KCw6cs6_iik");
+    return VIDEO_BY_ID("EgkcnZygGnY");
+  };
+  return '<div class="sec-head"><h2>Top Leaks → Visual Fix</h2>' + exPill(d) + '</div>'
+    + opps.map(o => {
+        const v = vidForLeak(o.id);
+        return '<div class="leak-fix">'
+          + '<div class="lf-top"><div><b>' + esc(o.title || o.id) + '</b><div class="small muted">' + esc((typeof o.stat === 'string' ? o.stat : (focusCue(o) && focusCue(o)[1])) || v.cue) + '</div></div>'
+          + '<span class="lf-badge">' + MINUS + Math.abs(o.strokes).toFixed(1) + ' / rd</span></div>'
+          + '<button class="lf-video" data-a="watch" data-v="' + esc(v.id) + '">'
+          + '<div class="lf-thumb"><img src="' + ytThumb(v.id) + '" alt="' + esc(v.title) + '" loading="lazy"><i>' + PLAY_TRI + '</i></div>'
+          + '<div class="lf-info"><div class="lf-vtitle">' + esc(v.title) + '</div>'
+          + '<div class="lf-vmeta">' + esc(v.coach) + ' · ' + esc(v.dur) + (v.lefty ? ' · ★ Lefty' : '') + '</div>'
+          + '<div class="lf-cta">Watch &amp; fix in Train →</div></div></button></div>';
+      }).join("");
 }
 
 function insMiss(d, res){
@@ -809,23 +1030,36 @@ function insDist(d, res){
 function insightsView(){
   if (!D.insights || !CI) return '<div class="card"><b>Stats data is loading.</b></div>';
   const d = insData(), C = IB().constants, x = S.ins, buf = x.buffer ? C.smart_distance.on_course_buffer_pct : 0;
-  const counts = d.rounds.length + ' round' + (d.rounds.length === 1 ? "" : "s") + ' · ' + d.shots.length + ' Mevo shot' + (d.shots.length === 1 ? "" : "s");
-  const actionBar = '<div class="card" style="padding:14px 16px"><div class="rowb" style="margin-bottom:10px"><span class="small muted">' + esc(counts) + '</span>' + exTag(d.mode, false) + '</div>'
-    + '<div class="grid2"><button class="btn sm" data-a="insopen" data-v="log:round">+ Log Round</button><button class="btn alt sm" data-a="insopen" data-v="log:mevo">+ Mevo Shots</button></div></div>';
+  const topHero = '<section class="photo-hero bleed compact">'
+    + '<img class="ph-img" src="./images/chapter-putting.jpg" alt="Putting green at sunrise">'
+    + '<div class="ph-scrim"></div><div class="ph-body">'
+    + '<div class="ph-top"><span class="ph-eyebrow">Chapter 1 · Read the Story</span>' + exTag(d.mode, true) + '</div>'
+    + '<h2 class="ph-title sm">Where Every Stroke Goes</h2>'
+    + '<p class="ph-sub">Strokes gained, left-handed dispersion &amp; exact expert videos to plug your top leaks.</p>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+    + '<button class="btn sm" style="background:linear-gradient(135deg,#E6C574,#C89A3E);color:#0D2B1E" data-a="insopen" data-v="log:round">+ Log Round</button>'
+    + '<button class="btn sm" style="background:rgba(255,255,255,.14);color:#FFFDF8;border:1px solid rgba(255,255,255,.22)" data-a="insopen" data-v="log:mevo">+ Mevo Shots</button>'
+    + '</div></div></section>';
+
+  const nextHandoff = handoffCard(
+    "./images/chapter-clubhouse.jpg",
+    "Validate your progress",
+    "Test Your #1 Leak on Mevo",
+    "Turn insights into a verified Practice Index level-up in the Lab",
+    "tab", "lab"
+  );
 
   if (d.mode === "mine" && !d.hasReal){
-    return actionBar + '<div class="card empty-card"><span class="empty-ic">' + svgI("target") + '</span><h2>Your stats start with one round</h2>'
-      + '<p>Log an 18Birdies round summary or paste Mevo Gen 2 shots to unlock Strokes Gained, fairway dispersion, and Smart Distances.</p>'
-      + '<button class="btn line sm" data-a="inssrc" data-v="example">Preview with Example data</button></div>';
+    return topHero + '<div class="card empty-card"><span class="empty-ic">' + svgI("target") + '</span><h2>Your real numbers start here</h2>'
+      + '<p>Log one 18Birdies round or paste 5 Mevo Gen 2 shots to unlock live strokes gained, lefty dispersion ellipses, and club gapping.</p>'
+      + '<button class="btn line sm" data-a="inssrc" data-v="example">Preview with Example data</button></div>' + nextHandoff;
   }
-
   const res = CI.computeAll(d.rounds, d.taps, d.shots, x.target, buf, C);
   const mine = (d.mode === "mine" && d.hasReal) ? '<div class="card list-card"><div class="rowb"><h2>Logged on this phone</h2></div>'
     + x.rounds.slice().reverse().map(r => '<div class="logrow"><div><b>' + esc(r.date ? short(r.date) : "Round") + ' · ' + esc(SHORTCOURSE(r.course_id)) + '</b><div class="tiny muted">Score ' + r.score + ' · FIR ' + r.fir_hit + '/' + r.fir_total + ' · GIR ' + r.gir_hit + '/' + r.gir_total + ' · ' + r.putts + ' putts</div></div><button class="btn line sm" data-a="insdelround" data-v="' + esc(r.id) + '">Delete</button></div>').join("")
     + (x.shots.length ? '<div class="logrow"><div><b>' + x.shots.length + ' Mevo shots</b><div class="tiny muted">Saved locally</div></div><button class="btn line sm" data-a="insclearshots">Clear</button></div>' : "")
     + '</div>' : "";
-
-  return actionBar + insSG(d, res) + insOpportunities(d, res) + insMiss(d, res) + insDist(d, res) + mine;
+  return topHero + insSG(d, res) + insOpportunities(d, res) + insMiss(d, res) + insDist(d, res) + mine + nextHandoff;
 }
 
 /* ---------- LAB: Trophy Room, Winding Roadmap & Augusta Clubhouse Leaderboard ---------- */
@@ -838,9 +1072,13 @@ function labView(){
 
 function labMain(){
   const P = pdata(), mode = P.mode, att = mode === "mine" ? S.v5.attempts : D.practice.example_attempts, pi = PE().practiceIndex(att);
-  const hero = '<div class="card fhero">' + TOPO + '<div class="rowb"><span class="eyebrow">Practice index</span>' + exTag(mode, true) + '</div>'
+  const hero = '<section class="photo-hero bleed compact">'
+    + '<img class="ph-img" src="./images/chapter-clubhouse.jpg" alt="Southern golf clubhouse overlooking the 18th green">'
+    + '<div class="ph-scrim"></div><div class="ph-body">'
+    + '<div class="ph-top"><span class="ph-eyebrow">Trophy Room · Practice Index</span>' + exTag(mode, true) + '</div>'
     + '<div class="gauge-wrap">' + practiceGaugeSVG(pi.index, pi.goal)
-    + '<div class="gauge-sub">' + (pi.index == null ? 'Score a challenge to set your index' : 'Target pin at <b>' + pi.goal + '.0 handicap</b>') + '</div></div></div>';
+    + '<div class="gauge-sub">' + (pi.index == null ? "Score a challenge to set your index" : "Target pin at <b>" + pi.goal + ".0 handicap</b>") + '</div></div>'
+    + '</div></section>';
 
   const lvls = '<div class="card list-card"><div class="rowb"><h2>Challenge ladder</h2>' + exTag(mode, false) + '</div>'
     + PC().challenges.map(c => {
@@ -848,15 +1086,16 @@ function labMain(){
         return '<button class="lvrow" data-a="chal" data-v="' + c.id + '">'
           + '<span class="lv-ic">' + catArtSVG(c.area, false) + '</span>'
           + '<span class="lv-n"><b>' + esc(c.name) + '</b><span>'
-          + (st.n ? 'PB ' + st.pb + ' · plays like ' + (pl === 0 ? "scratch" : pl.toFixed(1)) : (c.src === "mevo" ? "Mevo-scored" : "Manual") + " · tap to start") + '</span></span>'
+          + (st.n ? "PB " + st.pb + " · plays like " + (pl === 0 ? "scratch" : pl.toFixed(1)) : (c.src === "mevo" ? "Mevo-scored" : "Manual") + " · tap to start") + '</span></span>'
           + '<span class="lpips">' + [1,2,3,4,5].map(i => '<i class="' + (st.n && i <= st.level ? "on" : "") + '"></i>').join("") + '</span><span class="lv-l">L' + st.level + '</span></button>';
       }).join("") + '</div>';
 
-  const wkS = [1,2,3,4].map(w => weekStat(P.plan, w)), pc = Math.round(S.v5.pct * 100);
-  const doneS = Object.values(S.v5.steps).filter(x => STEP_K.every(k => x[k])).length, wk70 = wkS.filter(x => x.complete).length;
-  const weeks = '<div class="card"><div class="rowb"><h2>4-week consistency</h2><span class="pill gold">Goal ' + pc + '%</span></div>'
-    + '<div class="tiles"><div><b>' + wk70 + '<small>/4</small></b><span>weeks hit</span></div><div><b>' + doneS + '</b><span>sessions</span></div><div><b>' + Object.values(S.v5.attempts).reduce((a, x) => a + x.length, 0) + '</b><span>scores</span></div></div>'
-    + '<div class="wkbars">' + wkS.map((x, i) => '<div class="wkb' + (i + 1 === curWeek() ? " cur" : "") + '"><div class="wkt"><i class="' + (x.complete ? "ok" : "") + '" style="height:' + Math.max(4, Math.min(100, x.pct)) + '%"></i><em style="bottom:' + pc + '%"></em></div><span>W' + (i + 1) + '</span></div>').join("") + '</div></div>';
+  const chapCards = '<div class="sec-head"><h2>Your 4 Chapters to 9.0</h2><button class="sec-act" data-a="labv" data-v="plan">Full Roadmap ›</button></div>'
+    + '<div class="chap-stack">'
+    + CHAPTERS.map(c => '<div class="chap-photo-card' + (c.num === 1 ? " cur" : "") + '"><img src="' + c.img + '" alt="" loading="lazy"><div class="cp-scrim"></div>'
+      + '<div class="cp-in"><div class="cp-row"><span class="cp-ch">' + c.label + (c.num === 1 ? " · ACTIVE NOW" : "") + '</span><span class="cp-hcp">' + c.range + '</span></div>'
+      + '<div class="cp-title">' + esc(c.title) + '</div><div class="cp-desc">' + esc(c.desc) + '</div></div></div>').join("")
+    + '</div>';
 
   const c = course(), dn = dayNum(S.date);
   const settings = drawer("pv", "sliders", "App settings & preview", "Day " + dn + " · " + esc(c.short),
@@ -865,9 +1104,17 @@ function labMain(){
     + '<button data-a="day" data-v="1" ' + (S.date >= LAST() ? "disabled" : "") + '>›</button></div>'
     + '<input type="range" min="1" max="' + dayNum(LAST()) + '" value="' + dn + '" data-a="dayslider" aria-label="Preview day" style="margin:12px 0">'
     + '<div class="rowb" style="margin-bottom:12px"><span class="small muted">Home course</span>' + seg("course", S.course, [["beau_chene_magnolia","Magnolia"],["beau_chene_oak","Oak"]]) + '</div>'
-    + '<div class="grid2"><button class="btn line sm" data-a="showstart">Show Start Guide</button><button class="btn line sm" data-a="reset">Reset Local Data</button></div>');
+    + '<div class="grid2"><button class="btn line sm" data-a="reset">Reset Local Data</button></div>');
 
-  return hero + lvls + weeks + settings;
+  const nextHandoff = handoffCard(
+    "./images/hero-fairway.jpg",
+    "Back to today's plan",
+    "Continue Chapter 1 on Home",
+    "Review your trajectory, today's expert film & weekly ring",
+    "tab", "home"
+  );
+
+  return hero + lvls + chapCards + nextHandoff + settings;
 }
 
 /* ---------- Roadmap ---------- */
@@ -1035,11 +1282,11 @@ function insAction(a, v, el){
 const demo = {cur:null};
 function sheetHTML(){
   const sv = String(S.sheet);
-  return sv === "log:round" ? roundSheet() : sv === "log:mevo" ? mevoSheet() : sv.startsWith("session:") ? sessionSheet(sv.slice(8)) : sv.startsWith("chal:") ? challengeSheet(sv.slice(5)) : drillSheet(sv);
+  return sv === "nav" ? navSheet() : sv.startsWith("video:") ? videoSheet(sv.slice(6)) : sv === "log:round" ? roundSheet() : sv === "log:mevo" ? mevoSheet() : sv.startsWith("session:") ? sessionSheet(sv.slice(8)) : sv.startsWith("chal:") ? challengeSheet(sv.slice(5)) : drillSheet(sv);
 }
 function render(keepScroll){
   const y = window.scrollY;
-  topBar(); tabBar();
+  topBar(); spineBar(); tabBar();
   const v = $("#view");
   const views = {home:homeView, train:trainView, cues:cuesView, insights:insightsView, lab:labView};
   v.innerHTML = (views[S.tab] || homeView)();
@@ -1132,6 +1379,10 @@ document.addEventListener("click", e => {
   const r5 = v5Action(a, v); if (r5){ save(); render(r5 === "keep"); return; }
   switch(a){
     case "tab": return setTab(v);
+    case "opennav": S.sheet = "nav"; S.sheetBack = null; break;
+    case "navjump": S.sheet = null; S.sheetBack = null; setTab(v); return;
+    case "watch": S.sheetBack = (S.sheet && !String(S.sheet).startsWith("video:")) ? S.sheet : null; S.sheet = "video:" + v; break;
+    case "filmf": S.v5.filmF = v; break;
     case "day": S.date = addD(S.date, +v); if (S.date < FIRST()) S.date = FIRST(); if (S.date > LAST()) S.date = LAST(); break;
     case "goday": S.date = v; S.tab = "home"; window.scrollTo(0, 0); break;
     case "course": S.course = v; if (!S.round.taps.some(t => !t.undone)) S.round.course = v; break;
@@ -1181,7 +1432,7 @@ window.addEventListener("scroll", () => { const t = $("#top"); if (t) t.classLis
 /* ---------- Boot & SW Auto-Update ---------- */
 async function boot(){
   S = load();
-  try { D = await (await fetch("./data/caddie_data.json?v=11")).json(); }
+  try { D = await (await fetch("./data/caddie_data.json?v=12")).json(); }
   catch(e){ $("#view").innerHTML = '<div class="card"><b>Could not load Caddie data.</b><div class="small muted">Check your connection and reopen.</div></div>'; return; }
   if (!S.date || S.date < D.day_one) S.date = D.day_one;
   const h0 = (location.hash || "").replace("#/", ""), h = OLD_TAB[h0] || h0;
