@@ -1,3 +1,8 @@
+# Caddie web app v9 (Daily Focus)
+Three tabs: Today, Round, Progress (Stats, Drills, Plan, Data). Sessions are 15/30/60 min. Seven verified YouTube clips sit inside their drills; other demos are offline SVGs.
+Cache: `sw.js` is `caddie-v9-1`; assets requested as `?v=14`. Checks: `node ../smoke_test/js_parity.js`, `node ../smoke_test/browser_verify_v9.js` (serve this folder on 127.0.0.1:8793).
+Older notes below describe earlier versions.
+
 # Caddie web app v5 (PWA, design-phase preview)
 Static files only. Data bundle: `data/caddie_data.json` (rebuild with `python3 build_data.py`, reads config/drills/courses read-only).
 Icons: `python3 make_icons.py` (full-bleed from /workspace/caddie_icon_final_exact_wordmark.png).

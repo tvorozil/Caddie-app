@@ -1,1454 +1,829 @@
-/* Caddie v7 — Luxury Clubhouse Editorial iOS PWA (Masters Pine + Championship Brass + Warm Ivory). */
+/* Caddie v9 — Daily Focus. Three tabs: Today · Round · Progress. */
 (() => {
 "use strict";
 const KEY = "caddie.v1";
+const APP_VERSION = 9;
 const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const TABS = [
-  ["home","Home",'<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 9.8V19.5h13V9.8"/><path d="M10 19.5v-5h4v5"/>'],
-  ["train","Train",'<rect x="3.5" y="9" width="3" height="6" rx="1"/><rect x="17.5" y="9" width="3" height="6" rx="1"/><path d="M6.5 12h11M7.5 7v10M16.5 7v10"/>'],
-  ["cues","Round",'<path d="M6 20.5V4"/><path d="M6 4.5h11.5l-2.8 4 2.8 4H6"/>'],
-  ["insights","Stats",'<path d="M4 19.5h16"/><path d="M7 15.5V11M12 15.5V7.5M17 15.5V10"/>'],
-  ["lab","Lab",'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.2"/>']
+  ["today","Today",'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>'],
+  ["round","Round",'<path d="M6 20.5V4"/><path d="M6 4.5h11.5l-2.8 4 2.8 4H6"/>'],
+  ["progress","Progress",'<path d="M4 19.5h16"/><path d="M5 15l4.5-4.5 3 3L19 7"/><path d="M14.5 7H19v4.5"/>']
 ];
-const OLD_TAB = {brief:"home", drills:"train", plan:"lab", board:"lab"};
-const RANK = {green:0, yellow:1, red:2};
-let D = null, S = null, flashTap = null;
+const SUBS = [["stats","Stats"],["drills","Drills"],["plan","Plan"],["data","Data"]];
+const LENS = [15, 30, 60];
+const SLOTS = ["warmup","technique","challenge"];
+const CLUB_PICK = ["Dr","3W","5W","3H","4H","5H","4i","5i","6i","7i","8i","9i","PW","GW","SW","LW"];
+const AREA_N = {driving:"Driving", approach:"Approach", short_game:"Short game", putting:"Putting"};
+const MINUS = "−";
+
+/* ---------- Verified source clips (only on the exact drill each one teaches) ----------
+   Title and channel checked with YouTube oEmbed; length read from the public watch page (Dec 23, 2026). */
+const VIDEOS = {
+  D08: {id:"wUheFSOBpi8", dur:"8:02", ch:"ChrisRyanGolf", title:"#1 Way To FIX Your Open Club Face FOR GOOD", lh:"Right-handed demo. Mirror it: where he finishes a ball left, yours goes right."},
+  D11: {id:"BKrxVvyp0_A", dur:"11:10", ch:"Eric Cogorno Golf", title:"GOLF: How To Cure Your Hook For Good - Drills", lh:"Right-handed demo. Mirror it: your hook finishes right, so build the station on the opposite side."},
+  D24: {id:"X792msWIk7k", dur:"3:00", ch:"GOLFTEC", title:"Hip Sway and Shoulder Tilt at Impact Drill", lh:"Right-handed demo. Mirror it: your lead side is your right. The chip drill comes after the data walk-through."},
+  D29: {id:"rbID2C3C2zY", dur:"11:29", ch:"Danny Maude", title:"How To Hit the Ball Then The Turf With Your Irons - Magic Drill", lh:"Right-handed demo. Mirror it: your left foot goes behind your right."},
+  D30: {id:"VpySB09vqRE", dur:"3:46", ch:"Titleist", title:"Golf Swing Fundamentals: Controlling Low Point and Making Solid Contact | Titleist Tips", lh:"Right-handed demo. Mirror it: the towel sits behind the ball on your left side."},
+  CC02: {id:"twK2QZ6l1ns", dur:"0:52", ch:"Chris Como Golf", title:"Learn to shallow the golf club using a towel! #golf", lh:"Right-handed demo. Mirror it: your left arm does the twisting; your right hand anchors."},
+  MB03: {id:"fZrjDazXBek", dur:"0:25", ch:"Titleist", title:"Improve your tempo with Mark Blackburn's \"back-hit\" drill", lh:"Tempo only, so it works the same left-handed."}
+};
+
+/* One-sentence feel cues (lefty). */
+const CUE = {
+  AS01:"Set the station before you swing: feet, ball, line.",
+  AS02:"Start it through the gate; your face sets the line.",
+  AS03:"Swing between the sticks and let the club exit left of them late, not early.",
+  D08:"Feel the face: toe past heel sends it right, heel past toe sends it left.",
+  D11:"Miss the bucket and let the club exit right.",
+  D24:"Hips and grip toward the target, then chip.",
+  D29:"Stay balanced and throw the clubhead on an arc at the ball.",
+  D30:"Ball first: never touch the towel.",
+  PT01:"Pace first: stop every putt inside three feet.",
+  PT02:"Eyes over the ball, face square, then roll it.",
+  WG01:"Read it by eye first, then check yourself."
+};
+CUE.AS03 = "Swing between the two sticks without touching either one.";
+
+/* One-line why + lefty three-step versions where the source wording is right-handed. */
+const WHY1 = {
+  AS01:"A repeatable setup removes the easiest blow-up causes before you swing.",
+  AS02:"A start-line gate shows instantly whether your face started the ball on line.",
+  AS03:"A two-stick rail keeps your path from swinging too far toward the hook side.",
+  D08:"An open face at impact is what bends a lefty tee ball left.",
+  D11:"A closed face to path turns a lefty tee ball right; the station fixes the path.",
+  D24:"Better hip and shoulder positions at impact move your low point forward.",
+  D29:"Balance forces the body into line, so the ball comes before the turf.",
+  D30:"A towel behind the ball punishes a fat strike immediately.",
+  PT01:"Most three-putts start with first-putt pace.",
+  PT02:"Short misses start on the wrong line.",
+  WG01:"A calibrated eye gives you a read you can trust."
+};
+const STEPS_LH = {
+  AS03:["One stick just outside the ball, pointing at the target","A second stick angled in from the inside, behind the ball","Swing so the clubhead stays between them; stop if the ball starts slicing"],
+  D08:["7-iron, 60–70 yd: hit one left, one right, one straight by steering the face","Check: leading edge matches your spine tilt going back; right wrist flat at the top","Driver: choke down with a tee in the grip end and let it swing toward your left thigh"],
+  D11:["Check your grip and ball position first","Range bucket between your left foot and the ball; keep the clubhead outside it","Add a rod, then set both in front, left of target, so the club exits right"],
+  D24:["Small chips: push hips and grip end toward the target","Keep your shoulders tilted to the left through the follow-through","Once contact is clean, build up to longer swings"],
+  D29:["Put your left foot directly behind your right, in line","Hit shots while holding your balance","Throw the clubhead on an arc at the ball instead of steering it"],
+  D30:["7-iron ball between sternum and right chest; towel a few inches behind the ball","Centered backswing, small bump to your right side, then turn","Never touch the towel; move it closer as you improve"]
+};
+
+let D = null, S = null;
+let preview = false;            // read-only sample data; never saved, always off at launch
+let previewLen = null;
+const ui = {sheet:null, stack:[], reps:null, q:"", filt:"you", mevoRows:null, mevoFlip:false, mevoNote:"", hole:null};
+const demo = {cur:null};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---------- State ---------- */
-const defV5 = () => ({spw:3, min:60, pct:0.7, start:null, view:null, tv:"plan", labv:"lab", steps:{}, attempts:{}, src:{}, preview:{}, chalScore:{}, hideStart:false, filmF:"all"});
-const defIns = () => ({src:null, target:15, buffer:false, scope:"all", rounds:[], shots:[], tapArchive:[], lastClub:"7i", disp:["Dr","3W"], openClub:null});
+const defV5 = () => ({start:null, steps:{}, attempts:{}, src:{}, chalScore:{}});
+const defIns = () => ({rounds:[], shots:[], tapArchive:[], buffer:false, lastClub:"7i", disp:["Dr","7i"]});
+const newRound = course => ({course, hole:1, taps:[], scores:{}, history:[], quiet:false});
 function defState(){
-  return {v5:defV5(), ins:defIns(), date:null, tab:"home", course:"beau_chene_magnolia", sleep:{}, checkins:{}, drillLogs:[], feels:[],
-    round:{course:null, hole:1, taps:[], shadow:[], quiet:false, lastCueHole:-9, cues:0}, rounds:0, flow:[], replays:[], protoDay:0,
-    drillQ:"", drillF:"feat", planWeek:0, planCourse:"beau_chene_magnolia", openDay:null, open:{}, eqDone:{}};
+  return {v5:defV5(), ins:defIns(), date:null, tab:"today", sub:"stats", len:30, course:"beau_chene_magnolia",
+    drillLogs:[], checks:[], feels:[], round:newRound(null), rounds:0};
 }
-function load(){
-  try {
-    const s = Object.assign(defState(), JSON.parse(localStorage.getItem(KEY) || "{}"));
-    s.ins = Object.assign(defIns(), s.ins || {});
-    s.v5 = Object.assign(defV5(), s.v5 || {});
-    if (OLD_TAB[s.tab]) s.tab = OLD_TAB[s.tab];
-    return s;
-  } catch(e){ return defState(); }
+function hydrate(raw){
+  const s = Object.assign(defState(), raw || {});
+  s.ins = Object.assign(defIns(), s.ins || {});
+  s.v5 = Object.assign(defV5(), s.v5 || {});
+  s.round = Object.assign(newRound(s.course), s.round || {});
+  s.round.scores = s.round.scores || {}; s.round.history = s.round.history || []; s.round.taps = s.round.taps || [];
+  if (!LENS.includes(s.len)) s.len = 30;
+  const map = {home:"today", brief:"today", cues:"round", train:"progress", drills:"progress", lab:"progress", plan:"progress", board:"progress", insights:"progress"};
+  if (map[s.tab]) { s.sub = ({train:"drills", drills:"drills", lab:"plan", plan:"plan", board:"plan"})[s.tab] || "stats"; s.tab = map[s.tab]; }
+  if (!TABS.some(t => t[0] === s.tab)) s.tab = "today";
+  if (!SUBS.some(t => t[0] === s.sub)) s.sub = "stats";
+  return s;
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200); }
+function load(){ try { return hydrate(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){ return defState(); } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast("Couldn’t save on this phone. Export a backup."); } }
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
+/* Every write goes through here, so preview mode can never touch real data. */
+function canWrite(){ if (preview){ toast("Preview mode — exit preview to log real data"); return false; } return true; }
 
-/* ---------- Dates ---------- */
+/* ---------- Dates (always the phone's real local date) ---------- */
 const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-const fd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fd = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return fd(d); };
 const diffD = (a, b) => Math.round((pd(a) - pd(b)) / 864e5);
-const short = s => { const d = pd(s); return `${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}`; };
-const dayNum = s => diffD(s, D.day_one) + 1;
-const calDay = s => D.calendar.onboarding.find(o => o.date === s);
-const FIRST = () => D.day_one, LAST = () => D.calendar.onboarding[D.calendar.onboarding.length - 1].date;
-const course = () => D.courses[S.course];
-function greeting(){
-  const h = new Date().getHours();
-  return h < 12 ? "Good morning, Thad" : h < 17 ? "Good afternoon, Thad" : "Good evening, Thad";
+const monday = s => addD(s, -((pd(s).getDay() + 6) % 7));
+const short = s => { const d = pd(s); return DOW[d.getDay()] + " " + MON[d.getMonth()] + " " + d.getDate(); };
+const md = s => { const d = pd(s); return MON[d.getMonth()] + " " + d.getDate(); };
+function season(){
+  const chosen = S.v5.start, start = chosen || D.day_one, pre = S.date < start;
+  const anchor = pre ? monday(S.date) : start;
+  const days = Math.max(0, diffD(S.date, anchor));
+  const block = Math.floor(days / 28);
+  return {start, pre, week: pre ? null : Math.floor(days / 7) + 1, planWeek: Math.floor((days % 28) / 7) + 1, block: block + 1, cycle: addD(anchor, block * 28)};
 }
 
-/* ---------- Check-in (Energy + Motivation only; no Back check-in, no sleep visuals) ---------- */
-const CI_KEYS = ["energy","motivation"];
-function verdict(date){
-  const ci = S.checkins[date] || {}, n = CI_KEYS.filter(k => ci[k]).length;
-  if (!n) return {tone:"n", title:"Quick check-in", body:""};
-  if (n < 2) return {tone:"n", title:"1 of 2 tapped", body:""};
-  const worst = CI_KEYS.map(k => ci[k]).reduce((a, b) => RANK[b] > RANK[a] ? b : a, "green");
-  if (worst === "green") return {tone:"g", title:"All green", body:"Run today&rsquo;s plan as written."};
-  if (worst === "red") return {tone:"r", title:"Short & light", body: ci.energy === "red" ? "Low tank: 10 minutes of putting keeps the streak." : "Start the first drill block, then decide."};
-  return {tone:"y", title:"Easy tempo", body: ci.energy !== "green" ? "Keep it smooth and focused today." : "Hit 5 check shots, then decide."};
-}
-const ciDone = c => !!(c && c.energy && c.motivation);
-const streak = date => { let n = 0, d = date; while (ciDone(S.checkins[d])) { n++; d = addD(d, -1); } return n; };
-
-/* ---------- drills ---------- */
-const WHY = {
- SETUP:"Most of your blow-up holes start before the swing: aim and ball position drift. This 60-second station takes that whole miss off the table.",
- F01:"Casting dumps your lag early, so your irons come in weak and thin. Holding the angle adds compression and yards without swinging harder.",
- F02:"Flipping adds loft and drops your low point behind the ball, the root of fat and thin irons. Hands ahead means more greens hit.",
- F03:"An out-to-in path is the engine of your left-side slice, the miss behind your penalty strokes. Shallowing it straightens your start lines.",
- F04:"An open face at impact is the #1 cause of your left-side slice, and the slice drives your penalty strokes. Owning the face turns doubles into bogeys.",
- F05:"Over-fixing the slice can shut the face and hook it right. This keeps the fix from turning into a two-way miss.",
- F06:"Hitting down on driver costs you carry and adds spin that curves the ball more. A level-to-up strike is free yards and a straighter tee ball.",
- F07:"Standing up through impact pushes the club out and opens the face: thin shots and blocks. Holding posture makes your strike repeatable.",
- F08:"Leaning toward the target at the top forces a steep, weak downswing. A centered pivot fixes your low point and is easier on your back.",
- F09:"Mistimed side bend swings you between slices and hooks. Blending it gives you one predictable ball flight.",
- F10:"Sliding off the ball moves your low point around: the fat-and-thin lottery. A centered turn makes contact predictable.",
- F11:"Speed from the ground up, not the arms, adds distance safely. Ten more yards off the tee means one club less into every green.",
- F12:"Fat and thin irons start a lot of your doubles. Moving your low point in front of the ball is the fastest route to more greens.",
- PUTT_READ:"Three-putts are your next big lever. Calibrating your eye on the practice green builds a read you can trust on the course.",
- PUTT_PACE:"Most three-putts start with lag pace. Getting first putts inside 3 feet saves you 2 or 3 strokes a round.",
- PUTT_START:"Short putts miss on start line. Eyes over the ball and square shoulders stop the 4-footers from lipping out."
-};
-const WHY_ID = {AS02:"Your miss is the left-side slice. A gate proves the face started the ball on line: instant feedback on every swing.",
-  JM01:"Most fat chips, and the thin ones that follow, start with the club hitting the ground behind the ball. Ball back and weight right moves your low point forward.",
-  JM02:"Flipping the hands lifts the leading edge into the ball. Thumbs down keeps the handle leading so you strike the ball first, and shaft lean is fine.",
-  JM03:"Dipping or hanging back on your left side moves the low point behind the ball. A tall finish that keeps moving forward keeps contact repeatable.",
-  JM04:"Joe Mayo teaches his three chipping fundamentals as one sequence. This bay routine blends them, checks them on your Mevo, and adapts them to Beau Chene lies.",
-  CC01:"Casting is a big reason 7-irons come out weak and short of the green. This drill trains width on the way back and a shallow, lag-holding delivery, which shows up as smash factor and lower spin loft.",
-  CC02:"An out-to-in path feeds the left-side slice. Shallowing in transition is Como's route to a path that comes from the inside without a handsy save.",
-  CC03:"Speed and strike both come from sequence. Letting the lower body lead adds club speed without swinging harder, and helps the arms arrive in order.",
-  BH01:"Setup costs nothing to fix and affects every shot. If you stand too far away, early extension and the weak slice follow, and both cost strokes off the tee and into greens.",
-  BH02:"Harmon uses it to get weight moving back and through so irons strike down on the ball with solid contact, better distance and accuracy: exactly the iron compression a 23 handicap needs.",
-  BH03:"A narrow, collapsed top usually leads to a reroute on the way down. Building width at a controlled three-quarter top gives a repeatable start to the downswing.",
-  MB01:"Early extension is behind thin shots, blocks and slices. Keeping the hips back and chest down keeps the shaft returning like it was at address, which makes iron contact repeatable.",
-  MB02:"Slide moves low point around and causes fat and thin irons. Turning the lateral slide into a push into and off the ground steadies strike and adds speed.",
-  MB03:"Tempo breaks down under pressure and contact goes with it. A simple spoken rhythm is easy to carry to Beau Chene.",
-  SF01:"Iron compression and strike are where a 23 handicap leaks strokes. Half swings with extended arms build the strike without full-swing timing.",
-  SF02:"Hanging back leaves low point behind the ball: fats and thins. Pushing off the trail side moves pressure forward without a lunge.",
-  DD01:"Driver speed and a path from the inside both depend on pressure reaching the lead side first. More speed off the tee means shorter clubs into greens.",
-  DD02:"Sequencing the lower body first lets the club drop down from the inside instead of cutting across, which straightens the left-side slice.",
-  AS03:"A rail keeps your path from cutting across the ball, the root of your slice, without overcorrecting into a hook."};
-const whyFor = d => WHY_ID[d.id] || WHY[d.fault_id] || "Phase 1 is about fewer blow-up holes. This drill takes one common cause off the table.";
-const MICRO = {
- AS01:["Stick on the target line, just outside the ball","Second stick along your toes","Third stick at the ball: 7-iron center, driver inside your right heel"],
- AS02:["Two sticks upright ~10 ft ahead, one ball-flight wide","75–80% swings: start every ball through the gate","Switch targets every shot"],
- AS03:["Rail stick just outside the ball, parallel to your line","Swing from the inside and miss the rail","Pair it with D11 if the ball starts hooking"],
- WG01:["Read the putt by eye first","Check the slope with the Green Reader","Practice green only, never in a posted round"],
- PT01:["Putt to the 20, 30 and 40 ft zones","Every ball has to stop inside 3 ft","Log your best run in a row"],
- PT02:["Eyes over the ball in the mirror","Shoulders and face square to the line","20 short putts through the gate"]
-};
-const stepsFor = d => d.micro_steps || microFor(d);
-function microFor(d){
-  if (MICRO[d.id]) return MICRO[d.id];
-  const parts = String(d.steps_summary||"").split(/;\s+|\.\s+(?=[A-Z])/).map(x => x.trim().replace(/\.$/,"")).filter(Boolean);
-  return parts.slice(0,3).map(p => { let s = p[0].toUpperCase()+p.slice(1);
-    if (s.length > 92){ const h = s.slice(0,92), c = Math.max(h.lastIndexOf(", "), h.lastIndexOf(": ")); s = c > 34 ? h.slice(0,c) : h.slice(0, h.lastIndexOf(" ")); }
-    return s; });
-}
-const FEAT = ["AS01","AS02","AS03","WG01"];
-const drillById = id => D.drills.find(d => d.id === id);
-function featuredFor(date){
-  const cd = calDay(date); if (!cd) return null;
-  if (cd.kind === "light") return drillById(cd.text.toLowerCase().includes("putt") ? "PT01" : "WG01");
-  if (!["range","equipment","round"].includes(cd.kind)) return null;
-  const k = D.calendar.onboarding.filter(o => o.date < date && ["range","equipment","round"].includes(o.kind)).length;
-  return drillById(["AS01","AS02","AS03"][k % 3]);
-}
-const logsFor = id => S.drillLogs.filter(l => l.id === id);
-
-/* ---------- Bespoke Clubhouse SVG Visuals ---------- */
-const TOPO = '<svg class="topo-bg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-  + '<g fill="none" stroke-linecap="round">'
-  + '<path d="M-20 42 C60 12, 130 68, 220 34 S330 20, 390 56" stroke="rgba(228,190,104,.09)" stroke-width="1.2"/>'
-  + '<path d="M-20 74 C70 40, 145 96, 235 64 S340 52, 390 88" stroke="rgba(228,190,104,.07)" stroke-width="1"/>'
-  + '<path d="M-20 118 C85 88, 165 138, 260 102 S345 92, 390 124" stroke="rgba(255,255,255,.05)" stroke-width="1"/>'
-  + '<path d="M-20 164 C90 132, 175 182, 275 148 S355 136, 390 172" stroke="rgba(228,190,104,.07)" stroke-width="1"/>'
-  + '<ellipse cx="292" cy="52" rx="58" ry="26" stroke="rgba(228,190,104,.08)" stroke-width="1"/>'
-  + '<ellipse cx="292" cy="52" rx="34" ry="15" stroke="rgba(255,255,255,.05)" stroke-width="1"/>'
-  + '</g></svg>';
-
-const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
-
-function trajectorySVG(curIdx, goalIdx){
-  const t = Math.max(0, Math.min(1, (23 - curIdx) / (23 - goalIdx)));
-  const x = 18 + t * 184;
-  const y = 76 - Math.pow(t, 0.85) * 48;
-  return '<svg class="traj-svg" viewBox="0 0 226 108" aria-label="Handicap trajectory from 23.0 to 9.0">'
-    + '<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38C172" stop-opacity=".35"/><stop offset="100%" stop-color="#38C172" stop-opacity="0"/></linearGradient></defs>'
-    + '<path d="M18 76 C74 72, 128 46, 202 28 L202 90 L18 90 Z" fill="url(#tg)"/>'
-    + '<path d="M18 76 C74 72, 128 46, 202 28" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="2.5" stroke-dasharray="4 4"/>'
-    + '<path d="M18 76 C74 72, 128 46, 202 28" fill="none" stroke="#E4BE68" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="' + (28 + t * 180).toFixed(0) + ' 240"/>'
-    + '<circle cx="80" cy="64" r="3" fill="rgba(255,255,255,.35)"/><text x="80" y="95" text-anchor="middle" fill="#9BBAA7" font-size="9.5" font-weight="700">18</text>'
-    + '<circle cx="142" cy="44" r="3" fill="rgba(255,255,255,.35)"/><text x="142" y="95" text-anchor="middle" fill="#9BBAA7" font-size="9.5" font-weight="700">14</text>'
-    + '<line x1="202" y1="28" x2="202" y2="9" stroke="#E4BE68" stroke-width="2" stroke-linecap="round"/>'
-    + '<path d="M202 9 L216 14 L202 19 Z" fill="#E4BE68"/>'
-    + '<text x="202" y="95" text-anchor="middle" fill="#E4BE68" font-size="11" font-weight="800">' + goalIdx.toFixed(1) + '</text>'
-    + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8" fill="rgba(56,193,114,.28)"/>'
-    + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.8" fill="#38C172" stroke="#FFFFFF" stroke-width="2"/>'
-    + '<text x="18" y="64" fill="#FFFFFF" font-size="14" font-weight="800">' + curIdx.toFixed(1) + '</text>'
-    + '<text x="18" y="95" fill="#9BBAA7" font-size="9.5" font-weight="700">NOW</text>'
-    + '</svg>';
-}
-
-function weekRingSVG(pct, sz){
-  const r = sz / 2 - 6, C = 2 * Math.PI * r, off = C * (1 - Math.max(0, Math.min(100, pct)) / 100);
-  // 70% notch angle (starting at -90deg top)
-  const a70 = (-90 + 0.7 * 360) * Math.PI / 180;
-  const cx = sz / 2, cy = sz / 2;
-  const nx1 = cx + (r - 4.5) * Math.cos(a70), ny1 = cy + (r - 4.5) * Math.sin(a70);
-  const nx2 = cx + (r + 4.5) * Math.cos(a70), ny2 = cy + (r + 4.5) * Math.sin(a70);
-  return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 ' + sz + ' ' + sz + '" aria-hidden="true">'
-    + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/>'
-    + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + (pct >= 70 ? "#38C172" : "#E4BE68") + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>'
-    + '<line x1="' + nx1.toFixed(1) + '" y1="' + ny1.toFixed(1) + '" x2="' + nx2.toFixed(1) + '" y2="' + ny2.toFixed(1) + '" stroke="#E4BE68" stroke-width="2.4" stroke-linecap="round"/>'
-    + '</svg>';
-}
-
-function pillarArcSVG(sg, pct){
-  const r = 36, C = Math.PI * r;
-  const fillPct = sg == null ? 0.06 : Math.max(0.12, Math.min(1, sg >= 0 ? 0.85 : Math.max(0.15, 1 + sg / 3.5)));
-  const color = sg == null ? "#D6CFC1" : sg >= -0.4 ? "#1D7A4C" : sg >= -1.4 ? "#C89A3E" : "#C4493D";
-  return '<svg viewBox="0 0 96 54" aria-hidden="true">'
-    + '<path d="M12 46 A36 36 0 0 1 84 46" fill="none" stroke="#EAE4D8" stroke-width="7" stroke-linecap="round"/>'
-    + '<path d="M12 46 A36 36 0 0 1 84 46" fill="none" stroke="' + color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (C * fillPct).toFixed(1) + ' ' + C.toFixed(1) + '"/>'
-    + '</svg>';
-}
-
-function medalSVG(kind, earned){
-  const bg = earned ? "#E4BE68" : "#E8E3D9", fg = earned ? "#0D2B1E" : "#9BA39D", ring = earned ? "#C89A3E" : "#D6D0C4";
-  const glyph = {
-    week:'<path d="M13 18.5l3.2 3.2 6.8-7" stroke="' + fg + '" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    l2:'<path d="M18 11l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7Z" fill="' + fg + '"/>',
-    b90:'<text x="18" y="22" text-anchor="middle" fill="' + fg + '" font-size="11" font-weight="800">89</text>',
-    b85:'<text x="18" y="22" text-anchor="middle" fill="' + fg + '" font-size="11" font-weight="800">84</text>',
-    sd:'<path d="M14 24V12m0 0l9 3.2-9 3.2" stroke="' + fg + '" stroke-width="2.2" fill="' + fg + '" stroke-linecap="round" stroke-linejoin="round"/>'
-  }[kind] || "";
-  return '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="' + bg + '" stroke="' + ring + '" stroke-width="1.6"/>' + glyph + '</svg>';
-}
-
-function catArtSVG(area, dark){
-  const st = dark ? "#E4BE68" : "#0F3223", fl = dark ? "rgba(228,190,104,.22)" : "#FBF4E4";
-  if (area === "driving") return '<svg viewBox="0 0 28 28" fill="none"><path d="M7 22L17 8" stroke="' + st + '" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="18" cy="9" rx="5.5" ry="3.8" transform="rotate(-24 18 9)" fill="' + fl + '" stroke="' + st + '" stroke-width="2"/></svg>';
-  if (area === "approach") return '<svg viewBox="0 0 28 28" fill="none"><path d="M8 22L18 9" stroke="' + st + '" stroke-width="2.2" stroke-linecap="round"/><path d="M16 12l5-3 2 3-5 4z" fill="' + fl + '" stroke="' + st + '" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-  if (area === "short_game") return '<svg viewBox="0 0 28 28" fill="none"><path d="M16 21V7" stroke="' + st + '" stroke-width="2" stroke-linecap="round"/><path d="M16 7l7 2.8-7 2.8z" fill="' + st + '"/><path d="M6 21c3-5 6-5 9 0" stroke="' + st + '" stroke-width="1.8" stroke-dasharray="2.5 2.5"/><ellipse cx="16" cy="21.5" rx="7" ry="2.2" fill="' + fl + '" stroke="' + st + '" stroke-width="1.5"/></svg>';
-  return '<svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="6" fill="' + fl + '" stroke="' + st + '" stroke-width="1.8"/><circle cx="14" cy="14" r="2" fill="' + st + '"/><path d="M6 22h16" stroke="' + st + '" stroke-width="2" stroke-linecap="round"/></svg>';
-}
-
-function practiceGaugeSVG(index, goal){
-  const r = 82, cx = 120, cy = 114, C = Math.PI * r;
-  const clamped = index == null ? 25 : Math.max(0, Math.min(25, index));
-  const frac = (25 - clamped) / 25;
-  const gFrac = (25 - goal) / 25;
-  const gAng = Math.PI * (1 - gFrac);
-  const gx1 = cx + (r - 9) * Math.cos(gAng), gy1 = cy - (r - 9) * Math.sin(gAng);
-  const gx2 = cx + (r + 9) * Math.cos(gAng), gy2 = cy - (r + 9) * Math.sin(gAng);
-  return '<svg class="gauge-svg" viewBox="0 0 240 132" aria-label="Practice Index gauge">'
-    + '<path d="M38 114 A82 82 0 0 1 202 114" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12" stroke-linecap="round"/>'
-    + '<path d="M38 114 A82 82 0 0 1 202 114" fill="none" stroke="#38C172" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (C * Math.max(0.03, frac)).toFixed(1) + ' ' + C.toFixed(1) + '"/>'
-    + '<line x1="' + gx1.toFixed(1) + '" y1="' + gy1.toFixed(1) + '" x2="' + gx2.toFixed(1) + '" y2="' + gy2.toFixed(1) + '" stroke="#E4BE68" stroke-width="3" stroke-linecap="round"/>'
-    + '<text x="' + (gx2 + 4).toFixed(1) + '" y="' + (gy2 - 5).toFixed(1) + '" fill="#E4BE68" font-size="11" font-weight="800">' + goal + '.0</text>'
-    + '<text x="26" y="128" fill="#9BBAA7" font-size="10.5" font-weight="700">25</text>'
-    + '<text x="208" y="128" fill="#9BBAA7" font-size="10.5" font-weight="700">0</text>'
-    + '<text x="120" y="96" text-anchor="middle" fill="#FFFFFF" font-size="42" font-weight="800" font-family="Georgia,serif">' + (index == null ? "–" : index.toFixed(1)) + '</text>'
-    + '<text x="120" y="114" text-anchor="middle" fill="#B9D0C1" font-size="11" font-weight="700">' + (index == null ? "NO SCORES YET" : "PLAYS LIKE HCP") + '</text>'
-    + '</svg>';
-}
-
-function windingRoadSVG(){
-  return '<svg class="road-svg" viewBox="0 0 320 96" aria-label="23 to 9 handicap roadmap">'
-    + '<path d="M24 68 C78 68, 92 34, 152 38 C210 42, 224 22, 294 22" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3.5" stroke-dasharray="5 5"/>'
-    + '<path d="M24 68 C58 68, 76 54, 102 46" fill="none" stroke="#38C172" stroke-width="4" stroke-linecap="round"/>'
-    + '<circle cx="24" cy="68" r="9" fill="rgba(56,193,114,.28)"/><circle cx="24" cy="68" r="5.5" fill="#38C172" stroke="#fff" stroke-width="2"/>'
-    + '<text x="24" y="89" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">23.0</text>'
-    + '<circle cx="116" cy="42" r="5" fill="#E4BE68" stroke="#0D2B1E" stroke-width="2"/>'
-    + '<text x="116" y="62" text-anchor="middle" fill="#E4BE68" font-size="10.5" font-weight="800">18</text>'
-    + '<circle cx="204" cy="34" r="5" fill="rgba(255,255,255,.45)" stroke="#0D2B1E" stroke-width="2"/>'
-    + '<text x="204" y="54" text-anchor="middle" fill="#B9D0C1" font-size="10.5" font-weight="700">14</text>'
-    + '<line x1="294" y1="22" x2="294" y2="5" stroke="#E4BE68" stroke-width="2"/><path d="M294 5l12 4.5-12 4.5z" fill="#E4BE68"/>'
-    + '<circle cx="294" cy="22" r="5.5" fill="#E4BE68"/>'
-    + '<text x="294" y="42" text-anchor="middle" fill="#E4BE68" font-size="12" font-weight="800">9.0</text>'
-    + '</svg>';
-}
-
-/* ---------- Icons & UI Helpers ---------- */
-const ICON = {
-  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.3"/>',
-  cal:'<rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M3.5 10h17"/>',
-  flag:'<path d="M6 20.5V4"/><path d="M6 4.5h11l-2.5 4L17 12.5H6"/>',
-  sliders:'<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/>',
-  log:'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/>',
-  feel:'<path d="M12 20c4.5-3.2 7-6.3 7-9.8A4.2 4.2 0 0 0 12 7a4.2 4.2 0 0 0-7 3.2c0 3.5 2.5 6.6 7 9.8Z"/>',
-  flow:'<path d="M4 15c2.5-3.5 5-3.5 7.5 0S16.5 18.5 20 15"/><path d="M4 9c2.5-3.5 5-3.5 7.5 0S16.5 12.5 20 9"/>',
-  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a2 2 0 0 0 2 4h1M16 6h3a2 2 0 0 1-2 4h-1M12 13v5M9 18h6"/>'
-};
-const svgI = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[k] || ICON.target) + '</svg>';
-const isOpen = k => (S.open && S.open[k]) ? "open" : "";
-const drawer = (k, ic, title, meta, inner) => '<details class="drawer" data-open="' + k + '" ' + isOpen(k) + '><summary><span class="di">' + svgI(ic) + '</span><span>' + title + '</span>' + (meta ? '<span class="dm">' + meta + '</span>' : "") + '<span class="dchev">›</span></summary><div class="in">' + inner + '</div></details>';
-const more = (k, title, inner) => '<details class="more" data-open="' + k + '" ' + isOpen(k) + '><summary><span>' + title + '</span><span class="chev">›</span></summary><div class="in">' + inner + '</div></details>';
-const TITLE = {home:"Caddie", train:"Train", cues:"Round", insights:"Stats", lab:"Lab"};
-const CD = window.CaddieDemos;
-const ring = (pct, sz, lt) => {
-  const r = sz / 2 - 4, C = 2 * Math.PI * r, off = C * (1 - Math.max(0, Math.min(100, pct)) / 100);
-  return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 ' + sz + ' ' + sz + '" aria-hidden="true">'
-    + '<circle cx="' + sz/2 + '" cy="' + sz/2 + '" r="' + r + '" fill="none" stroke="' + (lt ? "rgba(255,255,255,.16)" : "#E8E3D9") + '" stroke-width="5"/>'
-    + '<circle cx="' + sz/2 + '" cy="' + sz/2 + '" r="' + r + '" fill="none" stroke="' + (lt ? "#E4BE68" : "#1D7A4C") + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
-};
-const CI_LBL = {energy:["High","OK","Low"], motivation:["High","OK","Low"]};
-const tri = (k, cur) => '<div class="tri" role="group" aria-label="' + k + '">' + ["green","yellow","red"].map((c, i) => '<button class="' + c[0] + ' ' + (cur === c ? "on" : "") + '" data-a="tapci" data-k="' + k + '" data-v="' + c + '" aria-pressed="' + (cur === c) + '"><i></i>' + CI_LBL[k][i] + '</button>').join("") + '</div>';
-const KIND_T = {range:"Range session", equipment:"Equipment test", round:"Round day", light:"Light day", rest:"Rest day", mobility:"Mobility day"};
-const sessionTitle = cd => KIND_T[cd.kind] || (cd.kind[0].toUpperCase() + cd.kind.slice(1) + " day");
-
-/* ---------- Practice & Insights Engines ---------- */
+/* ---------- Data & engines ---------- */
 const CI = window.CaddieInsights;
-const IB = () => D.insights;
+const CD = window.CaddieDemos;
 const PE = () => D._pe || (D._pe = window.CaddiePractice.make(D.practice.constants));
 const PC = () => D.practice.constants;
 const CATS = () => PC().categories;
-const catT = id => CATS()[id].title, catS = id => CATS()[id].sub;
-const AREA_N = {driving:"Driving", approach:"Approach", short_game:"Short game", putting:"Putting"};
-const MINUS = "−";
-const sgFmt = v => v == null ? "–" : (v >= 0 ? "+" : MINUS) + Math.abs(v).toFixed(2);
-const fmtSG = v => v == null ? "–" : (v >= 0 ? "+" : MINUS) + Math.abs(v).toFixed(1);
-const CLUB_PICK = ["Dr","3W","5W","3H","4H","5H","4i","5i","6i","7i","8i","9i","PW","GW","SW","LW"];
-const SHORTCOURSE = id => D.courses[id] ? D.courses[id].short : id;
-const clean = n => String(n || "").replace(/\s*\(.*?\)\s*$/, "");
+const GOAL = () => PC().goal_hcp;
+const BM = () => PE().goalBm(D.insights.constants);
+const drillById = id => D.drills.find(d => d.id === id);
+const clean = n => String(n || "").replace(/\s*\(.*?\)\s*/g, " ").trim();
+const drillName = id => { const d = drillById(id); return d ? clean(d.drill_name) : "Drill"; };
+/* Strip internal codes from anything Thad reads. */
+const human = t => String(t || "").replace(/\s*\(RH\)/g, "").replace(/\s*\((?:with |see )?(?:D\d\d|AS0\d|JM0\d|CC0\d|BH0\d|MB0\d|SF0\d|DD0\d|PT0\d|WG01)\)/g, "")
+  .replace(/\b(D\d\d|AS0\d|JM0\d|CC0\d|BH0\d|MB0\d|SF0\d|DD0\d|PT0\d|WG01)\b/g, (m) => drillName(m));
 
 function realTaps(){
   const out = [];
-  S.ins.tapArchive.forEach(a => a.taps.forEach(t => out.push({rid:a.rid, course_id:a.course, hole:t.hole, tap:t.tap})));
+  S.ins.tapArchive.forEach(a => (a.taps || []).forEach(t => out.push({rid:a.rid, course_id:a.course, hole:t.hole, tap:t.tap})));
   S.round.taps.filter(t => !t.undone).forEach(t => out.push({rid:"current", course_id:S.round.course || S.course, hole:t.hole, tap:t.tap}));
   return out;
 }
-function insData(){
-  const x = S.ins, taps = realTaps(), hasReal = !!(x.rounds.length || x.shots.length || taps.length);
-  const mode = x.src ? x.src : (hasReal ? "mine" : "example");
-  if (mode === "example") { const e = IB().example; return {mode, hasReal, rounds:e.rounds, taps:e.taps, shots:e.shots, realTaps:taps.length}; }
-  return {mode, hasReal, rounds:x.rounds, taps, shots:x.shots, realTaps:taps.length};
+function data(){
+  if (preview){ const e = D.insights.example; return {rounds:e.rounds, taps:e.taps, shots:e.shots, attempts:D.practice.example_attempts}; }
+  return {rounds:S.ins.rounds, taps:realTaps(), shots:S.ins.shots, attempts:S.v5.attempts};
 }
-function pdata(){
-  const d = insData();
-  const r = PE().computeAll(d.rounds, d.taps, d.shots, D.drills, IB().constants, S.v5.spw, S.v5.min);
-  r.mode = d.mode; r.hasReal = d.hasReal; return r;
-}
-const exTag = (mode, dark) => mode === "example"
-  ? '<span class="pill ex' + (dark ? " dk" : "") + '">Example data</span>'
-  : '<span class="pill ' + (dark ? "dk" : "g") + '">My data</span>';
-const exPill = d => exTag(d.mode, false);
-const seg = (act, cur, opts) => '<div class="seg" role="group">' + opts.map(([v, l]) => '<button data-a="' + act + '" data-v="' + v + '" class="' + (String(cur) === String(v) ? "on" : "") + '">' + l + '</button>').join("") + '</div>';
-const drillMeta = id => { const d = drillById(id); return {name: d ? d.drill_name : (IB().drills[id] || {}).name || id}; };
-const drillLink = id => { const m = drillMeta(id); return '<button class="dlink" data-a="insdrill" data-v="' + esc(id) + '"><span class="nm">' + esc(clean(m.name)) + '</span><span class="go">Demo ›</span></button>'; };
+function computed(d){ return PE().computeAll(d.rounds, d.taps, d.shots, D.drills, D.insights.constants, 3, 60); }
 
-const planStart = () => S.v5.start || D.day_one;
-const curWeek = () => Math.min(4, Math.max(1, Math.floor(diffD(S.date, planStart()) / 7) + 1));
-const planOver = () => diffD(S.date, planStart()) >= 28;
-const STEP_K = ["warmup","technique","challenge"];
-const STEP_T = {warmup:"Warm-up", technique:"Technique drill", challenge:"Scored challenge"};
-const skey = s => planStart() + "|" + s.key + ":" + s.cat;
-const stepsOf = s => S.v5.steps[skey(s)] || {};
-const sDone = s => STEP_K.filter(k => stepsOf(s)[k]).length;
-function weekStat(plan, w){
-  const ss = plan.weeks[w - 1].sessions, steps = ss.reduce((a, s) => a + sDone(s), 0);
-  return Object.assign(PE().weekProgress(steps, ss.length * 3, S.v5.pct), {sessions: ss.filter(s => sDone(s) === 3).length, of: ss.length, steps, totalSteps: ss.length * 3});
+/* THE single source of truth for "#1 leak" (Today, Stats, Plan and session focus all call this). Benchmark: 9 handicap. */
+function computePrimaryLeak(d){
+  const mc = computed(d).miss, ranked = PE().focusOf(mc);
+  const hasSample = d.rounds.length > 0 || d.shots.length > 0;
+  return {hasSample, top: ranked[0] || null, ranked: mc.categories.filter(c => c.strokes == null || c.strokes >= 0.15), benchmark: GOAL()};
 }
-function nextSession(plan){
-  const ss = plan.weeks[curWeek() - 1].sessions;
-  return ss.find(s => sDone(s) > 0 && sDone(s) < 3) || ss.find(s => sDone(s) < 3) || null;
+const leakName = c => c.title + (c.side ? " · " + (c.side === "left" ? "slice side" : "hook side") : "");
+
+/* ---------- Plan & sessions ---------- */
+const stepKey = slot => season().cycle + "|w" + season().planWeek + "-s" + slot;
+function stepsFor_(key){
+  const out = Object.assign({}, S.v5.steps[key] || {});
+  for (const k of Object.keys(S.v5.steps)) if (k.startsWith(key + ":")) Object.assign(out, S.v5.steps[k]);
+  return out;
 }
-const findSession = (plan, key) => { for (const w of plan.weeks) for (const s of w.sessions) if (s.key === key) return s; return null; };
-const realAttempts = () => Object.keys(S.v5.attempts).some(k => (S.v5.attempts[k] || []).length);
+const slotSteps = slot => preview ? {} : stepsFor_(stepKey(slot));
+const doneCount = slot => SLOTS.filter(k => slotSteps(slot)[k]).length;
+function weekDone(){ const n = doneCount(1) + doneCount(2) + doneCount(3); return Object.assign(PE().weekProgress(n, 9, PC().complete_pct), {steps:n}); }
+const everDone = () => Object.values(S.v5.steps).some(o => SLOTS.some(k => o[k]));
 
-
-/* ---------- v8 Expert Video Library (100% Verified oEmbed + hqdefault.jpg) & Journey Chapters ---------- */
-const PLAY_TRI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
-const VIDEOS = [
-  {
-    id:"EgkcnZygGnY", cat:"short", catLabel:"Short Game", dur:"4 min", lefty:true,
-    coach:"Phil Mickelson", title:"Simple Chipping Method: Hinge & Hold",
-    drill:"JM02", area:"short_game",
-    cue:"Eliminate chunked chips and double-chips around the green.",
-    leftyNote:"Lefty native — Phil swings left-handed just like you! Copy his exact ball position, forward weight, and quiet wrists straight from the screen."
-  },
-  {
-    id:"vJK7pQB0B0U", cat:"tee", catLabel:"Driver · Slice Fix", dur:"12 min", lefty:false,
-    coach:"Danny Maude", title:"Stop Slicing the Golf Ball — Hit Driver Straight",
-    drill:"AS03", area:"driving",
-    cue:"Square the clubface early so tee shots hold the fairway.",
-    leftyNote:"Mirror to your left-handed swing: your slice curves LEFT. Keep your trail (left) shoulder back and release the clubface out toward right-center."
-  },
-  {
-    id:"11xNKfS2cD0", cat:"approach", catLabel:"Irons · Low Point", dur:"8 min", lefty:false,
-    coach:"Padraig Harrington", title:"Using Divots to Master Your Iron Strike",
-    drill:"SF01", area:"approach",
-    cue:"Move low-point in front of the ball for crisp iron compression.",
-    leftyNote:"Lefty setup: your divot belongs on the target (right) side of the ball — shift pressure onto your lead (right) foot before impact."
-  },
-  {
-    id:"KCw6cs6_iik", cat:"putting", catLabel:"Putting · Speed", dur:"5 min", lefty:false,
-    coach:"Brad Faxon", title:"Mastering Putting Speed Control",
-    drill:"PT01", area:"putting",
-    cue:"Kill 3-putts by matching stroke tempo to distance.",
-    leftyNote:"Lefty feel: let your lead (right) hand guide pace while keeping your eyes on the cup during two smooth practice strokes."
-  },
-  {
-    id:"d8tGoPRCfdE", cat:"putting", catLabel:"Putting · Start Line", dur:"3 min", lefty:false,
-    coach:"Brad Faxon", title:"Starting the Ball on Line",
-    drill:"PT02", area:"putting",
-    cue:"Roll putts cleanly through a start-line gate every time.",
-    leftyNote:"Pair this with your Perfect Practice putting mirror — eyes just inside the ball, putter face square through the first 12 inches."
-  },
-  {
-    id:"AvloIwoj1tI", cat:"putting", catLabel:"Green Reading", dur:"6 min", lefty:false,
-    coach:"AimPoint Golf", title:"AimPoint Express: Green Reading Fundamentals",
-    drill:"WG01", area:"putting",
-    cue:"Read break with your feet in 10 seconds with zero guesswork.",
-    leftyNote:"Feet read slope identically for lefties — calibrate 1–4% slope with your feet, hold up fingers from the cup edge, and commit to that start line."
-  },
-  {
-    id:"cBf62E1n0ls", cat:"short", catLabel:"Bunkers", dur:"7 min", lefty:false,
-    coach:"Padraig Harrington", title:"How to Escape Bunkers for Single-Digit Golf",
-    drill:"JM01", area:"short_game",
-    cue:"One-and-out greenside sand escapes with confidence.",
-    leftyNote:"Lefty setup: open the wedge face BEFORE gripping, enter the sand 2 inches behind the ball, and finish with your chest facing the target."
-  },
-  {
-    id:"ZM0X0qaYil4", cat:"tee", catLabel:"Driver · Simple", dur:"10 min", lefty:false,
-    coach:"Danny Maude", title:"Possibly The Easiest Way To Hit Driver Straight",
-    drill:"AS02", area:"driving",
-    cue:"Simple, repeatable driver setup for wide fairways.",
-    leftyNote:"Lefty cue: tee the ball off your lead (right) heel, tilt slightly away from the target, and swing through your right-of-target start gate."
-  },
-  {
-    id:"bLD2_g2P4mo", cat:"strategy", catLabel:"Course Strategy", dur:"18 min", lefty:false,
-    coach:"Golf Sidekick", title:"Break 90: Shot-by-Shot Course Management",
-    drill:"AS01", area:"driving",
-    cue:"Eliminate hero shots and double-bogeys with smart targets.",
-    leftyNote:"Lefty Beau Chene rule: favor the right side of fairways when hazard sits left, take your medicine out of trees, and play for bogey max."
-  },
-  {
-    id:"JTsY5XopkOE", cat:"strategy", catLabel:"Mental Game", dur:"9 min", lefty:false,
-    coach:"Dr. Bob Rotella", title:"7 Mental Game Lessons for Lower Scores",
-    drill:"PT02", area:"putting",
-    cue:"Build a calm, committed pre-shot routine you trust under pressure.",
-    leftyNote:"Pick the smallest target you can see, rehearse one calm feel, and let your left-handed athletic swing fire without steering."
+function sessions(){
+  const d = data(), lk = computePrimaryLeak(d);
+  /* A session keeps the drills it started with, even if new data later changes the priorities. */
+  const frozen = list => list.map(s => { const f = slotSteps(s.slot).def; return f ? Object.assign({}, f, {slot:s.slot, rank: lk.ranked.findIndex(x => x.id === f.cat) + 1}) : s; });
+  if (!preview && !lk.hasSample){
+    return frozen([1,2,3].map(slot => ({slot, baseline:true, cat:null, area:"driving",
+      title: slot === 1 && !everDone() ? "Day 1 Baseline · Establish Your Miss" : "Baseline · Establish Your Miss",
+      drill1:"AS01", drill2:"AS02", challenge:"CH_GATE_DR"})));
   }
-];
-const VIDEO_BY_ID = id => VIDEOS.find(v => v.id === id) || VIDEOS[0];
-const VIDEO_FOR_AREA = area => VIDEOS.find(v => v.area === area) || VIDEOS[0];
-const VIDEO_FOR_DRILL = id => VIDEOS.find(v => v.drill === id) || VIDEOS[0];
-const VIDEO_FOR_CAT = cat => {
-  if (cat === "tee_left" || cat === "driving") return VIDEO_BY_ID("vJK7pQB0B0U");
-  if (cat === "approach" || cat === "iron_contact") return VIDEO_BY_ID("11xNKfS2cD0");
-  if (cat === "three_putt" || cat === "putting") return VIDEO_BY_ID("KCw6cs6_iik");
-  return VIDEO_BY_ID("EgkcnZygGnY");
-};
-const ytThumb = id => "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  const c = computed(d), week = c.plan.weeks[season().planWeek - 1];
+  /* Sessions already started keep their slot; open slots take the highest remaining priorities. */
+  const pool = week.sessions.slice();
+  [1,2,3].forEach(n => { const f = slotSteps(n).def; if (f && f.cat){ const i = pool.findIndex(x => x.cat === f.cat); if (i >= 0) pool.splice(i, 1); } });
+  let next = 0;
+  return frozen([1,2,3].map(slot => {
+    const s = slotSteps(slot).def ? week.sessions[slot - 1] : pool[next++] || week.sessions[slot - 1];
+    const cat = CATS()[s.cat], mc = c.miss.categories.find(x => x.id === s.cat);
+    const list = mc ? mc.drills : PE().drillsForCategory(s.cat, D.drills, null);
+    const drill1 = s.steps[1].drill, drill2 = list.find(x => x !== drill1) || "AS01";
+    return {slot, baseline:false, cat:s.cat, area:cat.area, title:cat.title, sub:cat.sub, drill1, drill2, challenge:s.steps[2].challenge,
+      rank: lk.ranked.findIndex(x => x.id === s.cat) + 1};
+  }));
+}
+function nextSlot(list){
+  return list.find(s => doneCount(s.slot) > 0 && doneCount(s.slot) < 3) || list.find(s => doneCount(s.slot) < 3) || null;
+}
+const curLen = () => preview ? (previewLen || S.len) : S.len;
 
-const CHAPTERS = [
-  {num:1, id:"ch1", label:"Ch. 1", title:"Stop the Bleeding", range:"23 → 18", img:"./images/hero-fairway.jpg", tab:"train", desc:"Eliminate blow-ups, penalties, and double chips."},
-  {num:2, id:"ch2", label:"Ch. 2", title:"Short Game Craft", range:"18 → 14", img:"./images/chapter-shortgame.jpg", tab:"train", desc:"Turn 3-shot scrambles into routine up-and-downs."},
-  {num:3, id:"ch3", label:"Ch. 3", title:"Precision & Strike", range:"14 → 10", img:"./images/chapter-bay.jpg", tab:"insights", desc:"Dial Mevo iron gapping, low-point, and GIR."},
-  {num:4, id:"ch4", label:"Ch. 4", title:"Single-Digit Golf", range:"10 → 9.0", img:"./images/chapter-clubhouse.jpg", tab:"lab", desc:"Tour-grade course management, AimPoint & composure."}
-];
-
-function videoPoster(v, opts){
-  const o = opts || {};
-  const cls = "vposter" + (o.featured ? " featured" : "");
-  return '<button class="' + cls + '" data-a="watch" data-v="' + esc(v.id) + '">'
-    + '<div class="vposter-media"><img src="' + ytThumb(v.id) + '" alt="' + esc(v.title) + '" loading="lazy">'
-    + '<div class="vposter-scrim"></div>'
-    + '<div class="vposter-top">'
-    + '<span class="vpill ' + (v.lefty ? "lefty" : "cat") + '">' + (v.lefty ? "★ Lefty · " : "") + esc(v.catLabel) + '</span>'
-    + '<span class="vpill dur">' + esc(v.dur) + '</span></div>'
-    + '<div class="vplay">' + PLAY_TRI + '</div>'
-    + '<div class="vposter-cap"><div class="vposter-title">' + esc(v.title) + '</div>'
-    + '<div class="vposter-meta"><span>' + esc(v.coach) + '</span><span>·</span><span>Tap to watch</span></div></div>'
-    + '</div>'
-    + (o.foot ? '<div class="vposter-foot"><span class="vf-cue">' + esc(v.cue) + '</span><span class="vf-go">Watch ›</span></div>' : '')
-    + '</button>';
+function sessionSteps(s, len){
+  const ch = PE().CH(s.challenge), a = drillName(s.drill1), b = drillName(s.drill2);
+  const balls = s.area === "putting" ? "putts" : s.area === "short_game" ? "chips" : "balls";
+  const testName = ch.src === "mevo" ? "Mevo test" : "Scored test";
+  if (len === 15) return [
+    {slot:"warmup", kind:"done", min:2, t:"Loosen up", sub:"Easy swings, no targets", btn:"Mark done"},
+    {slot:"technique", kind:"drill", drill:s.drill1, min:10, t:a, sub:"Your one core drill", btn:"Open drill"},
+    {slot:"challenge", kind:"check", of:5, min:3, t:"Quick check", sub:"Hit 5 " + balls + " with the drill feel. How many did it right?"}];
+  if (len === 30) return [
+    {slot:"warmup", kind:"drill", drill:s.drill1, min:11, t:a, sub:"Drill 1 · start with a few easy swings", btn:"Open drill"},
+    {slot:"technique", kind:"drill", drill:s.drill2, min:11, t:b, sub:"Drill 2", btn:"Open drill"},
+    {slot:"challenge", kind:"check", of:10, min:8, t:"Mini test", sub:"10 " + balls + ", one target. How many did what the drill asks?"}];
+  return [
+    {slot:"warmup", kind:"done", min:10, t:"Warm-up", sub:"Mobility, then half swings building to full", btn:"Mark done"},
+    {slot:"technique", kind:"drill", drill:s.drill1, also:s.drill2, min:15, t:a, sub:"Technique block · then " + b, btn:"Open drill"},
+    {slot:"challenge", kind:"test", ch:ch.id, min:35, t:testName + ": " + ch.name, sub:human(ch.how), btn:"Start test"}];
 }
 
-function handoffCard(img, eyebrow, title, sub, act, val){
-  return '<button class="handoff-card" data-a="' + act + '" data-v="' + esc(val) + '">'
-    + '<img src="' + img + '" alt="" loading="lazy"><div class="ho-scrim"></div>'
-    + '<div class="ho-in"><div><div class="ho-eyebrow">' + esc(eyebrow) + '</div>'
-    + '<div class="ho-title">' + esc(title) + '</div>'
-    + '<div class="ho-sub">' + esc(sub) + '</div></div>'
-    + '<span class="ho-arr">' + ARROW + '</span></div></button>';
+/* ---------- Small UI helpers ---------- */
+const icon = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+const CHEV = '<span class="chev" aria-hidden="true">›</span>';
+const lenPills = () => '<div class="lens" role="group" aria-label="Session length">' + LENS.map(n => '<button data-a="len" data-v="' + n + '" class="' + (curLen() === n ? "on" : "") + '" aria-pressed="' + (curLen() === n) + '">' + n + ' min</button>').join("") + '</div>';
+const sheetBar = title => '<div class="sbar"><button data-a="close" aria-label="Back">‹ Back</button><b>' + esc(title) + '</b></div>';
+const stepper = (id, val, of) => '<div class="bigstep"><button data-a="num" data-k="' + id + '" data-v="-1" aria-label="Minus one">−</button><div><b id="num-' + id + '">' + val + '</b><span> / ' + of + '</span></div><button data-a="num" data-k="' + id + '" data-v="1" aria-label="Plus one">+</button></div>';
+
+function leakCard(d, inStats){
+  const lk = computePrimaryLeak(d), c = lk.top;
+  if (!lk.hasSample) return '<button class="card cta-row" data-a="goto" data-v="stats"><span>Log a round or Mevo shots to pinpoint your #1 leak</span>' + CHEV + '</button>';
+  if (!c) return '<div class="card"><p class="eyebrow">#1 leak · vs ' + lk.benchmark + ' HCP</p><p class="leak-t">No clear leak right now</p><p class="muted small">Nothing is costing 0.15 shots or more against a ' + lk.benchmark + '.</p></div>';
+  const val = c.strokes != null ? '<div class="leak-v"><b>' + MINUS + c.strokes.toFixed(1) + '</b><span>shots / round</span></div>' : "";
+  const note = c.strokes != null ? "vs a " + lk.benchmark + " handicap" : "Pattern in your Mevo shots. Log a round to size it.";
+  return '<' + (inStats ? "div" : 'button data-a="goto" data-v="stats"') + ' class="card leak"><div><p class="eyebrow">#1 leak · vs ' + lk.benchmark + ' HCP</p><p class="leak-t" data-leak="' + c.id + '">' + esc(leakName(c)) + '</p><p class="muted small">' + esc(note) + '</p></div>' + val + '</' + (inStats ? "div" : "button") + '>'
+    + (inStats && c.drills[0] ? '<button class="row-link" data-a="drill" data-v="' + c.drills[0] + '"><span>Fix it: ' + esc(drillName(c.drills[0])) + '</span>' + CHEV + '</button>' : "");
 }
 
-function spineBar(){
-  const el = $("#spine");
-  if (!el) return;
-  const P = pdata(), ws = weekStat(P.plan, curWeek()), pct = Math.max(8, Math.round(ws.pct * 100));
-  const topMiss = PE().focusOf(P.miss)[0];
-  const focusTxt = (P.mode === "mine" && !P.hasReal) ? (ws.steps + "/" + ws.totalSteps + " steps · 70% goal") : (topMiss ? "Focus: " + topMiss.title : ws.steps + "/" + ws.totalSteps + " steps");
-  el.innerHTML = '<button class="j-spine" data-a="opennav" aria-label="Open visual journey map">'
-    + '<div class="j-spine-l"><div class="j-spine-top"><span class="j-ch-pill">Ch. 1</span>'
-    + '<span class="j-ch-title">Stop the Bleeding · 23 → 18</span></div>'
-    + '<div class="j-spine-sub"><span class="j-bar"><i style="width:' + pct + '%"></i></span>'
-    + '<span>' + ws.steps + '/' + ws.totalSteps + ' wk · ' + esc(focusTxt) + '</span></div></div>'
-    + '<span class="j-spine-r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>Journey</span>'
-    + '</button>';
-}
-
-function navSheet(){
-  const P = pdata(), topMiss = PE().focusOf(P.miss)[0], featVid = VIDEO_FOR_CAT(topMiss ? topMiss.id : "short_game");
-  return '<div class="sheet-card"><div class="grab"></div>'
-    + '<div class="sheet-h"><div><span class="pill" style="background:#F7EED4;color:#8D6517">23 → 9 Visual Guide</span>'
-    + '<h2 style="font-family:\x27New York\x27,Georgia,serif;font-size:21px;margin-top:4px">Your Golf Journey</h2></div>'
-    + '<button class="x" data-a="close" aria-label="Close">×</button></div>'
-    + '<div class="small muted" style="margin:-4px 0 8px">Four chapters from 23 to single digits. Tap any photo card to jump straight in.</div>'
-    + '<div class="jnav-chapters">'
-    + CHAPTERS.map(c => '<button class="jnav-card' + (c.num === 1 ? " active" : "") + '" data-a="navjump" data-v="' + c.tab + '">'
-      + '<img src="' + c.img + '" alt=""><div class="jn-scrim"></div>'
-      + '<div class="jn-in"><span class="jn-tag">' + c.label + ' · ' + c.range + (c.num === 1 ? ' · NOW' : '') + '</span>'
-      + '<div><div class="jn-name">' + esc(c.title) + '</div><div class="jn-sub">' + esc(c.desc) + '</div></div></div></button>').join("")
-    + '</div>'
-    + '<div class="sec-head" style="margin-top:8px"><h2 style="font-size:16px">Visual Jump</h2></div>'
-    + '<div class="jnav-grid">'
-    + '<button class="jnav-tile" data-a="trainfilm" data-v="' + esc(featVid.id) + '"><img src="./images/chapter-bay.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">Expert Film</span><span class="jt-t">Today&rsquo;s Film &amp; Drill</span></div></button>'
-    + '<button class="jnav-tile" data-a="navjump" data-v="insights"><img src="./images/chapter-shortgame.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">Strokes Gained</span><span class="jt-t">Fix #1 Leak</span></div></button>'
-    + '<button class="jnav-tile" data-a="navjump" data-v="cues"><img src="./images/hero-fairway.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">On Course</span><span class="jt-t">Play Beau Chene</span></div></button>'
-    + '<button class="jnav-tile" data-a="navjump" data-v="lab"><img src="./images/chapter-clubhouse.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">Mevo Gen 2</span><span class="jt-t">Prove It &amp; Roadmap</span></div></button>'
-    + '</div></div>';
-}
-
-function videoSheet(id){
-  const v = VIDEO_BY_ID(id), d = drillById(v.drill);
-  return '<div class="sheet-card"><div class="grab"></div>'
-    + '<div class="sheet-h"><div><span class="pill" style="background:' + (v.lefty ? '#F7EED4;color:#8D6517' : '#E7F3EC;color:#1D7A4C') + '">' + (v.lefty ? '★ Lefty Native · ' : '') + esc(v.catLabel) + ' · ' + esc(v.dur) + '</span>'
-    + '<h2 style="font-family:\x27New York\x27,Georgia,serif;font-size:19px;margin-top:4px">' + esc(v.title) + '</h2>'
-    + '<div class="small muted">' + esc(v.coach) + '</div></div>'
-    + '<button class="x" data-a="close" aria-label="Close">×</button></div>'
-    + '<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.id) + '?rel=0&modestbranding=1" title="' + esc(v.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
-    + '<div class="lefty-note"><div class="ln-ic">LH</div><div><div class="ln-t">Left-Handed Translation</div><div class="ln-b">' + esc(v.leftyNote) + '</div></div></div>'
-    + '<div class="vt-actions">'
-    + '<a class="vt-ext" href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener">Open in YouTube ↗</a>'
-    + '<button class="vt-go" data-a="insdrill" data-v="' + esc(d ? d.id : "AS02") + '">Practice This Now →</button>'
-    + '</div></div>';
-}
-
-/* ---------- Header & Tabs ---------- */
-function topBar(){
-  const t = S.tab, R = S.round, rc = D.courses[R.course || S.course], d = insData();
-  const sub = {
-    home: short(S.date) + " · Week " + curWeek() + " of 4",
-    train: "Practice Studio · 70% goal",
-    cues: rc.short + " · Hole " + Math.min(R.hole, 18),
-    insights: d.mode === "example" ? "Example preview · 23 → 9" : "Logged rounds & Mevo",
-    lab: "Trophy Room · 23 → 9"
-  }[t];
-  $("#top").innerHTML = '<div class="row"><div class="brand"><img src="./icons/apple-touch-icon.png" alt="">'
-    + '<div style="min-width:0"><h1>' + esc(TITLE[t]) + '</h1><div class="sub">' + esc(sub) + '</div></div></div>'
-    + '<div class="mode-pill" role="group" aria-label="Data source">'
-    + '<button data-a="inssrc" data-v="example" class="' + (d.mode === "example" ? "on" : "") + '">Example</button>'
-    + '<button data-a="inssrc" data-v="mine" class="' + (d.mode === "mine" ? "on" : "") + '">My data</button>'
-    + '</div></div>';
-}
-function tabBar(){
-  $("#tabs").innerHTML = TABS.map(([id, l, svg]) => '<button data-a="tab" data-v="' + id + '" class="' + (S.tab === id ? "on" : "") + '" aria-label="' + l + '" ' + (S.tab === id ? 'aria-current="page"' : "") + '><svg viewBox="0 0 24 24">' + svg + '</svg>' + l + '</button>').join("");
-}
-
-/* ---------- HOME: Today's Chapter (v8 Full-Bleed Editorial Journey) ---------- */
-function homeView(){
-  const date = S.date, ci = S.checkins[date] || {}, v = verdict(date), P = pdata(), g = P.gaps, plan = P.plan, ns = nextSession(plan), ws = weekStat(plan, curWeek()), sk = streak(date);
-  const idx = D.player.handicap_index_start, focus = PE().focusOf(P.miss), topMiss = focus[0];
-  const inProgress = ns && sDone(ns) > 0;
-  const ctaTitle = planOver() ? "Build Next 4-Week Plan" : ns ? (inProgress ? "Continue Today's Session" : "Start Today's Session") : "Week Complete · View Plan";
-  const ctaSub = planOver() ? "Refresh priorities from your latest rounds" : ns ? (catT(ns.cat) + " · " + ns.minutes + " min · film + drill + test") : (ws.steps + " of " + ws.totalSteps + " steps done");
-  const ctaAct = planOver() ? 'data-a="rebuild" data-v="1"' : ns ? 'data-a="session" data-v="' + esc(ns.key) + '"' : 'data-a="tab" data-v="train"';
-
-  let cueLine = "";
-  if (P.mode === "mine" && !P.hasReal){
-    cueLine = '<b>Caddie&rsquo;s call:</b> Welcome to Chapter 1. Start today&rsquo;s film &amp; baseline session or log your first round to calibrate your gauges.';
-  } else if (topMiss && topMiss.strokes != null){
-    cueLine = '<b>Caddie&rsquo;s call:</b> ' + esc(topMiss.title) + ' is costing <b>' + topMiss.strokes.toFixed(1) + ' shots/rd</b> — today&rsquo;s film &amp; 60-min session target that first.';
+/* ---------- TODAY ---------- */
+function todayView(){
+  const list = sessions(), s = nextSlot(list), w = weekDone(), len = curLen();
+  let hero;
+  if (s){
+    const n = doneCount(s.slot);
+    const why = s.baseline ? "Set up, start line, then track where your driver goes." : (s.rank === 1 ? "Your #1 leak" : s.rank > 1 ? "Leak #" + s.rank + " in your rotation" : "In your rotation");
+    hero = '<section class="hero"><img src="./images/hero-fairway.jpg" alt="" width="358" height="96"><div class="hero-b">'
+      + '<p class="eyebrow">Today’s focus · ' + esc(AREA_N[s.area]) + '</p><h2>' + esc(s.title) + '</h2><p class="hero-why">' + esc(why) + '</p>'
+      + lenPills()
+      + '<button class="start" data-a="session" data-v="' + s.slot + '">' + (n ? "Continue Today’s Session" : "Start Today’s Session") + '<span aria-hidden="true">→</span></button>'
+      + '</div></section>';
   } else {
-    cueLine = '<b>Caddie&rsquo;s call:</b> Lock in your face-control baseline today and push your weekly ring past 70%.';
+    hero = '<section class="hero"><div class="hero-b"><p class="eyebrow">This week</p><h2>All three sessions done</h2><p class="hero-why">Rest, play, or repeat your top drill.</p>'
+      + '<button class="start" data-a="drill" data-v="' + list[0].drill1 + '">Repeat ' + esc(drillName(list[0].drill1)) + '<span aria-hidden="true">→</span></button></div></section>';
   }
-
-  const hero = '<section class="photo-hero bleed">'
-    + '<img class="ph-img" src="./images/hero-fairway.jpg" alt="Southern pine fairway at golden hour">'
-    + '<div class="ph-scrim"></div><div class="ph-body">'
-    + '<div class="ph-top"><span class="ph-eyebrow">Chapter 1 · 23 → 9 Journey</span>'
-    + (P.mode === "example" ? '<span class="ph-badge brass">Example data</span>' : '<span class="ph-badge">' + (sk ? sk + 'd streak' : 'Phase 1') + '</span>')
-    + '</div>'
-    + '<h2 class="ph-title">' + esc(greeting()) + '</h2>'
-    + '<div class="traj-grid">' + trajectorySVG(idx, PC().goal_hcp)
-    + '<div class="wk-ring-box">' + weekRingSVG(ws.pct, 82) + '<div class="wk-ring-lbl"><b class="num">' + ws.steps + '/' + ws.totalSteps + '</b><span>70% GOAL</span></div></div></div>'
-    + '<div class="caddie-cue">' + cueLine + '</div>'
-    + '<button class="hero-cta" ' + ctaAct + '><span class="ct-txt"><span class="ct-main">' + esc(ctaTitle) + '</span><span class="ct-sub">' + esc(ctaSub) + '</span></span><span class="ct-ic">' + ARROW + '</span></button>'
-    + '</div></section>';
-
-  const featVid = VIDEO_FOR_CAT(topMiss ? topMiss.id : "short_game");
-  const filmSec = '<div class="sec-head"><h2>Today&rsquo;s Expert Film</h2><button class="sec-act" data-a="tab" data-v="train">All 10 films ›</button></div>'
-    + videoPoster(featVid, {featured:true, foot:true});
-
-  let pillarsCard = "";
-  if (P.mode === "mine" && !P.hasReal){
-    pillarsCard = '<div class="card empty-card" style="margin-top:14px"><span class="empty-ic">' + svgI("target") + '</span><h2>Light up your 4 game gauges</h2>'
-      + '<p>Log your first 18Birdies round or Mevo Gen 2 session to turn these into your real strokes-gained roadmap.</p>'
-      + '<div class="grid2"><button class="btn sm" data-a="insopen" data-v="log:round">+ Log Round</button><button class="btn alt sm" data-a="insopen" data-v="log:mevo">+ Mevo Shots</button></div></div>';
-  } else {
-    pillarsCard = '<div class="card" style="margin-top:14px"><div class="rowb"><h2>Your game vs a 9</h2>' + exTag(P.mode, false) + '</div>'
-      + '<div class="pillars">' + g.areas.map(a => {
-          const tone = a.sg == null ? "neu" : a.sg >= -0.4 ? "pos" : "neg";
-          const lbl = a.sg == null ? "Baseline" : a.sg >= -0.4 ? "On pace" : a.sg >= -1.5 ? "Focus" : "Top leak";
-          const pv = VIDEO_FOR_AREA(a.id);
-          return '<button class="pillar" data-a="watch" data-v="' + esc(pv.id) + '">' + pillarArcSVG(a.sg, a.pct)
-            + '<div class="pillar-v num ' + tone + '">' + fmtSG(a.sg) + '</div>'
-            + '<div class="pillar-n">' + esc(AREA_N[a.id]) + '</div>'
-            + '<span class="pillar-s ' + tone + '">' + lbl + '</span></button>';
-        }).join("") + '</div></div>';
-  }
-
-  const att = P.mode === "mine" ? S.v5.attempts : D.practice.example_attempts;
-  const anyL2 = PC().challenges.some(c => PE().levelState(c, att[c.id] || []).level >= 2);
-  const bestScore = (P.mode === "mine" ? S.ins.rounds : IB().example.rounds).reduce((m, r) => Math.min(m, r.score || 999), 999);
-  const medals = [
-    ["week", "70% Week", ws.complete ? "Earned" : "7 of 9", ws.complete],
-    ["l2", "First L2", anyL2 ? "Earned" : "2 passes", anyL2],
-    ["b90", "Break 90", bestScore < 90 ? "Earned" : "Ch. 1", bestScore < 90],
-    ["b85", "Break 85", bestScore < 85 ? "Earned" : "Ch. 2", bestScore < 85],
-    ["sd", "Single Digit", "Goal 9.0", false]
-  ];
-  const medalStrip = '<div class="sec"><span class="sec-l">' + svgI("trophy") + 'Clubhouse milestones</span><span>' + medals.filter(m => m[3]).length + ' of 5</span></div>'
-    + '<div class="medals">' + medals.map(([k, t, s, on]) => '<div class="medal' + (on ? " earned" : "") + '">' + medalSVG(k, on) + '<b>' + t + '</b><span>' + s + '</span></div>').join("") + '</div>';
-
-  const ciMeta = ciDone(ci) ? (v.color === "green" ? "Ready" : v.color === "yellow" ? "Normal" : "Light") : "2 taps";
-  const ciCard = drawer("home_ci", "pulse", "Quick check-in", ciMeta,
-    '<div class="small muted" style="margin-bottom:8px">Optional energy &amp; focus check — tunes today&rsquo;s workload.</div>'
-    + '<div class="ci-row"><span class="ci-k">Energy</span>' + tri("energy", ci.energy) + '</div>'
-    + '<div class="ci-row"><span class="ci-k">Motivation</span>' + tri("motivation", ci.motivation) + '</div>'
-    + (ciDone(ci) ? '<div class="small muted" style="margin-top:8px">' + esc(v.text) + '</div>' : ""));
-
-  const nextHandoff = handoffCard(
-    "./images/chapter-bay.jpg",
-    "Next on your journey",
-    "Step into the Practice Studio",
-    "Watch expert coaching films & knock out Week " + curWeek() + " sessions",
-    "tab", "train"
-  );
-
-  return hero + filmSec + pillarsCard + medalStrip + nextHandoff + ciCard;
+  const focus = s || list[0];
+  const cueDrill = drillById(focus.drill1);
+  const cue = CUE[focus.drill1] || (cueDrill && cueDrill.cue_phrase) || "One drill, full attention.";
+  const dots = Array.from({length:9}, (_, i) => '<i class="' + (i < w.steps ? "on" : "") + (i === w.need - 1 ? " goal" : "") + '"></i>').join("");
+  return hero
+    + '<p class="cue">“' + esc(cue) + '”</p>'
+    + '<section class="card week" aria-label="This week progress"><div class="rowb"><p class="eyebrow">This week</p><p class="small"><b>' + w.steps + '/9 steps</b> · goal ' + w.need + '</p></div><div class="dots">' + dots + '</div></section>'
+    + leakCard(data(), false)
+    + '<div class="quiet-links"><button data-a="goto" data-v="drills">Browse drill library →</button><button data-a="goto" data-v="plan">View plan →</button></div>';
 }
 
-/* ---------- TRAIN: Visual Practice Studio ---------- */
-function trainView(){
-  const tv = S.v5.tv;
-  return '<div class="seg full tvseg" role="group" aria-label="Train view">'
-    + '<button data-a="tv" data-v="plan" class="' + (tv !== "drills" ? "on" : "") + '">Weekly Plan</button>'
-    + '<button data-a="tv" data-v="drills" class="' + (tv === "drills" ? "on" : "") + '">Drill Library</button></div>'
-    + (tv === "drills" ? drillsView() : planTab());
+/* ---------- SESSION ---------- */
+function sessionSheet(slot){
+  const list = sessions(), s = list.find(x => x.slot === slot) || list[0], len = curLen(), steps = sessionSteps(s, len), st = slotSteps(s.slot);
+  const next = steps.find(x => !st[x.slot]);
+  const rows = steps.map((x, i) => {
+    let act = "";
+    if (x.kind === "done") act = '<button class="btn ' + (st[x.slot] ? "alt" : "") + '" data-a="mark" data-v="' + x.slot + '">' + (st[x.slot] ? "Done ✓" : x.btn) + '</button>';
+    if (x.kind === "drill") act = '<button class="btn ' + (st[x.slot] ? "alt" : "") + '" data-a="sdrill" data-v="' + x.drill + '" data-k="' + x.slot + '">' + (st[x.slot] ? "Logged ✓ · view" : x.btn) + '</button>'
+      + (x.also ? '<button class="btn line" data-a="drill" data-v="' + x.also + '">Second drill</button>' : "");
+    if (x.kind === "check") act = '<div class="nums" role="group" aria-label="' + x.t + ' score">' + Array.from({length:x.of + 1}, (_, n) => '<button data-a="check" data-v="' + n + '" data-k="' + x.slot + '" data-of="' + x.of + '" class="' + (st[x.slot] && lastCheck(x.slot, s.slot) === n ? "on" : "") + '">' + n + '</button>').join("") + '</div>';
+    if (x.kind === "test") act = '<button class="btn ' + (st[x.slot] ? "alt" : "") + '" data-a="challenge" data-v="' + x.ch + '" data-k="' + x.slot + '">' + (st[x.slot] ? "Scored ✓" : x.btn) + '</button>';
+    return '<li class="step ' + (st[x.slot] ? "done" : next === x ? "cur" : "") + '"><span class="num">' + (st[x.slot] ? "✓" : i + 1) + '</span><div><div class="rowb"><h3>' + esc(x.t) + '</h3><span class="min">' + x.min + ' min</span></div><p class="small muted">' + esc(x.sub) + '</p><div class="acts">' + act + '</div></div></li>';
+  }).join("");
+  return sheetBar(len + "-minute session") + '<div class="sbody"><div class="shead"><p class="eyebrow">' + esc(AREA_N[s.area]) + '</p><h2>' + esc(s.title) + '</h2></div>'
+    + lenPills() + '<ol class="steps">' + rows + '</ol>'
+    + (!next ? '<div class="card done-card"><p class="leak-t">Session complete</p><p class="small muted">Nice work. That is three steps on the week.</p><button class="btn full" data-a="close">Done</button></div>' : "")
+    + '</div>';
 }
-function sessRow(s, ns){
-  const n = sDone(s), ch = PE().CH(s.steps[2].challenge), dm = drillMeta(s.steps[1].drill), rec = ns && ns.key === s.key, area = CATS()[s.cat].area;
-  return '<button class="srow' + (n === 3 ? " done" : "") + (rec ? " rec" : "") + '" data-a="session" data-v="' + esc(s.key) + '">'
-    + '<span class="s-art">' + catArtSVG(area, rec) + '</span>'
-    + '<span class="smid">' + (rec ? '<span class="tag">Next up</span>' : "") + '<b>' + esc(catT(s.cat)) + '</b><span>' + esc(clean(dm.name)) + ' → ' + esc(ch.name) + '</span>'
-    + '<span class="step-bar">' + STEP_K.map(k => '<i class="' + (stepsOf(s)[k] ? "on" : "") + '"></i>').join("") + '</span></span>'
-    + '<span class="sr"><b>' + s.minutes + ' min</b><span class="tiny muted">' + n + '/3</span></span></button>';
-}
-function planTab(){
-  const P = pdata(), plan = P.plan, wk = S.v5.view || curWeek(), W = plan.weeks[wk - 1], ws = weekStat(plan, wk), ns = nextSession(plan);
-  const doneS = W.sessions.filter(s => sDone(s) === 3).length, pct = Math.round(ws.pct * 100);
-  const ctaS = W.sessions.find(s => sDone(s) < 3) || W.sessions[0];
-  const f = S.v5.filmF || "all";
-  const filtVids = f === "all" ? VIDEOS : VIDEOS.filter(v => v.cat === f);
-
-  const hero = '<section class="photo-hero bleed compact">'
-    + '<img class="ph-img" src="./images/chapter-bay.jpg" alt="Home golf practice studio">'
-    + '<div class="ph-scrim"></div><div class="ph-body">'
-    + '<div class="wk-nav" style="margin-bottom:10px"><button class="wk-arr" data-a="pwk" data-v="-1" ' + (wk <= 1 ? "disabled" : "") + ' aria-label="Previous week">‹</button>'
-    + '<div><span class="ph-eyebrow" style="display:block;text-align:center">Chapter 1 · Practice Studio</span><div class="wk-t"><b>Week ' + wk + '</b> of 4</div></div>'
-    + '<button class="wk-arr" data-a="pwk" data-v="1" ' + (wk >= 4 ? "disabled" : "") + ' aria-label="Next week">›</button></div>'
-    + '<div class="wk-hero-grid">'
-    + '<div class="wk-ring-box">' + weekRingSVG(ws.pct, 92) + '<div class="wk-ring-lbl"><b class="num">' + pct + '%</b><span>70% GOAL</span></div></div>'
-    + '<div class="wk-stat"><h3>' + ws.steps + ' of ' + ws.totalSteps + ' steps done</h3>'
-    + '<p>' + doneS + ' of ' + W.sessions.length + ' sessions complete. Hit <b>' + Math.ceil(ws.totalSteps * (S.v5.pct || 0.7)) + ' of ' + ws.totalSteps + '</b> to lock in the week.</p></div></div>'
-    + '<button class="hero-cta" data-a="session" data-v="' + esc(ctaS.key) + '"><span class="ct-txt"><span class="ct-main">' + (sDone(ctaS) > 0 && sDone(ctaS) < 3 ? "Continue " : "Start ") + esc(catT(ctaS.cat)) + '</span><span class="ct-sub">' + ctaS.minutes + ' min · expert film, drill &amp; Mevo test</span></span><span class="ct-ic">' + ARROW + '</span></button>'
-    + '</div></section>';
-
-  const filmRoom = '<div class="sec-head"><h2>Expert Film Room</h2><span class="small muted">' + filtVids.length + ' videos</span></div>'
-    + '<div class="film-filters">'
-    + [["all","All"],["tee","Tee"],["approach","Approach"],["short","Short Game"],["putting","Putting"],["strategy","Strategy"]].map(([k, l]) =>
-        '<button class="fchip' + (f === k ? " on" : "") + '" data-a="filmf" data-v="' + k + '">' + l + '</button>'
-      ).join("") + '</div>'
-    + '<div class="film-carousel">' + filtVids.map(v => videoPoster(v, {foot:false})).join("") + '</div>';
-
-  const list = '<div class="card" style="margin-top:8px"><div class="rowb"><h2>Week ' + wk + ' sessions</h2>' + exTag(P.mode, false) + '</div>'
-    + W.sessions.map(s => sessRow(s, ns)).join("") + '</div>';
-
-  const nextHandoff = handoffCard(
-    "./images/chapter-clubhouse.jpg",
-    "Prove it on Mevo Gen 2",
-    "Lock In Your New Skill",
-    "Take a scored L1–L5 challenge to move your Practice Index toward 9.0",
-    "tab", "lab"
-  );
-
-  const prefs = drawer("plan_prefs", "sliders", "Schedule settings", S.v5.spw + "/wk · " + S.v5.min + " min",
-    '<div class="small muted" style="margin-bottom:8px">Tune sessions per week and duration — your 70% completion goal updates automatically.</div>'
-    + '<div class="rowb" style="margin:6px 0"><span class="small">Sessions / week</span>' + seg("spw", S.v5.spw, [[2,"2"],[3,"3"],[4,"4"],[5,"5"]]) + '</div>'
-    + '<div class="rowb" style="margin:8px 0"><span class="small">Session length</span>' + seg("smin", S.v5.min, [[30,"30m"],[45,"45m"],[60,"60m"],[90,"90m"]]) + '</div>'
-    + '<button class="btn alt sm" style="margin-top:8px" data-a="rebuild" data-v="1">Rebuild 4-week plan from today</button>');
-
-  return hero + filmRoom + list + nextHandoff + prefs;
+const lastCheck = (slot, sslot) => { const k = stepKey(sslot), r = [...S.checks].reverse().find(c => c.key === k && c.step === slot); return r ? r.score : null; };
+function markStep(sslot, step){
+  const k = stepKey(sslot), def = sessions().find(s => s.slot === sslot), had = slotSteps(sslot).def;
+  S.v5.steps[k] = S.v5.steps[k] || {};
+  if (!had && def) S.v5.steps[k].def = def;
+  S.v5.steps[k][step] = true;
 }
 
-/* ---------- Drills Library ---------- */
+/* ---------- DRILL ---------- */
+function stepsOfDrill(d){
+  if (STEPS_LH[d.id]) return STEPS_LH[d.id];
+  if (d.micro_steps) return d.micro_steps.slice(0, 3).map(human);
+  if (d.id === "AS01") return ["Stick on the target line, just outside the ball","Second stick along your toes","Third stick at the ball: 7-iron center, driver inside your right heel"];
+  if (d.id === "AS02") return ["Two sticks upright about 10 ft ahead, one ball-flight wide","75–80% swings: start every ball through the gate","Switch targets every shot"];
+  if (d.id === "PT01") return ["Putt to the 20, 30 and 40 ft zones","Every ball has to stop inside 3 ft","Log your best run in a row"];
+  if (d.id === "PT02") return ["Eyes over the ball in the mirror","Shoulders and face square to the line","20 short putts through the gate"];
+  if (d.id === "WG01") return ["Read the putt by eye first","Check the slope with the Green Reader","Practice green only, never in a posted round"];
+  return String(d.steps_summary || "").split(/;\s+|\.\s+(?=[A-Z])/).map(x => human(x.trim().replace(/\.$/, ""))).filter(Boolean).slice(0, 3).map(x => x[0].toUpperCase() + x.slice(1));
+}
+const whyOne = d => WHY1[d.id] || human(String(d.what_it_fixes || d.fault_name || "").split(/(?<=\.)\s/)[0]);
+const unitFor = id => ["WG01","PT01","PT02"].includes(id) ? "putts" : "reps";
 const defReps = id => id === "AS01" ? 5 : id === "WG01" ? 6 : id === "PT02" ? 20 : id === "PT01" ? 9 : 10;
-const repUnit = id => (id === "WG01" || id === "PT01" || id === "PT02") ? "putts" : "reps";
-const DKIND = d => CD.kindFor(d);
-const DRILL_F = {
-  feat: d => forYou().includes(d.id),
-  driver: d => ["driver","speed","face"].includes(DKIND(d)),
-  irons: d => ["strike","path","pathHook"].includes(DKIND(d)),
-  putt: d => ["read","lag","mirror"].includes(DKIND(d)),
-  sticks: d => (d.equipment || []).includes("alignment_sticks"),
-  all: () => true
-};
-function forYou(){
-  const P = pdata(), out = [];
-  PE().focusOf(P.miss).concat(P.miss.categories).forEach(c => c.drills.forEach(id => { if (!out.includes(id)) out.push(id); }));
-  return out.length ? out : FEAT;
+function videoCard(id){
+  const v = VIDEOS[id]; if (!v) return "";
+  return '<details class="video" data-vid="' + v.id + '"><summary><span class="play" aria-hidden="true">▶</span><span><b>Source clip · ' + esc(v.ch) + '</b><span class="small muted">' + v.dur + ' · needs a connection</span></span>' + CHEV + '</summary>'
+    + '<div class="vframe" data-title="' + esc(v.title) + '"></div><p class="small"><b>' + esc(v.title) + '</b></p><p class="small muted"><b>Lefty:</b> ' + esc(v.lh) + '</p>'
+    + '<a class="row-link" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener"><span>Open in YouTube</span>' + CHEV + '</a></details>';
 }
-function drillCard(d){
-  const logs = logsFor(d.id), k = DKIND(d);
-  return '<button class="dcard" data-a="drill" data-v="' + esc(d.id) + '">'
-    + '<span class="dic">' + CD.glyph(k) + '</span>'
-    + '<span class="dcard-b"><b>' + esc(clean(d.drill_name)) + '</b><span>' + esc(d.fault_name) + '</span></span>'
-    + (logs.length ? '<span class="pill g">✓ ' + logs.length + '</span>' : '<span class="chev">›</span>') + '</button>';
-}
-function drillsView(){
-  const q = S.drillQ.trim().toLowerCase(), fn = DRILL_F[S.drillF] || DRILL_F.all;
-  const list = D.drills.filter(d => fn(d) && (!q || (d.drill_name + " " + d.fault_name + " " + d.id).toLowerCase().includes(q)));
-  const tabs = [["feat","For you"],["driver","Driver"],["irons","Irons"],["putt","Putting"],["sticks","Sticks"],["all","All (" + D.drills.length + ")"]];
-  return '<div class="search-wrap"><input id="dq" type="search" value="' + esc(S.drillQ) + '" placeholder="Search drills or misses..." aria-label="Search drills"></div>'
-    + '<div class="chips">' + tabs.map(([id, l]) => '<button data-a="drillf" data-v="' + id + '" class="' + (S.drillF === id ? "on" : "") + '">' + l + '</button>').join("") + '</div>'
-    + '<div class="card list-card" style="padding-top:6px">'
-    + (list.length ? list.map(d => drillCard(d)).join("") : '<div class="small muted" style="padding:16px 0">No drills match that filter.</div>')
-    + '</div>';
-}
-
-/* ---------- Guided Session Sheet ---------- */
-function sessionSheet(key){
-  const P = pdata(), s = findSession(P.plan, key);
-  if (!s) return '<div class="bar"><button data-a="close" aria-label="Back">‹ Back</button><b>Session</b></div><div class="body"><div class="card muted">This session is no longer in your plan.</div></div>';
-  const st = stepsOf(s), n = sDone(s), d = drillById(s.steps[1].drill), ch = PE().CH(s.steps[2].challenge), ls = PE().levelState(ch, S.v5.attempts[ch.id] || []);
-  const mins = s.steps.filter(x => st[x.kind]).reduce((a, x) => a + x.min, 0), nextK = STEP_K.find(k => !st[k]), pct = Math.round(n / 3 * 100);
-  const hero = '<div class="card fhero">' + TOPO + '<div class="sh-top"><div class="sh-l"><span class="eyebrow">' + esc(AREA_N[CATS()[s.cat].area]) + ' · Week ' + s.week + '</span><h2>' + esc(catT(s.cat)) + '</h2><div class="sh-sub">' + esc(catS(s.cat)) + ' · ' + s.minutes + ' min</div></div>'
-    + '<div class="sh-ring">' + ring(pct, 64, true) + '<b>' + pct + '%</b></div></div>'
-    + '<div class="sh-foot"><span class="pill dk">' + mins + ' of ' + s.minutes + ' min</span><span class="pill dk">' + (n === 3 ? "✓ Session done" : n + "/3 steps") + '</span></div></div>';
-  const step = (k, i, title, sub, btn) => '<div class="pstep ' + (st[k] ? "done" : nextK === k ? "cur" : "") + '"><span class="pdot">' + (st[k] ? "✓" : (i + 1)) + '</span><div class="pcard"><div class="rowb"><b>' + title + '</b><span class="pill">' + s.steps[i].min + ' min</span></div><div class="pc-sub">' + sub + '</div>' + btn + '</div></div>';
-  const path = '<div class="sec"><span class="sec-l">Session path</span></div><div class="ppath">'
-    + step("warmup", 0, "Warm-up", "Mobility 2 min · 5 half swings · 5 full", '<button class="btn sm ' + (st.warmup ? "alt" : "") + '" data-a="stepdone" data-v="warmup">' + (st.warmup ? "Done ✓" : "Mark done") + '</button>')
-    + step("technique", 1, "Technique drill", esc(clean(d ? d.drill_name : String(s.steps[1].drill))), '<button class="btn sm ' + (st.technique ? "alt" : "") + '" data-a="sdrill" data-v="' + esc(s.steps[1].drill) + '">' + (st.technique ? "Logged ✓ · view demo" : "Open drill demo") + '</button>')
-    + step("challenge", 2, "Scored challenge", esc(ch.name) + ' · L' + ls.level + ' target ' + ls.target + '/' + ch.max + (ch.src === "mevo" ? " · Mevo" : ""), '<button class="btn sm ' + (st.challenge ? "alt" : "") + '" data-a="schal" data-v="' + ch.id + '">' + (st.challenge && ls.last != null ? "Scored ✓ · " + ls.last + "/" + ch.max : "Start challenge") + '</button>')
-    + '</div>';
-  const bar = nextK
-    ? '<div class="cta-bar"><div class="nx"><span>Next step</span><b>' + STEP_T[nextK] + '</b></div><button class="btn" data-a="snext" data-v="' + nextK + '">Continue</button></div>'
-    : '<div class="cta-bar"><div class="nx"><span>Session</span><b>Complete ✓</b></div><button class="btn" data-a="close">Done</button></div>';
-  return '<div class="bar"><button data-a="close" aria-label="Back">‹ Back</button><b>Session · Week ' + s.week + '</b></div><div class="body">' + hero + path + '</div>' + bar;
-}
-
-/* ---------- Drill Demo Sheet ---------- */
-const PLAY_I = '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
-const REPLAY_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
-function matchFor(id){ const P = pdata(), c = P.miss.categories.find(c => c.drills.includes(id)); return c ? {c, mode: P.mode} : null; }
 function drillSheet(id){
-  const d = drillById(id); if (!d) return "";
-  const logs = logsFor(id), unit = repUnit(id), reps = S.sheetReps ?? defReps(id), k = DKIND(d), sc = CD.scene(k), m = matchFor(id);
-  const tot = logs.reduce((a, l) => a + l.reps, 0), fromS = S.ctx && S.ctx.session;
-  return '<div class="bar"><button data-a="close" aria-label="Back">‹ Back</button><b>Drill Demo</b>' + (logs.length ? '<span class="done">✓ ' + logs.length + ' logged</span>' : "") + '</div><div class="body">'
-    + '<div class="card fhero demo" id="demo">' + TOPO + '<div class="rowb"><span class="eyebrow">' + esc(sc.label) + ' · lefty</span><span class="dview">' + esc(sc.view) + '</span></div>'
-    + '<div class="demo-stage">' + CD.svg(k) + '</div>'
-    + '<div class="demo-ctl"><button class="dplay" data-a="demo" data-v="play" data-demo="play" aria-label="Pause">' + PLAY_I + '</button>'
-    + '<div class="dsteps">' + sc.steps.map((s, i) => '<button data-a="demo" data-v="step' + i + '" data-step="' + i + '" aria-label="Step ' + (i + 1) + '">' + (i + 1) + '</button>').join("") + '</div>'
-    + '<button class="dreplay" data-a="demo" data-v="replay" data-demo="replay" aria-label="Replay">' + REPLAY_I + '</button></div>'
-    + '<div class="demo-cap">' + esc(sc.steps[0]) + '</div></div>'
-    + '<h2 class="dh-title">' + esc(clean(d.drill_name)) + '</h2>'
-    + '<div class="dh-sub">' + esc(d.fault_name) + (d.cue_phrase ? ' · Cue: “' + esc(d.cue_phrase) + '”' : "") + '</div>'
-    + '<div class="card why-card"><div class="why-h"><span>Why this drill</span>' + (m ? exTag(m.mode, false) : "") + '</div>'
-    + '<p>' + esc(whyFor(d)) + '</p>'
-    + (m ? '<div class="why-match">Matched miss: ' + esc(m.c.title) + ' · ' + esc(m.c.sub) + (m.c.strokes != null ? ' (' + MINUS + m.c.strokes.toFixed(1) + ' shots/rd)' : '') + '</div>' : "") + '</div>'
-    + '<div class="card">' + stepsFor(d).map((s, i) => '<div class="ms"><span class="msn">0' + (i + 1) + '</span><span>' + esc(s) + '</span></div>').join("")
-    + (d.id === "WG01" ? '<div class="rule">Practice green only · Rule 4.3a</div>' : "") + '</div>'
-    + (logs.length ? '<div class="tiny muted" style="padding:0 4px">✓ ' + logs.length + ' session' + (logs.length > 1 ? "s" : "") + ' · ' + tot + ' ' + unit + ' · last ' + short(logs[logs.length - 1].date) + '</div>' : "")
-    + '</div><div class="cta-bar"><div class="stepper"><button data-a="reps" data-v="-1" aria-label="Fewer">−</button><span>' + reps + '</span><button data-a="reps" data-v="1" aria-label="More">+</button></div>'
-    + '<button class="btn" data-a="logdrill" data-v="' + esc(id) + '"><span>' + (fromS ? "Log & return to session" : 'Log ' + reps + ' ' + unit) + '</span></button></div>';
+  const d = drillById(id); if (!d) return sheetBar("Drill");
+  const k = CD.kindFor(d), sc = CD.scene(k), reps = ui.reps ?? defReps(id), logs = preview ? [] : S.drillLogs.filter(l => l.id === id);
+  return sheetBar("Drill") + '<div class="sbody"><div class="shead"><h2>' + esc(clean(d.drill_name)) + '</h2><p class="small">' + esc(whyOne(d)) + '</p></div>'
+    + '<div class="demo" id="demo"><div class="demo-stage">' + CD.svg(k) + '</div><div class="demo-ctl">'
+    + '<button class="dplay" data-a="demo" data-v="play" data-demo="play" aria-label="Pause"><span class="i-pause">❚❚</span><span class="i-play">▶</span></button>'
+    + '<div class="dsteps">' + sc.steps.map((x, i) => '<button data-a="demo" data-v="step' + i + '" data-step="' + i + '" aria-label="Demo step ' + (i + 1) + '">' + (i + 1) + '</button>').join("") + '</div>'
+    + '<button class="dplay" data-a="demo" data-v="replay" aria-label="Replay">↻</button></div><p class="demo-cap">' + esc(sc.steps[0]) + '</p></div>'
+    + '<ol class="how">' + stepsOfDrill(d).map(x => '<li>' + esc(x) + '</li>').join("") + '</ol>'
+    + (/^D\d/.test(d.id) && !STEPS_LH[d.id] ? '<p class="small muted"><b>Lefty:</b> mirror any left and right in these steps.</p>' : "")
+    + (d.id === "WG01" ? '<p class="small rule">Practice green only (Rule 4.3a).</p>' : "")
+    + videoCard(id)
+    + (logs.length ? '<p class="small muted">Logged ' + logs.length + '× · last ' + short(logs[logs.length - 1].date) + '</p>' : "")
+    + '</div><div class="sfoot"><div class="stepper"><button data-a="reps" data-v="-1" aria-label="Fewer">−</button><span id="repn">' + reps + '</span><button data-a="reps" data-v="1" aria-label="More">+</button></div>'
+    + '<button class="btn grow" data-a="logdrill" data-v="' + id + '">Log ' + unitFor(id) + '</button></div>';
 }
 
-/* ---------- Scored Challenge Sheet ---------- */
-const CLUBN = {Dr:"driver", "7i":"7-iron", wedge:"wedge"};
-function chalShots(ch){ const W = PC().wedges;
-  const pool = S.ins.shots.filter(s => s.club && (ch.club === "wedge" ? W.includes(s.club) : s.club === ch.club) && s.carry && !s.calibration && (ch.rule === "ladder" || s.lateral_ss != null));
-  return pool.slice(-ch.balls); }
-function chalPlot(ch, res){
-  const W = 326, H = ch.rule === "ladder" ? 150 : 170, L = 10, R = 10, T = 12, B = 26, pw = W - L - R, ph = H - T - B, cx = L + pw / 2;
-  if (ch.rule === "ladder"){
-    const rows = ch.distances, xm = 15, X = e => cx + Math.max(-xm, Math.min(xm, e)) / xm * (pw / 2 - 30), rh = ph / rows.length;
-    let g = '<rect x="' + (X(-res.outer)).toFixed(1) + '" y="' + T + '" width="' + (X(res.outer) - X(-res.outer)).toFixed(1) + '" height="' + ph + '" class="b2"/><rect x="' + (X(-res.inner)).toFixed(1) + '" y="' + T + '" width="' + (X(res.inner) - X(-res.inner)).toFixed(1) + '" height="' + ph + '" class="b1"/>'
-      + '<line x1="' + cx + '" x2="' + cx + '" y1="' + T + '" y2="' + (T + ph) + '" class="tl"/>';
-    rows.forEach((t, i) => { g += '<text x="' + (L + 2) + '" y="' + (T + rh * i + rh / 2 + 4).toFixed(1) + '" class="rl">' + t + '</text>'; });
-    res.shots.forEach((s, j) => { const i = rows.indexOf(s.target), y = T + rh * i + rh / 2 + ((j / rows.length | 0) - 1) * 9;
-      g += '<circle cx="' + X(s.carry - s.target).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" class="' + (s.pts === 2 ? "hit" : s.pts === 1 ? "near" : "miss") + '"/>'; });
-    g += '<text x="' + (L + 30) + '" y="' + (H - 8) + '" class="ax">short</text><text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" class="ax">long</text>';
-    return '<div class="cplot"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Wedge ladder carries vs targets">' + g + '</svg></div>';
-  }
-  const lats = res.shots.map(s => Math.abs(s.lat)), xm = Math.max(ch.window_yd[0] + 5, Math.max.apply(null, lats.concat([0])) + 4);
-  const cs = res.shots.map(s => s.carry), c0 = Math.min.apply(null, cs) - 8, c1 = Math.max.apply(null, cs) + 8;
-  const X = lat => cx - lat / xm * (pw / 2), Y = c => T + ph - (c - c0) / Math.max(1, c1 - c0) * ph;
-  let g = '<rect x="' + X(res.window).toFixed(1) + '" y="' + T + '" width="' + (X(-res.window) - X(res.window)).toFixed(1) + '" height="' + ph + '" class="b1"/>';
-  if (ch.rule === "box") g += '<rect x="' + X(res.window).toFixed(1) + '" y="' + Y(res.stock + res.depth).toFixed(1) + '" width="' + (X(-res.window) - X(res.window)).toFixed(1) + '" height="' + (Y(res.stock - res.depth) - Y(res.stock + res.depth)).toFixed(1) + '" class="bx"/>';
-  g += '<line x1="' + cx + '" x2="' + cx + '" y1="' + T + '" y2="' + (T + ph) + '" class="tl"/>';
-  res.shots.forEach(s => { g += '<circle cx="' + X(s.lat).toFixed(1) + '" cy="' + Y(s.carry).toFixed(1) + '" r="5" class="' + (s.pts ? "hit" : "miss") + '"/>'; });
-  g += '<text x="' + L + '" y="' + (H - 8) + '" class="ax">← Left · slice side</text><text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" class="ax">hook side · Right →</text>';
-  return '<div class="cplot"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Shots vs the scoring window, lefty view">' + g + '</svg></div>';
-}
-function benchBar(ch, score){
-  const mx = ch.max, X = v => (Math.max(0, Math.min(mx, v)) / mx * 100).toFixed(1), H = PE().BENCH_HCP;
-  return '<div class="bbar"><div class="bt"><i style="width:' + (score == null ? 0 : X(score)) + '%"></i></div>'
-   + ch.bench.map((b, i) => '<span class="bk' + (H[i] === PC().goal_hcp ? " goal" : "") + '" style="left:' + X(b) + '%"><em></em>' + (H[i] === 0 ? "Scr" : H[i]) + '</span>').join("") + '</div>';
-}
-
+/* ---------- CHALLENGE ---------- */
+const chalPool = ch => data().shots.filter(s => s.club && (ch.club === "wedge" ? PC().wedges.includes(s.club) : s.club === ch.club) && s.carry && !s.calibration && (ch.rule === "ladder" || s.lateral_ss != null)).slice(-ch.balls);
 function challengeSheet(id){
-  const ch = PE().CH(id); if (!ch) return "";
-  const at = S.v5.attempts[id] || [], ls = PE().levelState(ch, at), lv = ls.level, isM = ch.src === "mevo", src = isM ? (S.v5.src[id] || "mevo") : "manual";
-  const d = insData(), prev = !!S.v5.preview[id] || (isM && src === "mevo" && !chalShots(ch).length && d.mode === "example");
-  let res = null;
-  if (src === "mevo") res = PE().scoreMevo(ch, prev ? IB().example.shots : chalShots(ch), lv);
-  const man = S.v5.chalScore[id] != null ? S.v5.chalScore[id] : 0, score = src === "mevo" ? (res.n ? res.score : null) : man, pl = PE().playsLike(ch, score);
-  const hero = '<div class="card fhero">' + TOPO + '<div class="rowb"><span class="eyebrow">' + esc(AREA_N[ch.area]) + ' · ' + (isM ? "Mevo-scored" : "Manual score") + '</span><span class="lvbadge">L' + lv + '</span></div>'
-    + '<h2 class="ch-t">' + esc(ch.name) + '</h2><div class="ch-how">' + esc(ch.how) + '</div>'
-    + '<div class="lvl-ladder">' + [1,2,3,4,5].map(i => '<div class="lstep ' + (i < lv ? "done" : i === lv ? "cur" : "") + '"><i></i><span>L' + i + '</span><b>' + ch.target[i - 1] + '</b></div>').join("") + '</div>'
-    + '<div class="tiles dk"><div><b>' + ls.target + '<small>/' + ch.max + '</small></b><span>L' + lv + ' target</span></div><div><b>' + (ls.pb == null ? "–" : ls.pb) + '</b><span>PB</span></div><div><b>' + ls.passes + '<small>/' + ls.need + '</small></b><span>passes to L' + Math.min(5, lv + 1) + '</span></div></div></div>';
-  const segM = isM ? '<div class="seg full tvseg" role="group" aria-label="Score source">' + [["mevo","From Mevo"],["manual","Manual"]].map(([v, l]) => '<button data-a="chsrc" data-v="' + v + '" class="' + (src === v ? "on" : "") + '">' + l + '</button>').join("") + '</div>' : "";
-  let body = "";
-  if (src === "mevo"){
-    body = res.n
-      ? '<div class="card"><div class="rowb"><h2>' + (prev ? "Example Mevo card" : "Latest Mevo shots") + '</h2>' + (prev ? '<span class="pill ex">Example data</span>' : '<span class="pill g">' + res.n + '/' + ch.balls + ' shots</span>') + '</div>'
-        + chalPlot(ch, res)
-        + '<div class="ch-score"><b>' + res.score + '</b><span>/' + ch.max + ' ' + esc(ch.unit) + (res.window ? ' · ±' + res.window + ' yd' : '') + (res.depth ? ' · ±' + res.depth + ' yd of ' + Math.round(res.stock) : '') + '</span></div>'
-        + (prev ? '<div class="grid2" style="margin-top:12px"><button class="btn sm" data-a="insopen" data-v="log:mevo">+ Add Mevo Shots</button><button class="btn line sm" data-a="chsrc" data-v="manual">Score Manually</button></div>' : "") + '</div>'
-      : '<div class="card empty-card"><span class="empty-ic">' + svgI("target") + '</span><h2>No ' + esc(CLUBN[ch.club] || ch.club) + ' Mevo shots yet</h2>'
-        + '<p>Add your Mevo Gen 2 shots to auto-score this card, or switch to Manual scoring.</p>'
-        + '<div class="grid2"><button class="btn sm" data-a="insopen" data-v="log:mevo">+ Mevo Shots</button><button class="btn line sm" data-a="chprev">View Example</button></div></div>';
-  } else {
-    body = '<div class="card"><div class="rowb"><h2>Your score</h2><span class="tiny muted">' + ch.balls + ' balls</span></div>'
-      + '<div class="bigstep"><button data-a="chsc" data-v="-1" aria-label="Minus one">−</button>'
-      + '<div class="bs-v"><b id="chv">' + man + '</b><span>/' + ch.max + ' ' + esc(ch.unit) + '</span></div>'
-      + '<button data-a="chsc" data-v="1" aria-label="Plus one">+</button></div>'
-      + '<input type="range" min="0" max="' + ch.max + '" value="' + man + '" data-a="chslider" aria-label="Score"></div>';
-  }
-  const bench = '<div class="card"><div class="rowb"><h2>Plays like</h2><b style="color:var(--pine)">' + (pl == null ? "–" : (pl === 0 ? "Scratch" : pl.toFixed(1) + " hcp")) + '</b></div>' + benchBar(ch, score) + '<div class="tiny muted">Caddie targets: 25 · 15 · 9 · scratch</div></div>';
-  const hist = at.length ? '<div class="card"><div class="rowb"><h2>Recent attempts</h2><span class="tiny muted">avg ' + ls.avg5 + '</span></div><div class="hbars">'
-    + at.slice(-8).map(a => '<i class="' + (a.score >= ch.target[(a.level || 1) - 1] ? "ok" : "") + '" style="height:' + Math.max(18, Math.round(a.score / ch.max * 72)) + 'px"><span>' + a.score + '</span></i>').join("") + '</div></div>' : "";
-  const canSave = score != null && !(src === "mevo" && prev);
-  const bar = '<div class="cta-bar"><div class="cb-s"><span>Score</span><b>' + (score == null ? "–" : score) + '<small>/' + ch.max + '</small></b></div><button class="btn" data-a="chsave" ' + (canSave ? "" : "disabled") + '>' + (src === "mevo" && prev ? "Example preview" : "Save score") + '</button></div>';
-  return '<div class="bar"><button data-a="close" aria-label="Back">‹ Back</button><b>Challenge</b></div><div class="body">' + hero + segM + body + bench + hist + '</div>' + bar;
+  const ch = PE().CH(id); if (!ch) return sheetBar("Test");
+  const at = data().attempts[id] || [], ls = PE().levelState(ch, at), isM = ch.src === "mevo", src = isM ? (S.v5.src[id] || "mevo") : "manual";
+  const res = src === "mevo" ? PE().scoreMevo(ch, chalPool(ch), ls.level) : null;
+  const man = S.v5.chalScore[id] || 0, score = res ? (res.n ? res.score : null) : man;
+  const seg = isM ? '<div class="lens">' + [["mevo","From Mevo"],["manual","Manual"]].map(([v, l]) => '<button data-a="chsrc" data-v="' + v + '" data-k="' + id + '" class="' + (src === v ? "on" : "") + '">' + l + '</button>').join("") + '</div>' : "";
+  const body = src === "mevo"
+    ? (res.n ? '<div class="card"><p class="leak-t">' + res.score + ' / ' + ch.max + ' ' + esc(ch.unit) + '</p><p class="small muted">From your last ' + res.n + ' tracked shots' + (res.window ? ' · window ±' + res.window + ' yd' : "") + '</p></div>'
+      : '<div class="card"><p class="leak-t">No Mevo shots for this test yet</p><p class="small muted">Import your session CSV, or score it by hand.</p><button class="btn full" data-a="goto" data-v="data">Import Mevo shots</button></div>')
+    : '<div class="card">' + stepper(id, man, ch.max) + '</div>';
+  return sheetBar("Test") + '<div class="sbody"><div class="shead"><h2>' + esc(ch.name) + '</h2><p class="small">' + esc(human(ch.how)) + '</p></div>'
+    + '<p class="small muted">Level ' + ls.level + ' target: <b>' + ls.target + '/' + ch.max + '</b>' + (ls.pb != null ? ' · best ' + ls.pb : "") + '</p>' + seg + body
+    + '</div><div class="sfoot"><button class="btn full grow" data-a="chsave" data-v="' + id + '" ' + (score == null ? "disabled" : "") + '>Save score' + (score == null ? "" : " · " + score + "/" + ch.max) + '</button></div>';
 }
 
-/* ---------- ROUND: Play Your Chapter (v8 Full-Bleed Fairway Hero) ---------- */
-function cuesView(){
-  const R = S.round, cid = R.course || S.course, c = D.courses[cid], done = R.hole > 18, hn = Math.min(R.hole, 18), hole = c.holes[hn - 1];
-  const P = pdata(), topMiss = PE().focusOf(P.miss)[0], cueVid = VIDEO_FOR_CAT(topMiss ? topMiss.id : "tee_left");
-  const good = S.flow, act = R.taps.filter(t => !t.undone), last = act[act.length - 1];
-  const byHole = {}; act.forEach(t => byHole[t.hole] = t.tap);
-  const cls = t => t === "Good" ? "g" : t === "Blow-up" ? "r" : t ? "y" : "";
-  const track = Array.from({length:18}, (_, i) => '<i class="' + (cls(byHole[i + 1]) || (!done && i + 1 === hn ? "cur" : "")) + '"></i>').join("");
-  const side = t => t === "Left" ? " (slice side)" : t === "Right" ? " (hook side)" : "";
-  const locked = act.length > 0;
-  const gCnt = act.filter(t => t.tap === "Good").length, bCnt = act.filter(t => t.tap === "Blow-up").length;
-
-  const hero = '<section class="photo-hero bleed compact">'
-    + '<img class="ph-img" src="./images/hero-fairway.jpg" alt="Beau Chene fairway">'
-    + '<div class="ph-scrim"></div><div class="ph-body">'
-    + '<div class="hole-top"><span class="eyebrow">' + esc(c.short) + ' · White tees</span>'
-    + '<div class="seg dk" role="group" aria-label="Course"><button data-a="course" data-v="beau_chene_magnolia" class="' + (cid.includes("magnolia") ? "on" : "") + '" ' + (locked ? "disabled" : "") + '>Magnolia</button><button data-a="course" data-v="beau_chene_oak" class="' + (cid.includes("oak") ? "on" : "") + '" ' + (locked ? "disabled" : "") + '>Oak</button></div></div>'
-    + '<div class="hole-main"><div class="hn"><small>HOLE</small>' + hn + '</div>'
-    + '<div class="hole-facts"><div><b>' + hole.par + '</b><span>PAR</span></div><div><b>' + hole.yards.White + '</b><span>YDS</span></div><div><b>' + hole.hcp + '</b><span>HCP</span></div></div></div>'
-    + '<div class="track18" aria-label="Holes tapped">' + track + '</div>'
-    + '<div class="lasttap"><span>' + (done ? "<b>Round complete</b>" : last ? 'Hole ' + last.hole + ': <b>' + esc(last.tap) + '</b>' + side(last.tap) : "Tap tee ball result") + '</span><span>' + act.length + '/18</span></div>'
-    + '</div></section>';
-
-  const preCue = '<div class="round-cue"><div><div class="rc-k">Chapter 1 · On-Course Feel Cue</div>'
-    + '<div class="rc-v">' + (topMiss ? esc(topMiss.title) + ': ' + esc(cueVid.cue) : 'Start it through your right-of-target window and commit.') + '</div></div>'
-    + '<button class="rc-btn" data-a="watch" data-v="' + esc(cueVid.id) + '">Watch Film</button></div>';
-
-  const pad = '<div class="bigtaps">'
-    + '<button class="good" data-a="hole" data-v="Good">Good<small>in play</small></button>'
-    + '<button data-a="hole" data-v="Left"><span class="ar">←</span>Left<small>slice side</small></button>'
-    + '<button data-a="hole" data-v="Right"><span class="ar">→</span>Right<small>hook side</small></button>'
-    + '<button data-a="hole" data-v="Short"><span class="ar">↓</span>Short<small>came up short</small></button>'
-    + '<button class="blow" data-a="hole" data-v="Blow-up">Blow-up<small>double +</small></button></div>'
-    + '<div class="pillbar"><button data-a="hole" data-v="Undo">↶ Undo</button><button class="' + (R.quiet ? "on" : "") + '" data-a="hole" data-v="Quiet" aria-pressed="' + R.quiet + '">' + (R.quiet ? "Quiet on" : "Quiet") + '</button><button data-a="newround">New round</button></div>';
-
-  const logCard = act.length
-    ? '<div class="card" style="padding:14px 16px"><div class="rowb"><span class="small muted">Live round pulse</span><button class="btn line sm" data-a="insopen" data-v="log:round" style="min-height:30px;padding:4px 10px;font-size:12px">+ Full Scorecard</button></div><div class="tiles" style="margin-top:10px"><div><b>' + gCnt + '</b><span>in play</span></div><div><b>' + (act.length - gCnt - bCnt) + '</b><span>misses</span></div><div><b style="color:var(--crimson)">' + bCnt + '</b><span>blow-ups</span></div></div></div>'
-    : '<div class="card" style="padding:14px 16px"><div class="rowb"><div><b style="font-size:14.5px">Finished an 18Birdies round?</b><div class="tiny muted">Log totals to update Strokes Gained &amp; priorities.</div></div><button class="btn sm nowrap" data-a="insopen" data-v="log:round">+ Log</button></div></div>';
-
-  const nextHandoff = handoffCard(
-    "./images/chapter-putting.jpg",
-    "Read the story",
-    "See How This Round Moved Your Line",
-    "Inspect Strokes Gained, lefty dispersion & your #1 video fix",
-    "tab", "insights"
-  );
-
-  const shadow = drawer("shadow", "log", "Shadow log", R.shadow.length ? R.shadow.length + " cues" : "",
-     R.shadow.length ? '<ul class="log">' + R.shadow.slice(-5).reverse().map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>' : '<div class="small muted">No shadow cues triggered yet.</div>');
-  const feel = drawer("feel", "feel", "Log a feel", S.feels.length ? S.feels.length + " saved" : "",
-     '<div class="grid2"><select id="fclub" aria-label="Club"><option>7-iron</option><option>Driver</option><option>3-wood</option><option>PW</option><option>Putter</option></select>'
-   + '<select id="fres" aria-label="Result"><option>Good</option><option>Neutral</option><option>Miss</option></select></div>'
-   + '<textarea id="ftext" rows="2" placeholder="e.g. hands soft through the ball" style="margin-top:8px"></textarea>'
-   + '<button class="btn full sm" style="margin-top:8px" data-a="logfeel">Save feel</button>'
-   + (S.feels.length ? '<ul class="log">' + S.feels.slice(-3).reverse().map(f => '<li><b>' + esc(f.club) + '</b> · ' + esc(f.res) + ' · “' + esc(f.text) + '”</li>').join("") + '</ul>' : ""));
-
-  return hero + preCue + pad + logCard + nextHandoff + shadow + feel;
+/* ---------- ROUND ---------- */
+const PARS = [["Birdie",-1],["Par",0],["Bogey",1],["Double",2],["Triple+",3]];
+const courseId = () => preview ? (ui.pvCourse || S.course) : (S.round.course || S.course);
+const roundCourse = () => D.courses[courseId()];
+function roundHole(){ return Math.min(18, Math.max(1, ui.hole || S.round.hole || 1)); }
+const tapOn = h => [...S.round.taps].reverse().find(t => !t.undone && t.hole === h);
+function toPar(scores, c){ let t = 0, n = 0; for (const h of Object.keys(scores)){ const hole = c.holes[h - 1]; if (hole){ t += scores[h] - hole.par; n++; } } return {t, n}; }
+const fmtPar = v => v === 0 ? "E" : v > 0 ? "+" + v : MINUS + Math.abs(v);
+function roundView(){
+  const R = S.round, c = roundCourse(), h = roundHole(), hole = c.holes[h - 1], tee = c.thad_tee || "White";
+  const yards = hole.yards[tee] ?? hole.yards.White;
+  const scores = preview ? {} : R.scores, tap = preview ? null : tapOn(h), sc = scores[h];
+  const marked = {}; if (!preview) R.taps.filter(t => !t.undone).forEach(t => marked[t.hole] = 1);
+  const d = data(), top = computePrimaryLeak(d).top, cueId = top && top.drills[0];
+  const cue = cueId && CUE[cueId] ? CUE[cueId] : "Pick a small target and commit to it.";
+  const cid = courseId();
+  const tp = toPar(scores, c);
+  const taps = preview ? [] : R.taps.filter(t => !t.undone);
+  const teeBtn = (v, label, sub, cls) => '<button class="tee ' + (cls || "") + (tap && tap.tap === v ? " on" : "") + '" data-a="tee" data-v="' + v + '" aria-pressed="' + !!(tap && tap.tap === v) + '"><b>' + label + '</b><span>' + sub + '</span></button>';
+  return '<section class="rpanel"><div class="courses">' + [["beau_chene_magnolia","Magnolia"],["beau_chene_oak","Oak"]].map(([v, l]) => '<button data-a="course" data-v="' + v + '" class="' + (cid === v ? "on" : "") + '" aria-pressed="' + (cid === v) + '">' + l + '</button>').join("") + '</div>'
+    + '<div class="holes" role="group" aria-label="Choose hole">' + c.holes.map(x => '<button data-a="hole" data-v="' + x.hole + '" class="' + (x.hole === h ? "on" : "") + (scores[x.hole] != null ? " scored" : marked[x.hole] ? " marked" : "") + '" aria-label="Hole ' + x.hole + '">' + x.hole + '</button>').join("") + '</div>'
+    + '<div class="hinfo"><b>Hole ' + h + '</b><span>Par ' + hole.par + '</span><span>' + yards + ' yd</span><span>HCP ' + hole.hcp + '</span></div></section>'
+    + (R.quiet ? "" : '<p class="oncue">' + esc(cue) + '</p>')
+    + '<div class="pad">' + teeBtn("Good","Good","in play","good") + teeBtn("Left","← Left","slice side") + teeBtn("Right","→ Right","hook side") + teeBtn("Short","↓ Short","came up short") + teeBtn("Blow-up","Blow-up","double +","blow") + '</div>'
+    + '<div class="scorebox"><p class="eyebrow">Hole ' + h + ' score</p><div class="pars">' + PARS.map(([l, o]) => '<button data-a="score" data-v="' + (hole.par + o) + '" class="' + (sc === hole.par + o || (o === 3 && sc > hole.par + 3) ? "on" : "") + '"><b>' + l + '</b><span>' + (hole.par + o) + (o === 3 ? "+" : "") + '</span></button>').join("") + '</div>'
+    + '<div class="exact"><button data-a="nudge" data-v="-1" aria-label="One stroke fewer">−</button><span>' + (sc == null ? "–" : sc) + ' strokes</span><button data-a="nudge" data-v="1" aria-label="One stroke more">+</button><button class="next" data-a="hole" data-v="' + Math.min(18, h + 1) + '">Next hole ›</button></div></div>'
+    + '<p class="tally">' + (tp.n ? 'Thru ' + tp.n + ' · <b>' + fmtPar(tp.t) + '</b> · ' : "") + taps.filter(t => t.tap === "Good").length + ' of ' + taps.length + ' tee balls in play</p>'
+    + '<div class="rbar"><button data-a="undo">↶ Undo</button><button class="' + (R.quiet ? "on" : "") + '" data-a="quiet" aria-pressed="' + R.quiet + '">' + (R.quiet ? "Quiet on" : "Quiet") + '</button><button data-a="finish">Finish round</button></div>';
 }
 
-function activeStreakGood(){ let n = 0; for (const t of S.round.taps.filter(t => !t.undone).reverse()){ if (t.tap === "Good") n++; else break; } return n; }
-
-/* ---------- STATS: Diverging SG + Stylized Fairway Dispersion + Smart Bag ---------- */
-const DISP_COL = ["#0F3223", "#C89A3E"];
-function dispClubs(avail){
-  const cur = (S.ins.disp || []).filter(c => avail.includes(c));
-  if (cur.length) return cur.slice(0, 2);
-  const pref = ["Dr","3W","7i","5i","9i","PW"].filter(c => avail.includes(c));
-  return pref.length ? pref.slice(0, 2) : avail.slice(0, 2);
+/* ---------- PROGRESS: Stats ---------- */
+function sgBars(d){
+  const sg = CI.strokesGained(d.rounds, GOAL(), BM()), mx = Math.max(2, ...sg.categories.map(c => Math.abs(c.sg || 0)));
+  return '<section class="card"><h3>Strokes gained vs ' + GOAL() + ' HCP</h3><p class="small muted">Estimate from ' + sg.n_rounds + ' round' + (sg.n_rounds === 1 ? "" : "s") + ', per round</p>'
+    + sg.categories.map(c => { const v = c.sg || 0, w = Math.min(50, Math.abs(v) / mx * 50);
+      return '<div class="sg"><span>' + c.name + '</span><div class="track"><i class="' + (v < 0 ? "neg" : "pos") + '" style="width:' + w + '%;' + (v < 0 ? "right:50%" : "left:50%") + '"></i></div><b class="' + (v < 0 ? "neg" : "pos") + '">' + (v < 0 ? MINUS : "+") + Math.abs(v).toFixed(1) + '</b></div>'; }).join("")
+    + '<p class="small muted sgnote">These totals count every stroke in an area (all putts, not only three-putts), so their order can differ from the leak list, which ranks misses you can drill.</p></section>';
 }
-function ellPath(e, X, Y){
-  const pts = [], ct = Math.cos(e.theta), st = Math.sin(e.theta);
-  for (let i = 0; i < 48; i++){
-    const t = i / 48 * 2 * Math.PI, u = e.a * Math.cos(t), w = e.b * Math.sin(t);
-    pts.push([e.cx + u * ct - w * st, e.cy + u * st + w * ct]);
-  }
-  return "M" + pts.map(p => X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("L") + "Z";
+function leakList(d){
+  const rest = computePrimaryLeak(d).ranked.slice(1).filter(c => c.strokes != null);
+  if (!rest.length) return "";
+  return '<section class="card"><h3>Also costing you</h3>' + rest.slice(0, 4).map(c => '<button class="row-link" data-a="drill" data-v="' + c.drills[0] + '"><span>' + esc(leakName(c)) + '</span><b class="neg">' + MINUS + c.strokes.toFixed(1) + '</b>' + CHEV + '</button>').join("") + '</section>';
 }
-function fairwayDispPlot(d, res){
-  const disp = CI.dispersion(d.shots, IB().constants), avail = Object.keys(disp);
-  if (!avail.length) return '<div class="plot-empty"><div class="small muted">Add Mevo Gen 2 shots to plot your lefty fairway dispersion.</div></div>';
-  const sel = dispClubs(avail), W = 330, H = 250, L = 38, R = 10, T = 12, B = 40, pw = W - L - R, ph = H - T - B, cx = L + pw / 2;
-  const sm = Object.fromEntries(res.smart_distances.clubs.map(c => [c.club, c]));
+const DISP_COL = ["#0D2B1E","#8A6414"];
+function dispClubs(avail){ const cur = (S.ins.disp || []).filter(c => avail.includes(c)); return (cur.length ? cur : avail).slice(0, 2); }
+function ellPath(e, X, Y){ const ct = Math.cos(e.theta), st = Math.sin(e.theta), pts = [];
+  for (let i = 0; i < 48; i++){ const t = i / 48 * 2 * Math.PI, u = e.a * Math.cos(t), w = e.b * Math.sin(t); pts.push(X(e.cx + u * ct - w * st).toFixed(1) + " " + Y(e.cy + u * st + w * ct).toFixed(1)); }
+  return "M" + pts.join("L") + "Z"; }
+function dispersionCard(d){
+  const disp = CI.dispersion(d.shots, D.insights.constants), avail = Object.keys(disp);
+  if (!avail.length) return "";
+  const sel = dispClubs(avail), W = 340, H = 270, L = 40, R = 8, T = 10, B = 42, pw = W - L - R, ph = H - T - B, cx = L + pw / 2;
   const pts = sel.map(c => d.shots.filter(s => s.club === c && s.carry && s.lateral_ss != null && !s.calibration));
   let xm = 25, y0 = 1e9, y1 = -1e9;
-  sel.forEach((c, i) => {
-    const e = disp[c].ellipse;
-    pts[i].forEach(s => { xm = Math.max(xm, Math.abs(s.lateral_ss)); y0 = Math.min(y0, s.carry); y1 = Math.max(y1, s.carry); });
-    if (e){
-      const ex = Math.hypot(e.a * Math.cos(e.theta), e.b * Math.sin(e.theta)), ey = Math.hypot(e.a * Math.sin(e.theta), e.b * Math.cos(e.theta));
-      xm = Math.max(xm, Math.abs(e.cx) + ex); y0 = Math.min(y0, e.cy - ey); y1 = Math.max(y1, e.cy + ey);
-    }
-  });
-  xm = Math.ceil((xm + 3) / 5) * 5; y0 = Math.floor((y0 - 4) / 10) * 10; y1 = Math.ceil((y1 + 4) / 10) * 10;
-  const X = x => cx - x / xm * (pw / 2), Y = y => T + ph - (y - y0) / Math.max(10, y1 - y0) * ph;
-  const step = (y1 - y0) <= 60 ? 10 : (y1 - y0) <= 120 ? 20 : 50, ticks = [];
-  for (let t = y0; t <= y1; t += step) ticks.push(t);
-  if (ticks[ticks.length - 1] !== y1) ticks.push(y1);
-
-  let stripes = "";
-  const nS = 6, sw = pw / nS;
-  for (let i = 0; i < nS; i++) stripes += '<rect x="' + (L + i * sw).toFixed(1) + '" y="' + T + '" width="' + sw.toFixed(1) + '" height="' + ph + '" fill="' + (i % 2 ? "#DCEBDD" : "#E7F2E8") + '"/>';
-  const grid = ticks.map(t => '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '" class="gl"/><text x="' + (L - 5) + '" y="' + (Y(t) + 3.5).toFixed(1) + '" text-anchor="end" class="tk">' + t + '</text>').join("");
-  const green = '<ellipse cx="' + cx + '" cy="' + (T + 13) + '" rx="26" ry="7.5" fill="#B6D8BE" stroke="#1D7A4C" stroke-width="1" opacity=".8"/>'
-    + '<line x1="' + cx + '" y1="' + (T + 13) + '" x2="' + cx + '" y2="' + (T + 2) + '" stroke="#C89A3E" stroke-width="1.6"/>'
-    + '<path d="M' + cx + ' ' + (T + 2) + ' l8 3 -8 3 z" fill="#C89A3E"/>';
-
-  const layers = sel.map((c, i) => {
-    const col = DISP_COL[i], e = disp[c].ellipse;
-    return '<g>' + (e ? '<path d="' + ellPath(e, X, Y) + '" fill="' + col + '" fill-opacity=".16" stroke="' + col + '" stroke-width="1.8"/>' : "")
-      + pts[i].map(s => '<circle cx="' + X(s.lateral_ss).toFixed(1) + '" cy="' + Y(s.carry).toFixed(1) + '" r="3.4" fill="' + col + '" stroke="#fff" stroke-width="1.1"/>').join("") + '</g>';
-  }).join("");
-  const legend = sel.map((c, i) => '<span class="lg"><i style="background:' + DISP_COL[i] + '"></i>' + esc(c) + ' · ' + (sm[c] ? Math.round(sm[c].carry_raw) : "–") + ' yd</span>').join("");
-  const chips = '<div class="chips-c">' + avail.map(c => {
-    const i = sel.indexOf(c);
-    return '<button data-a="insdisp" data-v="' + esc(c) + '" class="' + (i >= 0 ? "on" : "") + '" ' + (i >= 0 ? 'style="background:' + DISP_COL[i] + ';border-color:' + DISP_COL[i] + ';color:#fff"' : "") + '>' + esc(c) + '</button>';
-  }).join("") + '</div>';
-  return chips + '<div class="plot"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Left-handed 2D fairway shot dispersion">'
-    + '<clipPath id="fc"><rect x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '" rx="8"/></clipPath>'
-    + '<g clip-path="url(#fc)">' + stripes + grid + green + '<line x1="' + cx + '" x2="' + cx + '" y1="' + T + '" y2="' + (T + ph) + '" class="tgt"/>' + layers + '</g>'
-    + '<text x="11" y="' + (T + ph / 2) + '" transform="rotate(-90 11 ' + (T + ph / 2) + ')" text-anchor="middle" class="ax">Carry (yd)</text>'
-    + '<text x="' + L + '" y="' + (H - 16) + '" class="ax">← Slice (Left)</text>'
-    + '<text x="' + (W - R) + '" y="' + (H - 16) + '" text-anchor="end" class="ax">Hook (Right) →</text>'
-    + '<text x="' + cx + '" y="' + (H - 3) + '" text-anchor="middle" class="ax2">±' + xm + ' yd offline · 1.5σ dispersion</text></svg></div>'
-    + '<div class="legend">' + legend + '</div>';
+  sel.forEach((c, i) => { pts[i].forEach(s => { xm = Math.max(xm, Math.abs(s.lateral_ss)); y0 = Math.min(y0, s.carry); y1 = Math.max(y1, s.carry); }); });
+  xm = Math.ceil((xm + 4) / 5) * 5; y0 = Math.floor((y0 - 8) / 10) * 10; y1 = Math.ceil((y1 + 8) / 10) * 10;
+  /* lateral_ss > 0 = slice side = LEFT for a lefty */
+  const X = v => cx - v / xm * (pw / 2), Y = v => T + ph - (v - y0) / Math.max(10, y1 - y0) * ph;
+  const step = y1 - y0 <= 60 ? 10 : y1 - y0 <= 120 ? 20 : 50;
+  let g = ""; for (let i = 0; i < 6; i++) g += '<rect x="' + (L + i * pw / 6) + '" y="' + T + '" width="' + (pw / 6) + '" height="' + ph + '" fill="' + (i % 2 ? "#DCEBDD" : "#E9F3EA") + '"/>';
+  for (let t = Math.ceil(y0 / step) * step; t <= y1; t += step) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="#B9D2BE"/><text x="' + (L - 4) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + t + '</text>';
+  g += '<line x1="' + cx + '" x2="' + cx + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="#8A6414" stroke-dasharray="4 4"/>';
+  sel.forEach((c, i) => { const e = disp[c].ellipse, col = DISP_COL[i];
+    if (e) g += '<path d="' + ellPath(e, X, Y) + '" fill="' + col + '" fill-opacity=".14" stroke="' + col + '" stroke-width="1.6" clip-path="url(#clip)"/>';
+    g += pts[i].map(s => '<circle cx="' + X(s.lateral_ss).toFixed(1) + '" cy="' + Y(s.carry).toFixed(1) + '" r="3.6" fill="' + col + '" stroke="#fff"/>').join(""); });
+  return '<section class="card"><h3>Dispersion (lefty)</h3><div class="chips">' + avail.map(c => { const i = sel.indexOf(c); return '<button data-a="disp" data-v="' + c + '" class="' + (i >= 0 ? "on c" + i : "") + '" aria-pressed="' + (i >= 0) + '">' + c + '</button>'; }).join("") + '</div>'
+    + '<svg class="plot" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Left-handed shot dispersion, carry by yards offline"><clipPath id="clip"><rect x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '"/></clipPath>' + g
+    + '<text x="' + L + '" y="' + (H - 22) + '">← Left (slice)</text><text x="' + (W - R) + '" y="' + (H - 22) + '" text-anchor="end">Right (hook) →</text><text x="' + cx + '" y="' + (H - 5) + '" text-anchor="middle">Carry (yd) · edges ±' + xm + ' yd offline</text></svg></section>';
 }
-
-function focusCue(k){
-  switch(k.id){
-    case "three_putts": return ["Putting lag speed", "Averaging " + k.stat.you.toFixed(1) + " three-putts/rd vs " + k.stat.bench + " target."];
-    case "short_game": return ["Up-and-downs", "Getting up & down " + k.stat.you + "% vs " + k.stat.bench + "% benchmark."];
-    case "greens": return ["Approach greens", "Hitting " + k.stat.you + "% of greens vs " + k.stat.bench + "% benchmark."];
-    case "fairways": return ["Fairways off the tee", "Hitting " + k.stat.you + "% of fairways vs " + k.stat.bench + "% benchmark."];
-    case "penalties": return ["Tee penalties", "Averaging " + k.stat.you.toFixed(1) + " penalties/rd vs " + k.stat.bench + " benchmark."];
-    default: return [k.name, ""];
-  }
+function bagDetails(d){
+  const res = CI.smartDistances(d.shots, 0, D.insights.constants);
+  if (!res.clubs.length) return "";
+  return '<details class="card fold"><summary><b>Club distances</b><span class="small muted">' + res.clubs.length + ' clubs</span>' + CHEV + '</summary><table><thead><tr><th>Club</th><th>Carry</th><th>Total</th><th>Shots</th></tr></thead><tbody>'
+    + res.clubs.map(c => '<tr><td>' + esc(c.club) + '</td><td>' + Math.round(c.carry) + '</td><td>' + (c.total == null ? "–" : Math.round(c.total)) + '</td><td>' + c.n + '</td></tr>').join("") + '</tbody></table></details>';
 }
-
-function insSG(d, res){
-  const sg = res.strokes_gained, x = S.ins;
-  const maxAbs = Math.max(2.5, ...sg.categories.map(c => Math.abs(c.sg || 0)));
-  const bars = sg.categories.map(c => {
-    const v = c.sg, w = v == null ? 0 : Math.min(50, Math.abs(v) / maxAbs * 50);
-    const fill = v == null ? "" : (v >= 0 ? '<i class="sg-fill pos" style="left:50%;width:' + w.toFixed(1) + '%"></i>' : '<i class="sg-fill neg" style="right:50%;width:' + w.toFixed(1) + '%"></i>');
-    const cls = v == null ? "" : v >= 0 ? "pos" : "neg";
-    return '<div class="sg-row"><span class="sg-lbl">' + esc(c.name) + '</span><div class="sg-track"><span class="sg-mid"></span>' + fill + '</div><span class="sg-num ' + cls + '">' + sgFmt(v) + '</span></div>';
-  }).join("");
-  return '<div class="card fhero">' + TOPO + '<div class="rowb"><span class="eyebrow">Strokes gained (est.)</span>' + exTag(d.mode, true) + '</div>'
-    + '<div class="sg-hero-top"><div class="sg-total num">' + sgFmt(sg.total) + '<small>shots/rd vs ' + x.target + ' handicap</small></div>'
-    + '<div class="seg dk" role="group" aria-label="Target handicap"><button data-a="instarget" data-v="15" class="' + (x.target === 15 ? "on" : "") + '">vs 15</button><button data-a="instarget" data-v="10" class="' + (x.target === 10 ? "on" : "") + '">vs 10</button></div></div>'
-    + '<div class="sg-bars">' + bars + '</div></div>';
-}
-
-function insOpportunities(d, res){
-  const raw = res.opportunities || {};
-  const opps = (Array.isArray(raw) ? raw : (raw.top && raw.top.length ? raw.top : raw.leaks || [])).filter(o => o.strokes > 0).slice(0, 3);
-  if (!opps.length) return "";
-  const vidForLeak = id => {
-    if (id === "fairways" || id === "penalties" || id === "driving") return VIDEO_BY_ID("vJK7pQB0B0U");
-    if (id === "gir" || id === "approach") return VIDEO_BY_ID("11xNKfS2cD0");
-    if (id === "putts" || id === "three_putts" || id === "putting") return VIDEO_BY_ID("KCw6cs6_iik");
-    return VIDEO_BY_ID("EgkcnZygGnY");
+function onCourseCard(){
+  if (preview) return "";
+  const rows = [];
+  const add = (label, course, taps, scores, date) => {
+    const holes = [...new Set([...(taps || []).filter(t => !t.undone).map(t => t.hole), ...Object.keys(scores || {}).map(Number)])].sort((a, b) => a - b);
+    if (!holes.length) return;
+    const c = D.courses[course] || D.courses[S.course], tp = toPar(scores || {}, c);
+    rows.push('<div class="rlog"><p><b>' + esc(label) + ' · ' + esc(c.short) + '</b><span class="small muted">' + (date ? " " + short(date) : "") + (tp.n ? " · " + fmtPar(tp.t) + " thru " + tp.n : "") + '</span></p><ul>'
+      + holes.map(h => { const t = [...(taps || [])].reverse().find(x => !x.undone && x.hole === h), s = (scores || {})[h], par = c.holes[h - 1].par;
+        const name = s == null ? "" : (s - par <= -2 ? "Eagle" : (PARS.find(p => p[1] === s - par) || ["Triple+"])[0]);
+        return '<li><b>H' + h + '</b> ' + [t ? t.tap : "", name ? name + " (" + s + ")" : ""].filter(Boolean).join(" · ") + '</li>'; }).join("") + '</ul></div>');
   };
-  return '<div class="sec-head"><h2>Top Leaks → Visual Fix</h2>' + exPill(d) + '</div>'
-    + opps.map(o => {
-        const v = vidForLeak(o.id);
-        return '<div class="leak-fix">'
-          + '<div class="lf-top"><div><b>' + esc(o.title || o.id) + '</b><div class="small muted">' + esc((typeof o.stat === 'string' ? o.stat : (focusCue(o) && focusCue(o)[1])) || v.cue) + '</div></div>'
-          + '<span class="lf-badge">' + MINUS + Math.abs(o.strokes).toFixed(1) + ' / rd</span></div>'
-          + '<button class="lf-video" data-a="watch" data-v="' + esc(v.id) + '">'
-          + '<div class="lf-thumb"><img src="' + ytThumb(v.id) + '" alt="' + esc(v.title) + '" loading="lazy"><i>' + PLAY_TRI + '</i></div>'
-          + '<div class="lf-info"><div class="lf-vtitle">' + esc(v.title) + '</div>'
-          + '<div class="lf-vmeta">' + esc(v.coach) + ' · ' + esc(v.dur) + (v.lefty ? ' · ★ Lefty' : '') + '</div>'
-          + '<div class="lf-cta">Watch &amp; fix in Train →</div></div></button></div>';
-      }).join("");
+  const R = S.round; add("Current round", R.course || S.course, R.taps, R.scores, null);
+  S.ins.tapArchive.slice(-3).reverse().forEach(a => add("Round", a.course, a.taps, a.scores, a.date));
+  return rows.length ? '<section class="card"><h3>On-course log</h3>' + rows.join("") + '</section>' : "";
+}
+function loggedRounds(){
+  if (preview || !S.ins.rounds.length) return "";
+  return '<details class="card fold"><summary><b>Logged rounds</b><span class="small muted">' + S.ins.rounds.length + '</span>' + CHEV + '</summary>'
+    + S.ins.rounds.slice().reverse().map(r => '<div class="logrow"><span><b>' + short(r.date) + '</b> · ' + esc((D.courses[r.course_id] || {}).short || "") + ' · ' + r.score + '</span><button class="btn line" data-a="delround" data-v="' + esc(r.id) + '">Delete</button></div>').join("") + '</details>';
+}
+function statsView(){
+  const d = data(), has = d.rounds.length || d.shots.length;
+  const btns = '<div class="two"><button class="btn" data-a="loground">+ Log Round</button><button class="btn line" data-a="goto" data-v="data">+ Mevo CSV / Shots</button></div>';
+  if (!has) return '<section class="card empty"><h3>Your real numbers start here</h3><p class="small muted">Log one 18Birdies round or import a Mevo session. Caddie compares you with a ' + GOAL() + ' handicap and names one thing to fix first.</p></section>' + btns + onCourseCard();
+  return leakCard(d, true) + btns + onCourseCard() + (d.rounds.length ? sgBars(d) : "") + leakList(d) + dispersionCard(d) + bagDetails(d) + loggedRounds();
 }
 
-function insMiss(d, res){
-  const m = res.miss_patterns, sc = m.scopes[S.ins.scope] || m.scopes.all;
-  const missRows = sc && sc.n ? '<div class="missbar"><i class="ml" style="width:' + sc.left_pct + '%"></i><i class="ms" style="width:' + sc.short_pct + '%"></i><i class="mr" style="width:' + sc.right_pct + '%"></i></div>'
-    + '<div class="missleg"><span><b>' + sc.left_pct + '%</b> Left (slice)</span><span><b>' + sc.short_pct + '%</b> Short</span><span><b>' + sc.right_pct + '%</b> Right (hook)</span></div>'
-    : '<div class="small muted" style="margin-top:8px">Log a round or tap holes in Round to map miss direction.</div>';
-  return '<div class="card"><div class="rowb"><h2>Fairway dispersion (lefty)</h2>' + exTag(d.mode, false) + '</div>' + fairwayDispPlot(d, res) + '</div>'
-    + '<div class="card"><div class="rowb"><h2>Miss direction</h2>' + seg("insscope", S.ins.scope, [["all","All"],["tee","Tee"],["app","Approach"]]) + '</div>' + missRows + '</div>';
+/* ---------- PROGRESS: Drills ---------- */
+const FILTERS = [["you","For you"],["driving","Driver"],["approach","Irons"],["short","Short game"],["putting","Putting"],["video","With clip"],["all","All"]];
+function areaOfDrill(d){
+  const k = CD.kindFor(d);
+  if (["read","lag","mirror"].includes(k)) return "putting";
+  if (k === "chip") return "short";
+  if (["driver","speed","face","gate","path","pathHook"].includes(k)) return "driving";
+  return "approach";
+}
+function forYou(){
+  const out = []; sessions().forEach(s => [s.drill1, s.drill2].forEach(id => { if (!out.includes(id)) out.push(id); }));
+  const t = computePrimaryLeak(data()).top; if (t) t.drills.forEach(id => { if (!out.includes(id)) out.push(id); });
+  return out;
+}
+function drillRows(){
+  const q = ui.q.trim().toLowerCase(); let list;
+  if (q) list = D.drills.filter(d => (d.drill_name + " " + d.fault_name).toLowerCase().includes(q));
+  else if (ui.filt === "you") list = forYou().map(drillById).filter(Boolean);
+  else if (ui.filt === "video") list = D.drills.filter(d => VIDEOS[d.id]);
+  else if (ui.filt === "all") list = D.drills;
+  else list = D.drills.filter(d => areaOfDrill(d) === ui.filt);
+  return list.length ? list.map(d => '<button class="drow" data-a="drill" data-v="' + d.id + '"><span class="gl">' + CD.glyph(CD.kindFor(d)) + '</span><span class="dn"><b>' + esc(clean(d.drill_name)) + '</b><span>' + esc(d.fault_name) + (VIDEOS[d.id] ? " · ▶ " + VIDEOS[d.id].dur : "") + '</span></span>' + CHEV + '</button>').join("") : '<p class="small muted pad16">No drills match.</p>';
+}
+function drillsView(){
+  return '<input id="dq" type="search" placeholder="Search drills or misses" aria-label="Search drills" value="' + esc(ui.q) + '">'
+    + '<div class="chips">' + FILTERS.map(([v, l]) => '<button data-a="filt" data-v="' + v + '" class="' + (ui.filt === v ? "on" : "") + '">' + l + (v === "all" ? " (" + D.drills.length + ")" : "") + '</button>').join("") + '</div>'
+    + '<section class="card list" id="drows">' + drillRows() + '</section>';
 }
 
-function insDist(d, res){
-  const dd = res.smart_distances, C = IB().constants, pm = -C.smart_distance.on_course_buffer_pct;
-  const mx = dd.clubs.length ? Math.max(...dd.clubs.map(c => c.carry)) : 250;
-  const lr = (l, r) => {
-    const net = (l || 0) - (r || 0);
-    if (Math.abs(net) < 1) return "Centered";
-    return Math.abs(net).toFixed(0) + " yd " + (net > 0 ? "Left (slice)" : "Right (hook)");
-  };
-  const body = dd.clubs.length ? dd.clubs.map(c => {
-    const open = S.ins.openClub === c.club;
-    return '<div class="club ' + (open ? "open" : "") + '"><button class="club-h" data-a="insclub" data-v="' + esc(c.club) + '" aria-expanded="' + open + '"><span class="cn">' + esc(c.club) + '</span><span class="cy"><b class="num">' + Math.round(c.carry) + '</b> yd <span class="chev">›</span></span></button>'
-      + '<div class="cbar"><i style="width:' + (c.carry / mx * 100).toFixed(1) + '%"></i></div>'
-      + (open ? '<div class="club-d"><div><span>Carry</span><b>' + Math.round(c.carry) + ' yd</b></div><div><span>Total</span><b>' + (c.total == null ? "–" : Math.round(c.total) + " yd") + '</b></div><div><span>Avg offline</span><b>' + lr(c.left_yd, c.right_yd) + '</b></div><div><span>Sample</span><b>' + c.n + ' shots</b></div></div>' : "") + '</div>';
-  }).join("") : '<div class="small muted" style="margin-top:10px">Add Mevo Gen 2 shots to build your carry bag.</div>';
-  return '<div class="card"><div class="rowb"><h2>Smart distances bag</h2>' + seg("insbuf", S.ins.buffer ? "on" : "off", [["off","Mat"],["on","Course " + pm + "%"]]) + '</div>' + body + '</div>';
+/* ---------- PROGRESS: Plan ---------- */
+const CHAPTERS = [["23 → 18","Stop the blow-ups",["Under 3 double bogeys or worse a round","1.5 penalty strokes a round or fewer","No more than one double chip every three rounds","Handicap 19.5 or lower and falling"]],
+  ["18 → 14","Short game",["Three-putt on 4% of holes or fewer","Up and down 37% of the time","Handicap 15.0 or lower and falling"]],
+  ["14 → 9","Precision",["Greens in regulation climbing","Stock yardages dialled on the Mevo","Handicap 9.9 or lower, then on to 9"]]];
+const chapterNow = () => { const i = D.player.handicap_index_start; return i > 18 ? 0 : i > 14 ? 1 : 2; };
+function weeksHit(){
+  const by = {}; Object.entries(S.v5.steps).forEach(([k, v]) => { const w = k.split("-s")[0]; by[w] = (by[w] || 0) + SLOTS.filter(x => v[x]).length; });
+  return Object.values(by).some(n => n >= 7);
 }
-
-function insightsView(){
-  if (!D.insights || !CI) return '<div class="card"><b>Stats data is loading.</b></div>';
-  const d = insData(), C = IB().constants, x = S.ins, buf = x.buffer ? C.smart_distance.on_course_buffer_pct : 0;
-  const topHero = '<section class="photo-hero bleed compact">'
-    + '<img class="ph-img" src="./images/chapter-putting.jpg" alt="Putting green at sunrise">'
-    + '<div class="ph-scrim"></div><div class="ph-body">'
-    + '<div class="ph-top"><span class="ph-eyebrow">Chapter 1 · Read the Story</span>' + exTag(d.mode, true) + '</div>'
-    + '<h2 class="ph-title sm">Where Every Stroke Goes</h2>'
-    + '<p class="ph-sub">Strokes gained, left-handed dispersion &amp; exact expert videos to plug your top leaks.</p>'
-    + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
-    + '<button class="btn sm" style="background:linear-gradient(135deg,#E6C574,#C89A3E);color:#0D2B1E" data-a="insopen" data-v="log:round">+ Log Round</button>'
-    + '<button class="btn sm" style="background:rgba(255,255,255,.14);color:#FFFDF8;border:1px solid rgba(255,255,255,.22)" data-a="insopen" data-v="log:mevo">+ Mevo Shots</button>'
-    + '</div></div></section>';
-
-  const nextHandoff = handoffCard(
-    "./images/chapter-clubhouse.jpg",
-    "Validate your progress",
-    "Test Your #1 Leak on Mevo",
-    "Turn insights into a verified Practice Index level-up in the Lab",
-    "tab", "lab"
-  );
-
-  if (d.mode === "mine" && !d.hasReal){
-    return topHero + '<div class="card empty-card"><span class="empty-ic">' + svgI("target") + '</span><h2>Your real numbers start here</h2>'
-      + '<p>Log one 18Birdies round or paste 5 Mevo Gen 2 shots to unlock live strokes gained, lefty dispersion ellipses, and club gapping.</p>'
-      + '<button class="btn line sm" data-a="inssrc" data-v="example">Preview with Example data</button></div>' + nextHandoff;
-  }
-  const res = CI.computeAll(d.rounds, d.taps, d.shots, x.target, buf, C);
-  const mine = (d.mode === "mine" && d.hasReal) ? '<div class="card list-card"><div class="rowb"><h2>Logged on this phone</h2></div>'
-    + x.rounds.slice().reverse().map(r => '<div class="logrow"><div><b>' + esc(r.date ? short(r.date) : "Round") + ' · ' + esc(SHORTCOURSE(r.course_id)) + '</b><div class="tiny muted">Score ' + r.score + ' · FIR ' + r.fir_hit + '/' + r.fir_total + ' · GIR ' + r.gir_hit + '/' + r.gir_total + ' · ' + r.putts + ' putts</div></div><button class="btn line sm" data-a="insdelround" data-v="' + esc(r.id) + '">Delete</button></div>').join("")
-    + (x.shots.length ? '<div class="logrow"><div><b>' + x.shots.length + ' Mevo shots</b><div class="tiny muted">Saved locally</div></div><button class="btn line sm" data-a="insclearshots">Clear</button></div>' : "")
-    + '</div>' : "";
-  return topHero + insSG(d, res) + insOpportunities(d, res) + insMiss(d, res) + insDist(d, res) + mine + nextHandoff;
-}
-
-/* ---------- LAB: Trophy Room, Winding Roadmap & Augusta Clubhouse Leaderboard ---------- */
-function labView(){
-  const lv = S.v5.labv;
-  return '<div class="seg full tvseg" role="group" aria-label="Lab sections">'
-    + [["lab","Challenges"],["road","Roadmap"],["board","Scoreboard"]].map(([v, l]) => '<button data-a="labv" data-v="' + v + '" class="' + (lv === v ? "on" : "") + '">' + l + '</button>').join("") + '</div>'
-    + (lv === "road" ? planView() : lv === "board" ? boardView() : labMain());
-}
-
-function labMain(){
-  const P = pdata(), mode = P.mode, att = mode === "mine" ? S.v5.attempts : D.practice.example_attempts, pi = PE().practiceIndex(att);
-  const hero = '<section class="photo-hero bleed compact">'
-    + '<img class="ph-img" src="./images/chapter-clubhouse.jpg" alt="Southern golf clubhouse overlooking the 18th green">'
-    + '<div class="ph-scrim"></div><div class="ph-body">'
-    + '<div class="ph-top"><span class="ph-eyebrow">Trophy Room · Practice Index</span>' + exTag(mode, true) + '</div>'
-    + '<div class="gauge-wrap">' + practiceGaugeSVG(pi.index, pi.goal)
-    + '<div class="gauge-sub">' + (pi.index == null ? "Score a challenge to set your index" : "Target pin at <b>" + pi.goal + ".0 handicap</b>") + '</div></div>'
-    + '</div></section>';
-
-  const lvls = '<div class="card list-card"><div class="rowb"><h2>Challenge ladder</h2>' + exTag(mode, false) + '</div>'
-    + PC().challenges.map(c => {
-        const st = PE().levelState(c, att[c.id] || []), pl = st.n ? PE().playsLike(c, st.avg5) : null;
-        return '<button class="lvrow" data-a="chal" data-v="' + c.id + '">'
-          + '<span class="lv-ic">' + catArtSVG(c.area, false) + '</span>'
-          + '<span class="lv-n"><b>' + esc(c.name) + '</b><span>'
-          + (st.n ? "PB " + st.pb + " · plays like " + (pl === 0 ? "scratch" : pl.toFixed(1)) : (c.src === "mevo" ? "Mevo-scored" : "Manual") + " · tap to start") + '</span></span>'
-          + '<span class="lpips">' + [1,2,3,4,5].map(i => '<i class="' + (st.n && i <= st.level ? "on" : "") + '"></i>').join("") + '</span><span class="lv-l">L' + st.level + '</span></button>';
-      }).join("") + '</div>';
-
-  const chapCards = '<div class="sec-head"><h2>Your 4 Chapters to 9.0</h2><button class="sec-act" data-a="labv" data-v="plan">Full Roadmap ›</button></div>'
-    + '<div class="chap-stack">'
-    + CHAPTERS.map(c => '<div class="chap-photo-card' + (c.num === 1 ? " cur" : "") + '"><img src="' + c.img + '" alt="" loading="lazy"><div class="cp-scrim"></div>'
-      + '<div class="cp-in"><div class="cp-row"><span class="cp-ch">' + c.label + (c.num === 1 ? " · ACTIVE NOW" : "") + '</span><span class="cp-hcp">' + c.range + '</span></div>'
-      + '<div class="cp-title">' + esc(c.title) + '</div><div class="cp-desc">' + esc(c.desc) + '</div></div></div>').join("")
-    + '</div>';
-
-  const c = course(), dn = dayNum(S.date);
-  const settings = drawer("pv", "sliders", "App settings & preview", "Day " + dn + " · " + esc(c.short),
-    '<div class="dstep"><button data-a="day" data-v="-1" ' + (S.date <= FIRST() ? "disabled" : "") + '>‹</button>'
-    + '<div class="d"><b>Day ' + dn + ' · ' + esc(short(S.date)) + '</b><span class="tiny muted">Week ' + curWeek() + '</span></div>'
-    + '<button data-a="day" data-v="1" ' + (S.date >= LAST() ? "disabled" : "") + '>›</button></div>'
-    + '<input type="range" min="1" max="' + dayNum(LAST()) + '" value="' + dn + '" data-a="dayslider" aria-label="Preview day" style="margin:12px 0">'
-    + '<div class="rowb" style="margin-bottom:12px"><span class="small muted">Home course</span>' + seg("course", S.course, [["beau_chene_magnolia","Magnolia"],["beau_chene_oak","Oak"]]) + '</div>'
-    + '<div class="grid2"><button class="btn line sm" data-a="reset">Reset Local Data</button></div>');
-
-  const nextHandoff = handoffCard(
-    "./images/hero-fairway.jpg",
-    "Back to today's plan",
-    "Continue Chapter 1 on Home",
-    "Review your trajectory, today's expert film & weekly ring",
-    "tab", "home"
-  );
-
-  return hero + lvls + chapCards + nextHandoff + settings;
-}
-
-/* ---------- Roadmap ---------- */
-const METRIC = {double_plus_per_round:"double-bogeys-or-worse per round", penalty_strokes_per_round:"penalty strokes per round", double_chips_per_3_rounds:"double chips per 3 rounds", handicap_index:"handicap index", handicap_trend_3m:"handicap index vs 3 months ago", three_putt_pct:"three-putt %", up_and_down_pct:"up-and-down %", gir_pct:"greens in regulation"};
-const SHORT_M = {double_plus_per_round:"Doubles or worse / round", penalty_strokes_per_round:"Penalty strokes / round", double_chips_per_round:"Double chips", double_chips_per_3_rounds:"Double chips", index:"Handicap index", handicap_index:"Handicap index", index_lower_than_3_months_ago:"Index below 3 months ago", handicap_trend_3m:"Index below 3 months ago"};
-const SYM = {"<":"<","<=":"≤",">=":"≥","==":""};
-const splitName = s => { const a = String(s || "").split(/\s*:\s*/); return a.length >= 2 ? [a[0], a[1][0].toUpperCase() + a[1].slice(1)] : [String(s || ""), ""]; };
-const crit = c => (METRIC[c.metric] || c.metric) + " " + (SYM[c.op] || c.op) + " " + c.value;
-const critVal = c => (c.metric === "handicap_trend_3m" || c.metric === "index_lower_than_3_months_ago") ? "Trending ↓" : (c.metric === "double_chips_per_3_rounds" || c.metric === "double_chips_per_round") ? "≤ 1 per 3 rds" : ((SYM[c.op] || "") + " " + c.value).trim();
-
 function planView(){
-  const wk = D.calendar.onboarding_weeks, w = wk[S.planWeek] || wk[0], pc = D.courses[S.planCourse];
-  const days = D.calendar.onboarding.filter(o => o.date >= w.start && o.date <= w.end);
-  const tgt = D.phase_targets, tee = "White", eq = S.eqDone || {};
-  const p1 = D.phases[0], [r1, f1] = splitName(p1.name), rest = D.phases.slice(1);
-  const n = Math.min(10, S.ins.rounds.length);
-  const eqDone = D.calendar.equipment_sessions.filter(e => eq[e.id]).length;
-
-  return '<div class="card fhero">' + TOPO + '<div class="rowb"><span class="eyebrow">23 → 9 Journey Map</span><span class="pill dk">2–3 yrs</span></div>'
-    + windingRoadSVG()
-    + '<div class="jsegs">' + D.phases.map((p, i) => { const [, f] = splitName(p.name); return '<div class="jseg ' + (i === 0 ? "cur" : "") + '"><i></i><b>Phase ' + p.id + '</b><span>' + esc(f) + '</span></div>'; }).join("") + '</div></div>'
-    + '<div class="card"><div class="rowb"><h2>Phase ' + p1.id + ' · ' + esc(f1) + '</h2><span class="pill gold">You&rsquo;re here</span></div>'
-    + '<div class="p1prog"><div class="rowb"><span class="small muted">' + esc(r1) + ' · exit check</span><b class="num small">' + n + '/10 rounds</b></div><div class="pbar"><i style="width:' + Math.max(4, n * 10) + '%"></i></div></div>'
-    + '<ul class="targets">' + p1.exit_all.map(c => '<li><span class="cb"></span><span class="t">' + esc(SHORT_M[c.metric] || crit(c)) + '</span><span class="tv">' + esc(critVal(c)) + '</span></li>').join("") + '</ul>'
-    + more("plan-next", "Phases 2 & 3 targets", rest.map(p => { const [r, f] = splitName(p.name); return '<div style="margin:6px 0 10px"><b class="small">Phase ' + p.id + ' · ' + esc(r) + ' · ' + esc(f) + '</b><ul class="small muted" style="margin:4px 0 0;padding-left:18px">' + p.exit_all.map(c => '<li>' + esc(crit(c)) + '</li>').join("") + '</ul></div>'; }).join("")
-      + '<div class="tiny muted">Targets: 3-putt % ' + tgt.three_putt_pct.join(" → ") + ' · Up & down % ' + tgt.up_and_down_pct.join(" → ") + ' · GIR % ' + tgt.gir_pct.join(" → ") + '</div>') + '</div>'
-    + '<div class="sec"><span class="sec-l">' + svgI("cal") + 'First 30 days</span></div>'
-    + '<div class="seg full tvseg">' + wk.map((x, i) => '<button class="' + (S.planWeek === i ? "on" : "") + '" data-a="pweek" data-v="' + i + '">' + esc(x.label.replace("Week ", "W")) + '</button>').join("") + '</div>'
-    + '<div class="card"><div class="rowb"><b>' + esc(w.label) + '</b><span class="tiny muted">' + short(w.start) + ' – ' + short(w.end) + '</span></div>'
-    + '<div class="small muted" style="margin-top:4px">' + esc(w.focus[0].toUpperCase() + w.focus.slice(1)) + '</div>'
-    + '<div class="daylist">' + days.map(o => '<button data-a="goday" data-v="' + o.date + '" class="' + (S.date === o.date ? "on" : "") + '"><span class="dd"><b>' + DOW[pd(o.date).getDay()] + '</b>' + pd(o.date).getDate() + '</span><span class="dx"><b>' + esc(sessionTitle(o)) + '</b><span>' + esc(o.text) + '</span></span><span class="du">' + esc(o.duration) + '</span></button>').join("") + '</div></div>'
-    + drawer("eqt", "target", "Equipment test", eqDone + "/" + D.calendar.equipment_sessions.length,
-       '<ul class="checklist">' + D.calendar.equipment_sessions.map(e => '<li class="' + (eq[e.id] ? "on" : "") + '"><button class="cbrow" data-a="eq" data-v="' + esc(e.id) + '" aria-pressed="' + !!eq[e.id] + '"><span class="cb">' + (eq[e.id] ? "✓" : "") + '</span><span><b>' + esc(e.id) + '</b> · ' + short(e.date) + ' · ' + esc(e.name) + '</span></button></li>').join("") + '</ul>')
-    + drawer("season", "cal", "Season milestones", D.calendar.milestones.length + " dates",
-       '<div class="tl">' + D.calendar.milestones.map(m => '<div class="it small"><b>' + short(m.date) + (pd(m.date).getFullYear() !== 2027 ? " " + pd(m.date).getFullYear() : "") + '</b> · ' + esc(m.what) + '</div>').join("") + '</div>')
-    + drawer("courses", "flag", "Home courses", esc(pc.short),
-       '<div class="seg full" style="margin-bottom:10px"><button data-a="pcourse" data-v="beau_chene_magnolia" class="' + (S.planCourse.includes("magnolia") ? "on" : "") + '">Magnolia</button><button data-a="pcourse" data-v="beau_chene_oak" class="' + (S.planCourse.includes("oak") ? "on" : "") + '">Oak</button></div>'
-     + '<table><tr><th>Tee</th><th>Yds</th><th>Rating</th><th>Slope</th></tr>' + pc.tees.map(t => '<tr class="' + (t.name === tee ? "me" : "") + '"><td>' + esc(t.name) + (t.name === tee ? " ★" : "") + '</td><td>' + t.yards + '</td><td>' + t.rating + '</td><td>' + t.slope + '</td></tr>').join("") + '</table>');
+  const now = chapterNow(), sn = season(), list = sessions(), len = curLen(), w = weekDone(), d = data();
+  const road = '<section class="card"><h3>23 → 9 Roadmap</h3><p class="small muted">Two to three years, three chapters</p><ol class="road">' + CHAPTERS.map((c, i) =>
+    '<li class="' + (i === now ? "cur" : "") + '"><p><b>' + c[0] + ' · ' + c[1] + '</b>' + (i === now ? '<span class="here">You are here</span>' : "") + '</p>' + (i === now ? '<ul>' + c[2].map(x => '<li>' + x + '</li>').join("") + '</ul>' : "") + '</li>').join("") + '</ol></section>';
+  const sched = '<section class="card"><div class="rowb"><h3>' + (sn.pre ? "Pre-season week" : "Week " + sn.week) + '</h3><span class="small"><b>' + w.steps + '/9</b> · goal ' + w.need + '</span></div><p class="small muted">Three sessions. Pick the length that fits the day.</p>' + lenPills()
+    + list.map(s => '<button class="row-link" data-a="session" data-v="' + s.slot + '"><span>Session ' + s.slot + ' · ' + esc(s.baseline ? "Baseline" : s.title) + '</span><b>' + doneCount(s.slot) + '/3</b>' + CHEV + '</button>').join("") + '</section>';
+  const att = preview ? {} : S.v5.attempts, pi = PE().practiceIndex(att);
+  const ladder = '<details class="card fold"><summary><b>Mevo challenge ladder</b><span class="small muted">' + PC().challenges.length + ' tests</span>' + CHEV + '</summary>'
+    + (pi.index != null ? '<p class="small">Practice Index: <b>' + pi.index.toFixed(1) + '</b> (plays like, from your logged attempts)</p>' : '<p class="small muted">Your Practice Index appears after your first real attempt.</p>')
+    + PC().challenges.map(c => { const st = PE().levelState(c, d.attempts[c.id] || []); return '<button class="row-link" data-a="challenge" data-v="' + c.id + '"><span>' + esc(c.name) + '</span><b>' + (st.n ? "L" + st.level + " · best " + st.pb : "Not started") + '</b>' + CHEV + '</button>'; }).join("") + '</details>';
+  const real = preview ? [] : S.ins.rounds, best = real.reduce((m, r) => Math.min(m, r.score || 999), 999);
+  const miles = [["70% week", !preview && weeksHit()], ["First level 2", !preview && PC().challenges.some(c => PE().levelState(c, S.v5.attempts[c.id] || []).level >= 2)], ["Break 90", best < 90], ["Break 85", best < 85], ["Single digit", false]];
+  const earned = miles.filter(m => m[1]).length;
+  return sched + road + ladder + '<section class="card"><div class="rowb"><h3>Milestones</h3><span class="small"><b>' + earned + ' earned</b></span></div><ul class="miles">' + miles.map(m => '<li class="' + (m[1] ? "on" : "") + '"><i aria-hidden="true">' + (m[1] ? "★" : "☆") + '</i>' + m[0] + '</li>').join("") + '</ul></section>';
 }
 
-/* ---------- Augusta Clubhouse Leaderboard (Sunday Scoreboard) ---------- */
-function weekOf(date){ const d = pd(date), off = (d.getDay() + 6) % 7, mon = addD(date, -off); return [mon, addD(mon, 6)]; }
-const SB_KEYS = ["Streak","Month-one number","Personal best","Next week's focus"];
-const sbLines = a => a.map((t, i) => '<div class="sbline"><span class="ck">✓</span><div><span class="k">' + SB_KEYS[i] + '</span>' + esc(t) + '</div></div>').join("");
-const cap = s => s[0].toUpperCase() + s.slice(1);
-function boardView(){
-  const d = insData(), date = S.date, [mon, sun] = weekOf(date);
-  const inWk = Object.keys(S.checkins).filter(k => k >= mon && k <= sun && ciDone(S.checkins[k])).sort();
-  const nextMon = addD(sun, 1), nw = D.calendar.onboarding_weeks.find(w => nextMon >= w.start && nextMon <= w.end);
-  const st = streak(date), wkLogs = S.drillLogs.filter(l => l.date >= mon && l.date <= sun), wkReps = wkLogs.reduce((a, l) => a + l.reps, 0);
-  const live = [st + " day" + (st === 1 ? "" : "s") + ".", "7-iron face-to-path spread: waiting on your Day 1 Mevo baseline.", "None logged yet — start a session to log your first PB.", nw ? cap(nw.focus) + "." : "Face control."];
-  const ex = ["7 days, your longest yet.", "7-iron face-to-path spread 4.8° → 3.9° (goal hit).", "7-iron smash 1.31.", cap(D.calendar.onboarding_weeks[1].focus) + "."];
-
-  const isEx = d.mode === "example";
-  const board = '<div class="card board-card">'
-    + '<div class="board-head">' + TOPO
-    + '<div class="rowb"><span class="eyebrow">Sunday Scoreboard · ' + (isEx ? "Week 1" : short(mon) + " – " + short(sun)) + '</span>' + exTag(d.mode, true) + '</div>'
-    + '<h2>Clubhouse Leaderboard</h2>'
-    + (isEx
-        ? '<div class="board-big"><b class="num">19%</b><span>tighter 7-iron face-to-path spread</span></div>'
-          + '<div class="tiles dk" style="margin-top:14px"><div><b>7</b><span>streak</span></div><div><b>3.9°</b><span>face-to-path</span></div><div><b>1.31</b><span>7i smash</span></div></div>'
-        : '<div class="board-big"><b class="num">' + wkLogs.length + '</b><span>drill session' + (wkLogs.length === 1 ? "" : "s") + ' logged this week</span></div>'
-          + '<div class="tiles dk" style="margin-top:14px"><div><b>' + st + '</b><span>streak</span></div><div><b>' + inWk.length + '<small>/7</small></b><span>check-ins</span></div><div><b>' + wkReps + '</b><span>reps</span></div></div>')
-    + '</div><div class="board-body">' + sbLines(isEx ? ex : live) + '</div></div>';
-
-  const summary = '<div class="card"><div class="rowb"><h2>Live week tally</h2><span class="pill line">' + short(mon) + ' – ' + short(sun) + '</span></div>'
-    + '<div class="tiles c4"><div><b>' + st + '</b><span>streak</span></div><div><b>' + inWk.length + '<small>/7</small></b><span>check-ins</span></div><div><b>' + wkLogs.length + '</b><span>drills</span></div><div><b>' + wkReps + '</b><span>reps</span></div></div></div>';
-
-  return board + summary;
+/* ---------- PROGRESS: Data ---------- */
+function mevoPreview(){
+  const rows = ui.mevoRows; if (!rows) return "";
+  const side = v => v == null ? "–" : Math.abs(v) < 0.05 ? "0" : (v > 0 ? "L " : "R ") + Math.abs(v).toFixed(0);
+  const f = v => v == null ? "–" : Math.round(v);
+  return '<div class="mprev" id="mprev"><p><b>' + rows.length + ' shots ready</b> · check left/right before saving</p>' + (ui.mevoNote ? '<p class="small warn">' + esc(ui.mevoNote) + '</p>' : "")
+    + '<div class="tscroll"><table><thead><tr><th>Club</th><th>Carry</th><th>Total</th><th>Off</th><th>Launch</th><th>Spin</th><th>Ball</th></tr></thead><tbody>'
+    + rows.slice(0, 8).map(s => '<tr><td>' + esc(s.club) + '</td><td>' + f(s.carry) + '</td><td>' + f(s.total) + '</td><td>' + side(s.lateral_ss) + '</td><td>' + (s.launch == null ? "–" : s.launch.toFixed(1)) + '</td><td>' + f(s.spin) + '</td><td>' + f(s.ball_speed) + '</td></tr>').join("") + '</tbody></table></div>'
+    + (rows.length > 8 ? '<p class="small muted">…and ' + (rows.length - 8) + ' more</p>' : "")
+    + '<button class="btn line full" data-a="flip">Swap left / right</button><div class="two"><button class="btn" data-a="mevosave">Save ' + rows.length + ' shots</button><button class="btn line" data-a="mevocancel">Cancel</button></div></div>';
+}
+function dataView(){
+  const sn = season();
+  return '<section class="card"><h3>Import Mevo CSV</h3><p class="small muted">The session export from FlightScope. You see the shots before anything is saved.</p><label class="btn file">Choose CSV file<input type="file" id="csvfile" accept=".csv,text/csv,text/plain"></label><p class="err" id="csverr" role="alert"></p>' + mevoPreview()
+    + '<details class="fold"><summary><b>+ Paste Mevo shots</b>' + CHEV + '</summary><p class="small muted">One per line: club, carry, total, then L or R yards. Example: 7i 141 148 L6</p><textarea id="paste" rows="4" aria-label="Paste shots" placeholder="7i 141 148 L6&#10;Dr 214 231 R12"></textarea><button class="btn full" data-a="paste">Preview pasted shots</button></details>'
+    + '<p class="small muted">' + S.ins.shots.length + ' shot' + (S.ins.shots.length === 1 ? "" : "s") + ' saved on this phone.</p></section>'
+    + '<section class="card"><h3>Backup</h3><p class="small muted">Everything lives on this phone only. Export now and then.</p><div class="two"><button class="btn" data-a="export">Export backup (JSON)</button><label class="btn line file">Import backup (JSON)<input type="file" id="jsonfile" accept=".json,application/json"></label></div></section>'
+    + '<section class="card"><h3>Season start date</h3><p class="small muted">' + (S.v5.start ? "Set to " + short(S.v5.start) : "Default: " + short(D.day_one)) + (sn.pre ? " · pre-season now" : " · week " + sn.week + " today") + '</p><input type="date" id="start" aria-label="Season start date" value="' + esc(S.v5.start || D.day_one) + '"><div class="two"><button class="btn line" data-a="start" data-v="today">Start today</button><button class="btn line" data-a="start" data-v="">Use ' + md(D.day_one) + '</button></div></section>'
+    + '<section class="card"><h3>Reset</h3><p class="small muted">Clears every round, shot and session on this phone.</p><button class="btn danger full" data-a="reset">Reset / clear data</button></section>'
+    + '<p class="small muted ver">Caddie v' + APP_VERSION + '</p>';
 }
 
-/* ---------- Log Forms & insAction ---------- */
-const fld = (id, label, ph, extra="") => `<label class="f"><span>${label}</span><input id="${id}" type="number" inputmode="numeric" min="0" placeholder="${ph||""}" ${extra}></label>`;
-function roundSheet(){
-  return `<div class="bar"><button data-a="close">‹ Back</button><b>Log 18Birdies round</b></div><div class="body">
-   <div class="card"><div class="small muted" style="margin-bottom:8px">Totals from the 18Birdies round summary. Takes about a minute. Saved on this phone only.</div>
-    <div class="grid2"><label class="f"><span>Course</span><select id="r-course"><option value="beau_chene_magnolia" ${S.course.includes("magnolia")?"selected":""}>Magnolia</option><option value="beau_chene_oak" ${S.course.includes("oak")?"selected":""}>Oak</option></select></label>
-      <label class="f"><span>Date</span><input id="r-date" type="date" value="${fd(new Date())}"></label></div>
-    <div class="grid2">${fld("r-score","Score","e.g. 96")}${fld("r-putts","Putts","e.g. 36")}</div>
-    <div class="grid2">${fld("r-fir","Fairways hit","e.g. 5")}${fld("r-firt","Fairways in play","14")}</div>
-    <div class="grid2">${fld("r-gir","Greens in regulation","e.g. 3")}${fld("r-girt","Greens","18")}</div>
-    <div class="grid2">${fld("r-ud","Up-and-downs made","e.g. 3")}${fld("r-udt","Up-and-down tries","e.g. 15")}</div>
-    <div class="grid2">${fld("r-3p","Three-putts","e.g. 3")}${fld("r-pen","Penalty strokes","e.g. 3")}</div>
-    ${fld("r-blow","Blow-up holes (double bogey or worse), optional","e.g. 3")}
-    <details style="margin-top:12px"><summary class="small" style="font-weight:700;color:var(--forest)">Optional: miss directions (sharpens Miss Patterns)</summary>
-      <div class="small muted" style="margin:6px 0">Left = slice side, Right = hook side. Directions must add up to no more than the fairways or greens you missed.</div>
-      <div class="grid2">${fld("r-fl","Fairways missed LEFT")}${fld("r-fr","Fairways missed RIGHT")}</div>
-      <div class="grid2">${fld("r-gl","Greens missed LEFT")}${fld("r-gr","Greens missed RIGHT")}</div>
-      <div class="grid2">${fld("r-gs","Greens missed SHORT")}${fld("r-gg","Greens missed LONG")}</div></details>
-    <div id="fe" class="err" role="alert"></div>
-    <button class="btn full" style="margin-top:12px" data-a="inssaveround">Save round</button></div></div>`;
+/* ---------- Round form ---------- */
+const fld = (id, label) => '<label class="f"><span>' + label + '</span><input id="' + id + '" type="number" inputmode="numeric" min="0"></label>';
+function roundForm(){
+  return sheetBar("Log 18Birdies round") + '<div class="sbody"><p class="small muted">Totals from the round summary. About a minute.</p><div class="two"><label class="f"><span>Course</span><select id="r-course"><option value="beau_chene_magnolia">Magnolia</option><option value="beau_chene_oak" ' + (S.course.includes("oak") ? "selected" : "") + '>Oak</option></select></label><label class="f"><span>Date</span><input id="r-date" type="date" value="' + S.date + '"></label></div>'
+    + '<div class="two">' + fld("r-score","Score") + fld("r-putts","Putts") + '</div><div class="two">' + fld("r-fir","Fairways hit") + fld("r-firt","Fairways played") + '</div><div class="two">' + fld("r-gir","Greens in reg.") + fld("r-ud","Up-and-downs made") + '</div><div class="two">' + fld("r-udt","Up-and-down tries") + fld("r-3p","Three-putts") + '</div><div class="two">' + fld("r-pen","Penalty strokes") + fld("r-blow","Doubles or worse") + '</div>'
+    + '<details class="fold"><summary><b>Miss directions (optional)</b>' + CHEV + '</summary><div class="two">' + fld("r-fl","Fairways LEFT") + fld("r-fr","Fairways RIGHT") + '</div><div class="two">' + fld("r-gl","Greens LEFT") + fld("r-gr","Greens RIGHT") + '</div><div class="two">' + fld("r-gs","Greens SHORT") + fld("r-gg","Greens LONG") + '</div></details>'
+    + '<p class="err" id="fe" role="alert"></p></div><div class="sfoot"><button class="btn full grow" data-a="saveround">Save round</button></div>';
 }
-function mevoSheet(){
-  const per = S.ins.shots.reduce((a,s)=>(a[s.club]=(a[s.club]||0)+1,a),{});
-  return `<div class="bar"><button data-a="close">‹ Back</button><b>Add Mevo shots</b></div><div class="body">
-   <div class="card"><h2>One shot</h2><div class="small muted" style="margin-bottom:8px">From your Mevo / FS Golf session. Offline is how far left or right of target (Left = slice side).</div>
-    <div class="grid2"><label class="f"><span>Club</span><select id="m-club">${CLUB_PICK.map(c=>`<option ${c===(S.ins.lastClub||"7i")?"selected":""}>${c}</option>`).join("")}</select></label>${fld("m-carry","Carry (yd)","e.g. 140")}</div>
-    <div class="grid2">${fld("m-total","Total (yd), optional","e.g. 146")}${fld("m-off","Offline (yd)","e.g. 8")}</div>
-    <label class="f"><span>Which side?</span><select id="m-side"><option value="">Unknown (skip dispersion)</option><option value="L">Left (slice side)</option><option value="R">Right (hook side)</option><option value="0">Straight</option></select></label>
-    <button class="btn full" style="margin-top:10px" data-a="inssaveshot">Add shot</button></div>
-   <div class="card"><h2>Paste several</h2><div class="small muted">One shot per line: club, carry, total (optional), then L or R plus yards. Examples: <b>7i 141 148 L6</b> · <b>Dr 214 231 R12</b> · <b>PW 104</b></div>
-    <textarea id="m-paste" rows="5" placeholder="7i 141 148 L6&#10;7i 138 144 R3&#10;PW 104" style="margin-top:8px"></textarea>
-    <button class="btn alt full" style="margin-top:8px" data-a="inspaste">Add pasted shots</button></div>
-   <div id="fe" class="err" role="alert"></div>
-   <div class="card"><h2>${S.ins.shots.length} shot${S.ins.shots.length===1?"":"s"} saved</h2><div class="small muted">${Object.keys(per).length ? Object.entries(per).map(([c,n])=>`${esc(c)} ×${n}`).join(" · ") : "None yet."}</div>
-     <div style="display:flex;gap:8px;margin-top:10px"><button class="btn line sm" data-a="insundoshot" ${S.ins.shots.length?"":"disabled"}>Undo last</button><button class="btn line sm" data-a="insclearshots" ${S.ins.shots.length?"":"disabled"}>Clear all</button></div></div></div>`;
+function saveRound(){
+  const g = id => { const v = $("#" + id).value; return v === "" ? null : Math.round(+v); };
+  const r = {id:"R" + Date.now(), date:$("#r-date").value || S.date, course_id:$("#r-course").value, holes:18, par:72, score:g("r-score"), putts:g("r-putts"),
+    fir_hit:g("r-fir"), fir_total:g("r-firt") ?? 14, gir_hit:g("r-gir"), gir_total:18, up_and_down_hit:g("r-ud"), up_and_down_total:g("r-udt"),
+    three_putts:g("r-3p"), penalties:g("r-pen"), blowups:g("r-blow"), fir_miss:{left:g("r-fl"), right:g("r-fr")}, gir_miss:{left:g("r-gl"), right:g("r-gr"), short:g("r-gs"), long:g("r-gg")}};
+  const need = [["score","score"],["putts","putts"],["fir_hit","fairways hit"],["gir_hit","greens in reg."],["up_and_down_hit","up-and-downs"],["up_and_down_total","up-and-down tries"],["three_putts","three-putts"],["penalties","penalties"]].filter(x => r[x[0]] == null);
+  const fail = m => { $("#fe").textContent = m; toast("Check the note above Save"); };
+  if (need.length) return fail("Fill in: " + need.map(x => x[1]).join(", "));
+  const bad = CI.validateRound(r); if (bad.length) return fail(bad[0]);
+  S.ins.rounds.push(r); closeAll(); S.tab = "progress"; S.sub = "stats"; toast("Round saved"); save(); render();
 }
-function parseShotLine(line){
-  const t = line.trim().replace(/[,;]+/g, " ").split(/\s+/).filter(Boolean); if (t.length < 2) return {err:`"${line.trim()}" needs a club and a carry`};
-  const club = CI.normClub(t[0]); if (!club) return {err:`unknown club "${t[0]}"`};
-  const nums = []; let side = null, off = null, m;
-  for (let i = 1; i < t.length; i++){ const x = t[i];
-    if ((m = x.match(/^([LRlr])(\d+(?:\.\d+)?)$/))){ side = m[1].toUpperCase(); off = +m[2]; }
-    else if (/^[LRlr]$/.test(x) && t[i+1] && /^\d+(\.\d+)?$/.test(t[i+1])){ side = x.toUpperCase(); off = +t[++i]; }
-    else if (/^\d+(\.\d+)?$/.test(x)) nums.push(+x);
-    else return {err:`couldn't read "${x}" in "${line.trim()}"`}; }
-  if (!nums.length) return {err:`no carry in "${line.trim()}"`};
-  const carry = nums[0], total = nums[1] || null;
-  if (carry < 20 || carry > 380 || (total && (total < carry - 5 || total > 450))) return {err:`carry/total looks off in "${line.trim()}"`};
-  return {shot:{club, carry, total, lateral_ss: side ? (side === "L" ? off : -off) : null}};
-}
-const intOf = id => { const v = $("#"+id)?.value; return v === "" || v == null ? null : Math.round(+v); };
-function insFail(msg){ const e = $("#fe"); if (e) e.textContent = msg; toast(msg.length > 60 ? "Check the highlighted note" : msg); return false; }
-function insAction(a, v, el){
-  const x = S.ins;
-  switch (a){
-    case "inssrc": x.src = v; return true;
-    case "instarget": x.target = +v; return true;
-    case "insbuf": x.buffer = v === "on"; return true;
-    case "insscope": x.scope = v; return true;
-    case "insclub": x.openClub = x.openClub === v ? null : v; return true;
-    case "insdisp": { const dd = insData(), cur = dispClubs(Object.keys(CI.dispersion(dd.shots, IB().constants))).slice(); const i = cur.indexOf(v);
-      if (i >= 0){ if (cur.length > 1) cur.splice(i, 1); } else { cur.push(v); if (cur.length > 2) cur.shift(); }
-      x.disp = cur; return true; }
-    case "insdrill": S.tab = "train"; S.v5.tv = "drills"; S.drillF = "all"; S.drillQ = ""; S.sheet = v; S.sheetBack = null; S.ctx = null; S.sheetReps = undefined; history.replaceState(null, "", "#/train"); window.scrollTo(0, 0); return true;
-    case "insopen": if (S.sheet && !String(S.sheet).startsWith("log:")) S.sheetBack = S.sheet; S.sheet = v; setTimeout(() => { $("#sheet").scrollTop = 0; }, 0); return true;
-    case "insdelround": if (!confirm("Delete this logged round?")) return false; x.rounds = x.rounds.filter(r => r.id !== v); return true;
-    case "insclearshots": if (!confirm("Clear all logged Mevo shots on this phone?")) return false; x.shots = []; return true;
-    case "insundoshot": x.shots.pop(); return true;
-    case "inssaveshot": {
-      const club = $("#m-club").value, carry = intOf("m-carry"), total = intOf("m-total"), offv = intOf("m-off"), side = $("#m-side").value;
-      if (!carry || carry < 20 || carry > 380) return insFail("Enter a carry between 20 and 380 yd");
-      if (total && total < carry - 5) return insFail("Total can't be shorter than carry");
-      if ((side === "L" || side === "R") && offv == null) return insFail("Add the offline yards, or set Side to Unknown");
-      x.lastClub = club; x.shots.push({club, carry, total: total || null, lateral_ss: side === "L" ? offv : side === "R" ? -offv : side === "0" ? 0 : null, ts: Date.now()});
-      toast(`Added ${club} · ${carry} yd`); return true; }
-    case "inspaste": {
-      const lines = ($("#m-paste").value || "").split(/\n+/).filter(l => l.trim()); if (!lines.length) return insFail("Paste at least one shot");
-      const ok = []; for (const l of lines){ const p = parseShotLine(l); if (p.err) return insFail(p.err); ok.push(p.shot); }
-      ok.forEach(s => x.shots.push(Object.assign(s, {ts: Date.now()}))); toast(`Added ${ok.length} shot${ok.length>1?"s":""}`); return true; }
-    case "inssaveround": {
-      const g = intOf, r = {id:"R" + Date.now(), date:$("#r-date").value || fd(new Date()), course_id:$("#r-course").value, holes:18, par:72, score:g("r-score"), putts:g("r-putts"),
-        fir_hit:g("r-fir"), fir_total:g("r-firt") ?? 14, gir_hit:g("r-gir"), gir_total:g("r-girt") ?? 18, up_and_down_hit:g("r-ud"), up_and_down_total:g("r-udt"),
-        three_putts:g("r-3p"), penalties:g("r-pen"), blowups:g("r-blow"),
-        fir_miss:{left:g("r-fl"), right:g("r-fr")}, gir_miss:{left:g("r-gl"), right:g("r-gr"), short:g("r-gs"), long:g("r-gg")}};
-      const need = [["score","score"],["putts","putts"],["fir_hit","fairways hit"],["gir_hit","greens hit"],["up_and_down_hit","up-and-downs made"],["up_and_down_total","up-and-down tries"],["three_putts","three-putts"],["penalties","penalty strokes"]].filter(([k]) => r[k] == null);
-      if (need.length) return insFail("Fill in: " + need.map(n => n[1]).join(", "));
-      const bad = CI.validateRound(r); if (bad.length) return insFail(bad[0]);
-      x.rounds.push(r); x.src = null; S.sheet = null; S.sheetBack = null; S.tab = "insights"; history.replaceState(null, "", "#/insights"); toast("Round saved. Insights updated."); return true; }
+
+/* ---------- Mevo CSV (mirrors caddie/mevo.py header aliases) ---------- */
+const ALIASES = {
+  timestamp:["date/time","datetime","timestamp","time stamp","shot time","date time"],
+  club:["club","club name","club type"],
+  club_speed:["club speed","club (mph)","club speed (mph)","clubhead speed"],
+  ball_speed:["ball speed","ball (mph)","ball speed (mph)","ball"],
+  carry:["carry","carry distance","carry (yds)","carry (yards)","carry (yd)"],
+  total:["total","total distance","total (yds)","total (yd)"],
+  launch:["launch v","launch angle","vla","vertical launch","launch angle v","launch v (deg)"],
+  spin:["spin","spin rate","spin (rpm)","total spin"],
+  lateral:["lateral","lateral landing","side","side distance","lateral (yds)","offline","carry lateral"]
+};
+function csvRows(text){
+  const first = text.split(/\r?\n/).slice(0, 15).join("\n");
+  const delim = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ";" : (first.match(/\t/g) || []).length > (first.match(/,/g) || []).length ? "\t" : ",";
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++){ const ch = text[i];
+    if (q){ if (ch === '"'){ if (text[i + 1] === '"'){ cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === delim){ row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r"){ if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
   }
-  return false;
+  if (cell !== "" || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+function mapHeader(cells){
+  const map = {}, norm = cells.map(h => h.replace(/\ufeff/g, "").trim().toLowerCase().replace(/\s+/g, " "));
+  for (const pass of [0, 1]) norm.forEach((h, i) => {
+    const key = pass ? h.replace(/\s*\(.*?\)\s*/g, "").trim() : h;
+    for (const k of Object.keys(ALIASES)) if (map[k] == null && !Object.values(map).includes(i) && ALIASES[k].includes(key)){ map[k] = i; break; }
+  });
+  return map;
+}
+/* "4.2 L", "L 4.2" or signed. Returned as raw: right = positive. */
+function dirNum(v){
+  const s = String(v ?? "").trim().replace(/,/g, "");
+  let m = s.match(/^([+-]?\d+(?:\.\d+)?)\s*([LRlr])?$/), val, side;
+  if (m){ val = +m[1]; side = m[2]; }
+  else { m = s.match(/^([LRlr])\s*([+-]?\d+(?:\.\d+)?)$/); if (!m) return null; val = +m[2]; side = m[1]; }
+  if (side) val = Math.abs(val) * (side.toUpperCase() === "R" ? 1 : -1);
+  return val;
+}
+const clubOf = c => { const k = String(c || "").trim(); if (!k) return null; const n = CI.normClub(k); if (n) return n;
+  const m = k.match(/^(\d\d)\s*(deg|°)?/i); if (m) return +m[1] <= 52 ? "GW" : +m[1] <= 56 ? "SW" : "LW"; return /^putter$/i.test(k) ? null : k.slice(0, 12); };
+function parseMevoCSV(text){
+  const rows = csvRows(text);
+  let hi = -1, map = null;
+  rows.slice(0, 15).forEach((r, i) => { const m = mapHeader(r); if (m.carry != null && m.club != null && (hi < 0 || Object.keys(m).length > Object.keys(map).length)){ hi = i; map = m; } });
+  if (hi < 0) return {error:"I couldn’t find Club and Carry columns in that file."};
+  const shots = []; let signed = false;
+  for (const r of rows.slice(hi + 1)){
+    if (!r.some(c => c.trim()) || /^(average|avg|mean|std|median|min|max|total|consistency)/i.test((r[0] || "").trim())) continue;
+    const cell = k => map[k] == null ? null : r[map[k]];
+    const num = k => { const v = dirNum(cell(k)); return v == null ? null : v; };
+    const carry = num("carry"), club = clubOf(cell("club"));
+    if (!club || carry == null || carry <= 0 || carry > 420) continue;
+    const lat = num("lateral");
+    if (lat != null && !/[lr]/i.test(cell("lateral"))) signed = true;
+    shots.push({club, carry, total:num("total"), lateral_ss: lat == null ? null : (lat === 0 ? 0 : -lat), launch:num("launch"), spin:num("spin"), ball_speed:num("ball_speed"), when:(cell("timestamp") || "").trim() || null});
+  }
+  if (!shots.length) return {error:"No shots with a club and carry were found."};
+  const bs = shots.map(s => s.ball_speed).filter(Boolean).sort((a, b) => a - b), cs = shots.map(s => s.carry).sort((a, b) => a - b);
+  const metric = bs.length && bs[bs.length >> 1] < 75 && cs[cs.length >> 1] < 140;
+  return {shots, note: (metric ? "These numbers look metric. Set FS Golf to yards and mph, then export again. " : "") + (signed ? "Your file uses signed offline numbers; I read positive as right." : "")};
+}
+function parsePaste(text){
+  const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean), shots = [];
+  if (!lines.length) return {error:"Paste at least one shot."};
+  for (const line of lines){
+    const t = line.replace(/[,;]+/g, " ").split(/\s+/).filter(Boolean), club = CI.normClub(t[0]);
+    if (!club || t.length < 2) return {error:'Couldn’t read "' + line + '"'};
+    const nums = []; let lat = null, m;
+    for (let i = 1; i < t.length; i++){ const x = t[i];
+      if ((m = x.match(/^([LRlr])(\d+(?:\.\d+)?)$/))) lat = (m[1].toUpperCase() === "L" ? 1 : -1) * +m[2];
+      else if (/^[LRlr]$/.test(x) && /^\d+(\.\d+)?$/.test(t[i + 1] || "")) lat = (x.toUpperCase() === "L" ? 1 : -1) * +t[++i];
+      else if (/^\d+(\.\d+)?$/.test(x)) nums.push(+x);
+      else return {error:'Couldn’t read "' + line + '"'};
+    }
+    if (!nums.length || nums[0] < 20 || nums[0] > 380) return {error:'Carry looks off in "' + line + '"'};
+    shots.push({club, carry:nums[0], total:nums[1] || null, lateral_ss:lat, launch:null, spin:null, ball_speed:null, when:null});
+  }
+  return {shots, note:""};
+}
+const shotKey = s => [s.when, s.club, s.carry, s.lateral_ss].join("|");
+function saveMevo(){
+  const seen = new Set(S.ins.shots.filter(s => s.when).map(shotKey));
+  const fresh = ui.mevoRows.filter(s => !s.when || !seen.has(shotKey(s)));
+  fresh.forEach(s => S.ins.shots.push(Object.assign({}, s, {ts:Date.now(), date:S.date})));
+  const dup = ui.mevoRows.length - fresh.length;
+  ui.mevoRows = null; toast("Saved " + fresh.length + " shots" + (dup ? " · " + dup + " already there" : ""));
 }
 
-/* ---------- Render & Sheet Lifecycle ---------- */
-const demo = {cur:null};
+/* ---------- Backup ---------- */
+function exportBackup(){
+  const blob = new Blob([JSON.stringify({app:"caddie", version:APP_VERSION, exported_at:new Date().toISOString(), state:S}, null, 2)], {type:"application/json"});
+  const name = "caddie-backup-" + S.date + ".json";
+  const file = window.File ? new File([blob], name, {type:"application/json"}) : null;
+  if (file && /iPhone|iPad/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file]}).catch(() => {}); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Backup exported");
+}
+function importBackup(text){
+  let j; try { j = JSON.parse(text); } catch(e){ return toast("That file isn’t valid JSON"); }
+  if (!j || j.app !== "caddie" || !j.state || !j.state.ins || !Array.isArray(j.state.ins.rounds) || !Array.isArray(j.state.ins.shots)) return toast("That isn’t a Caddie backup");
+  if (!confirm("Replace everything on this phone with this backup?")) return;
+  S = hydrate(j.state); S.date = fd(new Date()); S.tab = "progress"; S.sub = "data"; save(); render(); toast("Backup restored");
+}
+
+/* ---------- Render ---------- */
+function header(){
+  const sn = season(), R = S.tab === "round";
+  const sub = short(S.date) + (sn.pre ? " · Pre-season · Starts " + md(sn.start) : " · Week " + sn.week + " · 23 → 9");
+  $("#top").className = "top" + (R ? " pine" : "");
+  $("#top").innerHTML = '<div class="brand"><img src="./icons/apple-touch-icon.png" alt="" width="30" height="30"><div><h1>Caddie</h1><p>' + esc(sub) + '</p></div></div>'
+    + '<button class="pv' + (preview ? " on" : "") + '" data-a="preview" aria-pressed="' + preview + '">Preview</button>';
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", R ? "#0D2B1E" : "#F6F3EC");
+}
+function viewHTML(){
+  const banner = preview ? '<div class="pvbar"><span>Example preview — read-only sample data</span><button data-a="preview">Exit preview</button></div>' : "";
+  if (S.tab === "today") return banner + todayView();
+  if (S.tab === "round") return banner + roundView();
+  const body = S.sub === "stats" ? statsView() : S.sub === "drills" ? drillsView() : S.sub === "plan" ? planView() : dataView();
+  return banner + '<div class="segs" role="tablist">' + SUBS.map(([v, l]) => '<button role="tab" aria-selected="' + (S.sub === v) + '" data-a="sub" data-v="' + v + '" class="' + (S.sub === v ? "on" : "") + '">' + l + '</button>').join("") + '</div>' + body;
+}
 function sheetHTML(){
-  const sv = String(S.sheet);
-  return sv === "nav" ? navSheet() : sv.startsWith("video:") ? videoSheet(sv.slice(6)) : sv === "log:round" ? roundSheet() : sv === "log:mevo" ? mevoSheet() : sv.startsWith("session:") ? sessionSheet(sv.slice(8)) : sv.startsWith("chal:") ? challengeSheet(sv.slice(5)) : drillSheet(sv);
+  const [k, v] = String(ui.sheet).split(":");
+  return k === "session" ? sessionSheet(+v) : k === "drill" ? drillSheet(v) : k === "chal" ? challengeSheet(v) : k === "roundform" ? roundForm() : "";
 }
-function render(keepScroll){
-  const y = window.scrollY;
-  topBar(); spineBar(); tabBar();
-  const v = $("#view");
-  const views = {home:homeView, train:trainView, cues:cuesView, insights:insightsView, lab:labView};
-  v.innerHTML = (views[S.tab] || homeView)();
-  if (S.focusQ){ const q = $("#dq"); if (q){ q.focus(); q.setSelectionRange(q.value.length, q.value.length); } S.focusQ = false; }
-  const sh = $("#sheet");
+function render(keepSheetScroll){
+  header();
+  $("#view").innerHTML = viewHTML();
+  $("#tabs").innerHTML = TABS.map(([id, l, p]) => '<button data-a="tab" data-v="' + id + '" class="' + (S.tab === id ? "on" : "") + '"' + (S.tab === id ? ' aria-current="page"' : "") + '>' + icon(p) + '<span>' + l + '</span></button>').join("");
+  const sh = $("#sheet"), y = keepSheetScroll ? (sh.querySelector(".sbody") || {}).scrollTop : 0;
   if (demo.cur){ demo.cur.stop(); demo.cur = null; }
-  if (S.sheet){
-    sh.innerHTML = sheetHTML(); sh.hidden = false; document.body.style.overflow = "hidden";
-    const dEl = $("#demo"); if (dEl && CD) demo.cur = CD.attach(dEl);
-  } else {
-    sh.hidden = true; sh.innerHTML = ""; document.body.style.overflow = "";
-  }
-  if (keepScroll) window.scrollTo(0, y);
-  if (flashTap){ const b = document.querySelector('[data-a="hole"][data-v="' + flashTap + '"]'); if (b){ b.style.transform = "scale(.96)"; setTimeout(() => b.style.transform = "", 140); } flashTap = null; }
+  const open = !!ui.sheet;
+  sh.hidden = !open; $("#app").inert = open; document.body.classList.toggle("locked", open);
+  sh.innerHTML = open ? sheetHTML() : "";
+  if (open){ const b = sh.querySelector(".sbody"); if (b) b.scrollTop = y || 0; const dm = sh.querySelector("#demo"); if (dm) demo.cur = CD.attach(dm); }
 }
-function setTab(t){ S.tab = t; S.sheet = null; S.sheetBack = null; S.ctx = null; save(); render(); window.scrollTo(0, 0); history.replaceState(null, "", "#/" + t); }
-function curSession(){ const k = S.ctx && S.ctx.session; return k ? findSession(pdata().plan, k) : null; }
-function markStep(kind, on){ const s = curSession(); if (!s) return; const k = skey(s); S.v5.steps[k] = S.v5.steps[k] || {}; S.v5.steps[k][kind] = on == null ? !S.v5.steps[k][kind] : !!on; }
+function openSheet(v){ if (ui.sheet) ui.stack.push(ui.sheet); ui.sheet = v; render(); }
+function closeSheet(){ ui.sheet = ui.stack.pop() || null; if (!ui.sheet) ui.ctx = null; render(); }
+function closeAll(){ ui.sheet = null; ui.stack = []; ui.ctx = null; }
+function go(tab, sub){ closeAll(); S.tab = tab; if (sub) S.sub = sub; if (tab === "round") ui.hole = null; save(); history.replaceState(null, "", "#/" + tab + (tab === "progress" ? "/" + S.sub : "")); render(); window.scrollTo(0, 0); }
 
-function v5Action(a, v){
-  const X = S.v5, sid = String(S.sheet || "").startsWith("chal:") ? String(S.sheet).slice(5) : null;
-  switch(a){
-    case "hidestart": X.hideStart = true; return "keep";
-    case "showstart": X.hideStart = false; S.tab = "home"; return "top";
-    case "session": S.sheet = "session:" + v; S.sheetBack = null; S.ctx = {session: v}; return "top";
-    case "stepdone": markStep(v); return "keep";
-    case "sdrill": S.sheetBack = S.sheet; S.sheet = v; S.sheetReps = undefined; return "top";
-    case "schal": S.sheetBack = S.sheet; S.sheet = "chal:" + v; return "top";
-    case "snext": {
-      const s = curSession(); if (!s) return "keep";
-      if (v === "warmup"){ markStep("warmup", true); return "keep"; }
-      S.sheetBack = S.sheet;
-      S.sheet = v === "technique" ? s.steps[1].drill : "chal:" + s.steps[2].challenge;
-      return "top";
-    }
-    case "chal": S.sheet = "chal:" + v; S.sheetBack = null; S.ctx = null; return "top";
-    case "chsrc": if (sid) X.src[sid] = v; return "keep";
-    case "chprev": if (sid) X.preview[sid] = !X.preview[sid]; return "keep";
-    case "chsc": { if (!sid) return "keep"; const ch = PE().CH(sid); X.chalScore[sid] = Math.max(0, Math.min(ch.max, (X.chalScore[sid] || 0) + +v)); return "keep"; }
-    case "chsave": {
-      if (!sid) return "keep";
-      const ch = PE().CH(sid), at = X.attempts[sid] = X.attempts[sid] || [], bef = PE().levelState(ch, at);
-      const src = ch.src === "mevo" ? (X.src[sid] || "mevo") : "manual";
-      const sc = src === "mevo" ? PE().scoreMevo(ch, chalShots(ch), bef.level).score : (X.chalScore[sid] || 0);
-      at.push({date:S.date, score:sc, level:bef.level, src});
-      const aft = PE().levelState(ch, at);
-      markStep("challenge", true);
-      toast(aft.level > bef.level ? "Level up! Now L" + aft.level : sc >= bef.target ? "Pass! " + aft.passes + "/" + aft.need + " to L" + Math.min(5, aft.level + 1) : "Saved " + sc + "/" + ch.max);
-      if (S.sheetBack){ S.sheet = S.sheetBack; S.sheetBack = null; return "top"; }
-      return "keep";
-    }
-    case "tv": X.tv = v; return "top";
-    case "pwk": X.view = Math.min(4, Math.max(1, (X.view || curWeek()) + +v)); return "keep";
-    case "spw": X.spw = +v; return "keep";
-    case "smin": X.min = +v; return "keep";
-    case "rebuild": X.start = S.date; X.view = null; toast("New 4-week plan from " + short(S.date)); return "top";
-    case "labv": X.labv = v; return "top";
-  }
-  return null;
+/* ---------- Round actions ---------- */
+function ensureRound(){ if (!S.round.course) S.round.course = S.course; if (!S.round.started) S.round.started = S.date; }
+function recordTee(v){
+  ensureRound(); const h = roundHole(), prev = tapOn(h);
+  if (prev) prev.undone = true;
+  const t = {hole:h, tap:v, date:S.date}; S.round.taps.push(t); S.round.hole = h; ui.hole = h;
+  S.round.history.push({k:"tee", hole:h, i:S.round.taps.length - 1, prev: prev ? S.round.taps.indexOf(prev) : null});
+  toast("Hole " + h + ": " + v);
+}
+function recordScore(n, advance){
+  ensureRound(); const h = roundHole();
+  S.round.history.push({k:"score", hole:h, prev: S.round.scores[h] ?? null});
+  S.round.scores[h] = n;
+  const t = tapOn(h);
+  if (advance && h < 18){ S.round.hole = h + 1; ui.hole = h + 1; toast("Hole " + h + " saved: " + (t ? t.tap + " · " : "") + n + " strokes"); }
+  else { S.round.hole = h; ui.hole = h; toast("Hole " + h + ": " + n + " strokes"); }
+}
+function undo(){
+  const a = S.round.history.pop(); if (!a) return toast("Nothing to undo");
+  if (a.k === "tee"){ S.round.taps[a.i].undone = true; if (a.prev != null) S.round.taps[a.prev].undone = false; }
+  else if (a.prev == null) delete S.round.scores[a.hole]; else S.round.scores[a.hole] = a.prev;
+  S.round.hole = a.hole; ui.hole = a.hole; toast("Undid hole " + a.hole);
+}
+function finishRound(){
+  const taps = S.round.taps.filter(t => !t.undone), n = Object.keys(S.round.scores).length;
+  if (!taps.length && !n) return toast("Nothing logged yet");
+  if (!confirm("Finish this round and start a new one?")) return;
+  S.rounds++; S.ins.tapArchive.push({rid:"T" + Date.now(), course:S.round.course || S.course, date:S.round.started || S.date, taps, scores:S.round.scores});
+  S.round = newRound(S.course); ui.hole = null; toast("Round saved");
 }
 
-/* ---------- Actions ---------- */
-/* ---------- actions ---------- */
-function holeTap(tap){
-  const R = S.round;
-  if (!R.course){ R.course = S.course; }
-  if (tap==="Quiet"){ R.quiet = !R.quiet; toast(R.quiet?"Quiet on: no more cues this round":"Quiet off"); return; }
-  if (tap==="Undo"){ const t=[...R.taps].reverse().find(t=>!t.undone); if(!t) return toast("Nothing to undo"); t.undone=true; R.hole=t.hole; toast(`Undid hole ${t.hole}`); return; }
-  const hole = R.hole; if (hole>18) return toast("Round complete. Start a new round.");
-  R.taps.push({hole, tap, date:S.date}); R.hole = hole+1;
-  const act = R.taps.filter(t=>!t.undone), a = act[act.length-1], b = act[act.length-2], cfg=D.cues;
-  if (b && a.tap===b.tap && ["Left","Right","Short"].includes(a.tap) && !R.quiet && R.cues<cfg.max_per_round && hole-R.lastCueHole>cfg.silent_holes_after_cue){
-    R.shadow.push(`Hole ${hole}: two ${a.tap}${a.tap==="Left"?" (slice side)":a.tap==="Right"?" (hook side)":""} in a row. Would consider a cue if it's your known side and a matching feel exists. Silent in shadow mode.`);
-    R.cues++; R.lastCueHole = hole;
-  } else if (a.tap==="Blow-up"){
-    R.shadow.push(`Hole ${hole}: Blow-up. After your first tap on the next hole I'd say one human line, no swing thought. Swing cues off for ${cfg.swing_cue_off_holes_after_blowup} holes. Silent in shadow mode.`);
-  }
-  // flow stretch
-  let run=[]; const runs=[]; for (const t of act){ if(t.tap==="Good") run.push(t.hole); else { if(run.length>=D.flow.min_good_in_a_row) runs.push([run[0],run[run.length-1]]); run=[]; } }
-  if (run.length>=D.flow.min_good_in_a_row) runs.push([run[0],run[run.length-1]]);
-  const r = runs[runs.length-1];
-  if (r){ const c=D.courses[R.course].short; if(!R.rid) R.rid=Date.now();
-    const e = S.flow.find(f=>f.rid===R.rid && f.from===r[0]); if (e) e.to=r[1]; else { S.flow.push({rid:R.rid,course:c,from:r[0],to:r[1],date:S.date}); toast(`Flow stretch saved: holes ${r[0]}–${r[1]}`); } }
-}
-
+/* ---------- Events ---------- */
+const WRITES = new Set(["tee","score","nudge","undo","quiet","finish","mark","check","logdrill","chsave","chsrc","num","saveround","mevosave","paste","flip","export","delround","reset","start","loground"]);
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-a]"); if (!el || el.disabled) return;
-  const a = el.dataset.a, v = el.dataset.v;
-  if (a.startsWith("ins")){ if (insAction(a, v, el) === false) return; save(); render(a !== "insdrill" && a !== "insopen"); return; }
-  const r5 = v5Action(a, v); if (r5){ save(); render(r5 === "keep"); return; }
-  switch(a){
-    case "tab": return setTab(v);
-    case "opennav": S.sheet = "nav"; S.sheetBack = null; break;
-    case "navjump": S.sheet = null; S.sheetBack = null; setTab(v); return;
-    case "trainfilm": S.tab = "train"; S.v5.tv = "plan"; S.sheetBack = null; S.sheet = "video:" + v; S.ctx = null; history.replaceState(null, "", "#/train"); window.scrollTo(0, 0); break;
-    case "watch": S.sheetBack = (S.sheet && !String(S.sheet).startsWith("video:")) ? S.sheet : null; S.sheet = "video:" + v; break;
-    case "filmf": S.v5.filmF = v; break;
-    case "day": S.date = addD(S.date, +v); if (S.date < FIRST()) S.date = FIRST(); if (S.date > LAST()) S.date = LAST(); break;
-    case "goday": S.date = v; S.tab = "home"; window.scrollTo(0, 0); break;
-    case "course": S.course = v; if (!S.round.taps.some(t => !t.undone)) S.round.course = v; break;
-    case "eq": S.eqDone = S.eqDone || {}; S.eqDone[v] = !S.eqDone[v]; break;
-    case "tapci": { const c = S.checkins[S.date] || {energy:null, motivation:null}; c[el.dataset.k] = v; c.ts = Date.now(); S.checkins[S.date] = c; break; }
-    case "clearci": delete S.checkins[S.date]; break;
+  const a = el.dataset.a, v = el.dataset.v, k = el.dataset.k;
+  if (WRITES.has(a) && !canWrite()) return;
+  const sv = String(ui.sheet || "").split(":");
+  switch (a){
+    case "tab": return go(v);
+    case "sub": return go("progress", v);
+    case "goto": return go("progress", v);
+    case "preview": preview = !preview; previewLen = null; closeAll(); ui.hole = null; ui.q = ""; ui.mevoRows = null; render(); window.scrollTo(0, 0); return;
+    case "len": if (preview) previewLen = +v; else { S.len = +v; save(); } render(true); return;
+    case "session": ui.ctx = {slot:+v}; return openSheet("session:" + v);
+    case "drill": ui.reps = null; if (ui.sheet && !ui.sheet.startsWith("session")) ui.ctx = null; return openSheet("drill:" + v);
+    case "sdrill": ui.reps = null; ui.ctx = {slot:+sv[1], step:k, drill:v}; return openSheet("drill:" + v);
+    case "challenge": if (k) ui.ctx = {slot:+sv[1], step:k, ch:v}; else ui.ctx = null; return openSheet("chal:" + v);
+    case "close": return closeSheet();
     case "demo": if (demo.cur){ if (v === "play") demo.cur.toggle(); else if (v === "replay") demo.cur.replay(); else demo.cur.step(+v.slice(4)); } return;
-    case "drill": S.sheet = v; S.sheetBack = null; S.ctx = null; S.sheetReps = undefined; break;
-    case "close": if (S.sheetBack){ S.sheet = S.sheetBack; S.sheetBack = null; } else { S.sheet = null; S.ctx = null; } save(); render(true); return;
-    case "drillf": S.drillF = v; S.focusQ = false; break;
-    case "reps": { S.sheetReps = Math.max(1, (S.sheetReps ?? defReps(S.sheet)) + +v); save(); const n = $("#sheet .stepper span"); if (n) n.textContent = S.sheetReps; const b = $("#sheet .cta-bar .btn span"); if (b && !(S.ctx && S.ctx.session)) b.textContent = "Log " + S.sheetReps + " " + repUnit(S.sheet); return; }
+    case "reps": ui.reps = Math.max(1, (ui.reps ?? defReps(sv[1])) + +v); $("#repn").textContent = ui.reps; return;
+    case "mark": markStep(+sv[1], v); save(); render(true); return;
+    case "check": S.checks.push({date:S.date, key:stepKey(+sv[1]), step:k, score:+v, of:+el.dataset.of}); markStep(+sv[1], k); save(); render(true); toast("Saved " + v + " of " + el.dataset.of); return;
     case "logdrill": {
-      const reps = S.sheetReps ?? defReps(v);
-      S.drillLogs.push({id:v, reps, date:S.date});
-      markStep("technique", true);
-      toast("Logged " + reps + " " + repUnit(v));
-      if (S.sheetBack){ S.sheet = S.sheetBack; S.sheetBack = null; } else { S.sheet = null; }
-      break;
+      const reps = ui.reps ?? defReps(v); S.drillLogs.push({id:v, reps, date:S.date});
+      if (ui.ctx && ui.ctx.step && ui.ctx.drill === v) markStep(ui.ctx.slot, ui.ctx.step);
+      save(); toast("Logged " + reps + " " + unitFor(v)); return closeSheet();
     }
-    case "hole": holeTap(v); if (!["Undo","Quiet"].includes(v)) flashTap = v; break;
-    case "newround": {
-      const old = S.round.taps.filter(t => !t.undone);
-      if (old.length) S.ins.tapArchive.push({rid:"T" + (S.rounds + 1), course:S.round.course || S.course, date:S.date, taps:old});
-      S.rounds++; S.round = {course:S.course, hole:1, taps:[], shadow:[], quiet:false, lastCueHole:-9, cues:0}; toast("New round ready"); break;
+    case "num": { const ch = PE().CH(k); S.v5.chalScore[k] = Math.max(0, Math.min(ch.max, (S.v5.chalScore[k] || 0) + +v)); save(); render(true); return; }
+    case "chsrc": S.v5.src[k] = v; save(); render(true); return;
+    case "chsave": {
+      const ch = PE().CH(v), at = S.v5.attempts[v] = S.v5.attempts[v] || [], bef = PE().levelState(ch, at), src = ch.src === "mevo" ? (S.v5.src[v] || "mevo") : "manual";
+      let score; if (src === "mevo"){ const r = PE().scoreMevo(ch, chalPool(ch), bef.level); if (!r.n) return; score = r.score; } else score = S.v5.chalScore[v] || 0;
+      at.push({date:S.date, score, level:bef.level, src});
+      if (ui.ctx && ui.ctx.ch === v) markStep(ui.ctx.slot, ui.ctx.step);
+      S.v5.chalScore[v] = 0; save(); toast("Saved " + score + "/" + ch.max); return closeSheet();
     }
-    case "logfeel": { const t = ($("#ftext").value || "").trim(); if (!t) return toast("Type a feel first"); S.feels.push({club:$("#fclub").value, res:$("#fres").value, text:t, date:S.date}); toast("Feel saved"); break; }
-    case "pweek": S.planWeek = +v; break;
-    case "pcourse": S.planCourse = v; break;
-    case "reset": if (confirm("Clear all Caddie local preview data on this phone?")){ const keepIns = S.ins; S = defState(); S.ins = keepIns; S.date = FIRST(); toast("Preview data reset"); } else return; break;
-    default: return;
+    case "course": {
+      if (preview){ ui.pvCourse = v; render(); return; }
+      const busy = S.round.taps.some(t => !t.undone) || Object.keys(S.round.scores).length;
+      if (busy && S.round.course !== v){ toast("Finish this round before switching course"); return; }
+      S.course = v; S.round.course = v; ui.hole = null; save(); render(); return;
+    }
+    case "hole": ui.hole = +v; if (!preview){ S.round.hole = +v; save(); } render(); return;
+    case "tee": recordTee(v); save(); render(); return;
+    case "score": recordScore(+v, true); save(); render(); return;
+    case "nudge": { const h = roundHole(), par = roundCourse().holes[h - 1].par; recordScore(Math.max(1, Math.min(15, (S.round.scores[h] ?? par) + +v)), false); save(); render(); return; }
+    case "undo": undo(); save(); render(); return;
+    case "quiet": S.round.quiet = !S.round.quiet; save(); render(); toast(S.round.quiet ? "Quiet on: cue hidden" : "Quiet off"); return;
+    case "finish": finishRound(); save(); render(); return;
+    case "disp": { const avail = Object.keys(CI.dispersion(data().shots, D.insights.constants)), cur = dispClubs(avail), i = cur.indexOf(v);
+      if (i >= 0){ if (cur.length > 1) cur.splice(i, 1); } else { cur.push(v); if (cur.length > 2) cur.shift(); }
+      S.ins.disp = cur; if (!preview) save(); render(); return; }
+    case "filt": ui.filt = v; ui.q = ""; render(); return;
+    case "loground": return openSheet("roundform");
+    case "saveround": saveRound(); return;
+    case "delround": if (confirm("Delete this round?")){ S.ins.rounds = S.ins.rounds.filter(r => r.id !== v); save(); render(); } return;
+    case "paste": { const r = parsePaste($("#paste").value); if (r.error){ $("#csverr").textContent = r.error; return; } ui.mevoRows = r.shots; ui.mevoNote = r.note; render(); $("#mprev").scrollIntoView({block:"nearest"}); return; }
+    case "flip": ui.mevoRows.forEach(s => { if (s.lateral_ss) s.lateral_ss = -s.lateral_ss; }); render(); return;
+    case "mevosave": saveMevo(); save(); render(); return;
+    case "mevocancel": ui.mevoRows = null; render(); return;
+    case "export": exportBackup(); return;
+    case "start": S.v5.start = v === "today" ? S.date : null; save(); render(); toast("Season start updated"); return;
+    case "reset": if (confirm("Clear all Caddie data on this phone?") && confirm("This can’t be undone. Delete everything?")){ localStorage.removeItem(KEY); S = defState(); S.date = fd(new Date()); S.tab = "progress"; S.sub = "data"; ui.mevoRows = null; save(); render(); toast("All data cleared"); } return;
   }
-  save(); render(["tapci","reps","hole","logfeel","logdrill","drillf","clearci","course","eq","day","pweek","pcourse"].includes(a));
 });
-
 document.addEventListener("input", e => {
-  const el = e.target;
-  if (el.id === "dq"){ S.drillQ = el.value; S.focusQ = true; save(); render(true); }
-  if (el.dataset && el.dataset.a === "chslider" && String(S.sheet).startsWith("chal:")){ S.v5.chalScore[String(S.sheet).slice(5)] = +el.value; save(); render(true); }
+  if (e.target.id === "dq"){ ui.q = e.target.value; $("#drows").innerHTML = drillRows(); }
 });
 document.addEventListener("change", e => {
   const el = e.target;
-  if (el.dataset && el.dataset.a === "dayslider"){ S.date = addD(FIRST(), +el.value - 1); if (S.date > LAST()) S.date = LAST(); save(); render(true); }
+  if (el.id === "csvfile" || el.id === "jsonfile"){
+    const f = el.files && el.files[0]; if (!f) return;
+    if (!canWrite()){ el.value = ""; return; }
+    f.text().then(text => {
+      if (el.id === "jsonfile") return importBackup(text);
+      const r = parseMevoCSV(text);
+      if (r.error){ ui.mevoRows = null; render(); $("#csverr").textContent = r.error; return; }
+      ui.mevoRows = r.shots; ui.mevoNote = r.note; render();
+    });
+  }
+  if (el.id === "start"){ if (!canWrite()) return; S.v5.start = el.value && el.value !== D.day_one ? el.value : null; save(); render(); toast("Season start updated"); }
 });
-document.addEventListener("toggle", e => { const d = e.target; if (d && d.dataset && d.dataset.open){ S.open = S.open || {}; S.open[d.dataset.open] = d.open; save(); } }, true);
-window.addEventListener("scroll", () => { const t = $("#top"); if (t) t.classList.toggle("scrolled", window.scrollY > 4); }, {passive:true});
+/* Load the clip player only when a clip is opened. */
+document.addEventListener("toggle", e => {
+  const d = e.target; if (!d.classList || !d.classList.contains("video")) return;
+  const box = d.querySelector(".vframe");
+  if (d.open && !box.firstChild){
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + d.dataset.vid + "?playsinline=1&rel=0&modestbranding=1";
+    f.title = box.dataset.title; f.referrerPolicy = "strict-origin-when-cross-origin"; f.allow = "encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+    box.appendChild(f);
+  } else if (!d.open) box.innerHTML = "";
+}, true);
 
-/* ---------- Boot & SW Auto-Update ---------- */
+/* Keep the date live if the app stays open past midnight. */
+function tick(){ if (!S || !D) return; const t = fd(new Date()); if (t !== S.date){ S.date = t; save(); render(true); } }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+window.addEventListener("focus", tick);
+setInterval(tick, 60000);
+
+/* ---------- Boot ---------- */
 async function boot(){
   S = load();
-  try { D = await (await fetch("./data/caddie_data.json?v=12")).json(); }
-  catch(e){ $("#view").innerHTML = '<div class="card"><b>Could not load Caddie data.</b><div class="small muted">Check your connection and reopen.</div></div>'; return; }
-  if (!S.date || S.date < D.day_one) S.date = D.day_one;
-  const h0 = (location.hash || "").replace("#/", ""), h = OLD_TAB[h0] || h0;
-  if (TABS.some(t => t[0] === h)) S.tab = h;
-  if (!TABS.some(t => t[0] === S.tab)) S.tab = "home";
-  S.sheet = null; S.sheetBack = null; S.ctx = null; S.focusQ = false;
-  render();
+  try { D = await (await fetch("./data/caddie_data.json?v=14")).json(); }
+  catch(e){ $("#view").innerHTML = '<div class="card"><b>Couldn’t load Caddie.</b><p class="small muted">Check your connection and reopen.</p></div>'; return; }
+  S.date = fd(new Date());
+  const [t, s] = (location.hash || "").replace("#/", "").split("/");
+  if (TABS.some(x => x[0] === t)) S.tab = t;
+  if (SUBS.some(x => x[0] === s)) S.sub = s;
+  save(); render();
   if ("serviceWorker" in navigator){
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (reloaded) return;
-      reloaded = true;
-      window.location.reload();
-    });
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    let reloaded = false; const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !reloaded){ reloaded = true; location.reload(); } });
+    navigator.serviceWorker.register("./sw.js").then(r => r.update()).catch(() => {});
   }
 }
 boot();
