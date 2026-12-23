@@ -340,49 +340,49 @@ const VIDEOS = [
   {
     id:"EgkcnZygGnY", cat:"short", catLabel:"Short Game", dur:"4 min", lefty:true,
     coach:"Phil Mickelson", title:"Simple Chipping Method: Hinge & Hold",
-    drill:"AS03", area:"short_game",
+    drill:"JM02", area:"short_game",
     cue:"Eliminate chunked chips and double-chips around the green.",
     leftyNote:"Lefty native — Phil swings left-handed just like you! Copy his exact ball position, forward weight, and quiet wrists straight from the screen."
   },
   {
     id:"vJK7pQB0B0U", cat:"tee", catLabel:"Driver · Slice Fix", dur:"12 min", lefty:false,
     coach:"Danny Maude", title:"Stop Slicing the Golf Ball — Hit Driver Straight",
-    drill:"AS02", area:"driving",
+    drill:"AS03", area:"driving",
     cue:"Square the clubface early so tee shots hold the fairway.",
     leftyNote:"Mirror to your left-handed swing: your slice curves LEFT. Keep your trail (left) shoulder back and release the clubface out toward right-center."
   },
   {
     id:"11xNKfS2cD0", cat:"approach", catLabel:"Irons · Low Point", dur:"8 min", lefty:false,
     coach:"Padraig Harrington", title:"Using Divots to Master Your Iron Strike",
-    drill:"AS01", area:"approach",
+    drill:"SF01", area:"approach",
     cue:"Move low-point in front of the ball for crisp iron compression.",
     leftyNote:"Lefty setup: your divot belongs on the target (right) side of the ball — shift pressure onto your lead (right) foot before impact."
   },
   {
     id:"KCw6cs6_iik", cat:"putting", catLabel:"Putting · Speed", dur:"5 min", lefty:false,
     coach:"Brad Faxon", title:"Mastering Putting Speed Control",
-    drill:"WG01", area:"putting",
+    drill:"PT01", area:"putting",
     cue:"Kill 3-putts by matching stroke tempo to distance.",
     leftyNote:"Lefty feel: let your lead (right) hand guide pace while keeping your eyes on the cup during two smooth practice strokes."
   },
   {
     id:"d8tGoPRCfdE", cat:"putting", catLabel:"Putting · Start Line", dur:"3 min", lefty:false,
     coach:"Brad Faxon", title:"Starting the Ball on Line",
-    drill:"PT01", area:"putting",
+    drill:"PT02", area:"putting",
     cue:"Roll putts cleanly through a start-line gate every time.",
     leftyNote:"Pair this with your Perfect Practice putting mirror — eyes just inside the ball, putter face square through the first 12 inches."
   },
   {
     id:"AvloIwoj1tI", cat:"putting", catLabel:"Green Reading", dur:"6 min", lefty:false,
     coach:"AimPoint Golf", title:"AimPoint Express: Green Reading Fundamentals",
-    drill:"PT01", area:"putting",
+    drill:"WG01", area:"putting",
     cue:"Read break with your feet in 10 seconds with zero guesswork.",
     leftyNote:"Feet read slope identically for lefties — calibrate 1–4% slope with your feet, hold up fingers from the cup edge, and commit to that start line."
   },
   {
     id:"cBf62E1n0ls", cat:"short", catLabel:"Bunkers", dur:"7 min", lefty:false,
     coach:"Padraig Harrington", title:"How to Escape Bunkers for Single-Digit Golf",
-    drill:"AS03", area:"short_game",
+    drill:"JM01", area:"short_game",
     cue:"One-and-out greenside sand escapes with confidence.",
     leftyNote:"Lefty setup: open the wedge face BEFORE gripping, enter the sand 2 inches behind the ball, and finish with your chest facing the target."
   },
@@ -396,14 +396,14 @@ const VIDEOS = [
   {
     id:"bLD2_g2P4mo", cat:"strategy", catLabel:"Course Strategy", dur:"18 min", lefty:false,
     coach:"Golf Sidekick", title:"Break 90: Shot-by-Shot Course Management",
-    drill:"AS02", area:"driving",
+    drill:"AS01", area:"driving",
     cue:"Eliminate hero shots and double-bogeys with smart targets.",
     leftyNote:"Lefty Beau Chene rule: favor the right side of fairways when hazard sits left, take your medicine out of trees, and play for bogey max."
   },
   {
     id:"JTsY5XopkOE", cat:"strategy", catLabel:"Mental Game", dur:"9 min", lefty:false,
     coach:"Dr. Bob Rotella", title:"7 Mental Game Lessons for Lower Scores",
-    drill:"PT01", area:"putting",
+    drill:"PT02", area:"putting",
     cue:"Build a calm, committed pre-shot routine you trust under pressure.",
     leftyNote:"Pick the smallest target you can see, rehearse one calm feel, and let your left-handed athletic swing fire without steering."
   }
@@ -482,7 +482,7 @@ function navSheet(){
     + '</div>'
     + '<div class="sec-head" style="margin-top:8px"><h2 style="font-size:16px">Visual Jump</h2></div>'
     + '<div class="jnav-grid">'
-    + '<button class="jnav-tile" data-a="watch" data-v="' + esc(featVid.id) + '"><img src="./images/chapter-bay.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">Expert Film</span><span class="jt-t">Today&rsquo;s Film &amp; Drill</span></div></button>'
+    + '<button class="jnav-tile" data-a="trainfilm" data-v="' + esc(featVid.id) + '"><img src="./images/chapter-bay.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">Expert Film</span><span class="jt-t">Today&rsquo;s Film &amp; Drill</span></div></button>'
     + '<button class="jnav-tile" data-a="navjump" data-v="insights"><img src="./images/chapter-shortgame.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">Strokes Gained</span><span class="jt-t">Fix #1 Leak</span></div></button>'
     + '<button class="jnav-tile" data-a="navjump" data-v="cues"><img src="./images/hero-fairway.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">On Course</span><span class="jt-t">Play Beau Chene</span></div></button>'
     + '<button class="jnav-tile" data-a="navjump" data-v="lab"><img src="./images/chapter-clubhouse.jpg" alt=""><div class="jt-scrim"></div><div class="jt-in"><span class="jt-k">Mevo Gen 2</span><span class="jt-t">Prove It &amp; Roadmap</span></div></button>'
@@ -1381,6 +1381,7 @@ document.addEventListener("click", e => {
     case "tab": return setTab(v);
     case "opennav": S.sheet = "nav"; S.sheetBack = null; break;
     case "navjump": S.sheet = null; S.sheetBack = null; setTab(v); return;
+    case "trainfilm": S.tab = "train"; S.v5.tv = "plan"; S.sheetBack = null; S.sheet = "video:" + v; S.ctx = null; history.replaceState(null, "", "#/train"); window.scrollTo(0, 0); break;
     case "watch": S.sheetBack = (S.sheet && !String(S.sheet).startsWith("video:")) ? S.sheet : null; S.sheet = "video:" + v; break;
     case "filmf": S.v5.filmF = v; break;
     case "day": S.date = addD(S.date, +v); if (S.date < FIRST()) S.date = FIRST(); if (S.date > LAST()) S.date = LAST(); break;

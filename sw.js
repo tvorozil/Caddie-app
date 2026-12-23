@@ -1,14 +1,14 @@
 // Caddie service worker (v8 Visual Journey): network-first for HTML & core JS/CSS; cache-first for icons & editorial photos. Relative paths for GitHub Pages /Caddie-app/.
-const CACHE = "caddie-v8-1";
+const CACHE = "caddie-v8-2";
 const SHELL = [
   "./",
   "./index.html",
-  "./app.css?v=12",
-  "./insights.js?v=12",
-  "./practice.js?v=12",
-  "./demos.js?v=12",
-  "./app.js?v=12",
-  "./data/caddie_data.json?v=12",
+  "./app.css?v=13",
+  "./insights.js?v=13",
+  "./practice.js?v=13",
+  "./demos.js?v=13",
+  "./app.js?v=13",
+  "./data/caddie_data.json?v=13",
   "./manifest.webmanifest",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png",

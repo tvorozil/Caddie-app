@@ -34,7 +34,7 @@
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 body{min-height:100dvh}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -649,8 +649,8 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 
 /* Persistent Journey Spine (shared across all 5 views) */
 .spine-wrap{
-  position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:19;
-  background:rgba(246,243,236,.94);
+  position:sticky;top:0;z-index:24;
+  background:rgba(246,243,236,.90);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid rgba(22,40,30,.08);
   padding:6px 14px 8px;
@@ -1005,3 +1005,15 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 .wk-stat p{font-size:12.5px;line-height:1.4;color:rgba(246,243,236,.84);margin:0;}
 .wk-stat b{color:#E6C574;}
 
+
+/* v8.1: pinned Chapter ribbon. html/body use overflow-x:clip so sticky works against the viewport;
+   the ribbon pins at the very top once the brand header scrolls away. Sheets (z 50) and tab bar (z 30) stay above it. */
+.spine-wrap{
+  padding-top:calc(6px + env(safe-area-inset-top));
+  box-shadow:0 6px 18px -12px rgba(13,43,30,.35);
+  transition:box-shadow .2s ease, background .2s ease;
+}
+@supports not (overflow-x: clip){ html,body{overflow-x:hidden} }
+/* v8.1: the brand header scrolls away with the page so the Chapter ribbon is the one element pinned at the top. */
+.top{position:relative;top:auto}
+.spine-wrap{z-index:26}
