@@ -1,14 +1,14 @@
-// Caddie service worker (v9 Daily Focus): network-first for HTML, JS, CSS and data; cache-first for icons and the one photo. Relative paths for GitHub Pages /Caddie-app/.
-const CACHE = "caddie-v9-1";
+// Caddie service worker (v10 Adaptive SG): network-first for HTML, JS, CSS and data; cache-first for icons and photo. Relative paths for GitHub Pages /Caddie-app/.
+const CACHE = "caddie-v10-2";
 const SHELL = [
   "./",
   "./index.html",
-  "./app.css?v=14",
-  "./insights.js?v=14",
-  "./practice.js?v=14",
-  "./demos.js?v=14",
-  "./app.js?v=14",
-  "./data/caddie_data.json?v=14",
+  "./app.css?v=16",
+  "./insights.js?v=16",
+  "./practice.js?v=16",
+  "./demos.js?v=16",
+  "./app.js?v=16",
+  "./data/caddie_data.json?v=16",
   "./manifest.webmanifest",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png",

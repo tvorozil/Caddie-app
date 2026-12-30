@@ -10,7 +10,7 @@ const CLUB_ORDER = ["Dr","2W","3W","4W","5W","7W","2H","3H","4H","5H","6H","1i",
 const SIDE_LABEL = {left:"Left (slice side)", right:"Right (hook side)", short:"Short", long:"Long"};
 const DIRS = ["left","right","short","long"];
 const clubIdx = c => { const i = CLUB_ORDER.indexOf(c); return i < 0 ? 99 : i; };
-const rnd = (x, n) => { const m = Math.pow(10, n); return Math.round(x * m) / m; };
+const rnd = (x, n = 0) => { const m = Math.pow(10, n); return Math.round(x * m) / m; };
 const r1 = x => x == null ? null : rnd(x, 1), r2 = x => x == null ? null : rnd(x, 2);
 const nz = (v, d = 0) => v == null ? d : v;
 const sum = xs => xs.reduce((a, b) => a + b, 0);
@@ -18,55 +18,115 @@ const mean = xs => xs.length ? sum(xs) / xs.length : null;
 const median = xs => { const s = xs.slice().sort((a, b) => a - b), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const benchFor = (bm, t) => { const b = bm.targets[String(Math.trunc(t))]; if (!b) throw new Error("target must be 15 or 10"); return b; };
 
-function normalizeRound(r) {
-  const holes = Math.trunc(r.holes || 18);
-  const o = {id: r.id ?? null, date: r.date ?? null, course_id: r.course_id ?? null, holes, par: Math.trunc(r.par || (holes === 18 ? 72 : holes * 4)),
-    score: r.score ?? null, fir_hit: nz(r.fir_hit), fir_total: nz(r.fir_total), penalties: nz(r.penalties),
-    gir_hit: nz(r.gir_hit), gir_total: r.gir_total != null ? r.gir_total : holes,
-    up_and_down_hit: nz(r.up_and_down_hit), up_and_down_total: nz(r.up_and_down_total),
-    putts: nz(r.putts), three_putts: nz(r.three_putts), blowups: r.blowups ?? null,
-    fir_miss: {left: null, right: null}, gir_miss: {left: null, right: null, short: null, long: null}, example: !!r.example, source: r.source ?? null};
-  for (const k of ["left","right"]) o.fir_miss[k] = (r.fir_miss || {})[k] ?? null;
-  for (const k of DIRS) o.gir_miss[k] = (r.gir_miss || {})[k] ?? null;
-  return o;
+const SG_KEYS = ["driving", "approach", "short_game", "putting"];
+const SG_SOURCES = ["arccos", "shotscope", "manual", "proxy"];
+function hasDirectSg(r) {
+  const sg = r && r.sg;
+  if (!sg || typeof sg !== "object") return false;
+  return SG_KEYS.every(k => typeof sg[k] === "number" && Number.isFinite(sg[k]));
 }
-function validateRound(r0) {
-  const r = normalizeRound(r0), p = [];
-  if (r.score == null || !(r.score >= 40 && r.score <= 200)) p.push("score must be 40-200");
-  if (r.fir_hit > r.fir_total) p.push("fairways hit can't exceed fairways in play");
-  if (r.gir_hit > r.gir_total) p.push("greens hit can't exceed greens");
-  if (r.up_and_down_hit > r.up_and_down_total) p.push("up-and-downs made can't exceed attempts");
-  if (r.up_and_down_total > r.gir_total - r.gir_hit) p.push("up-and-down attempts can't exceed greens missed");
-  if (r.score != null && r.putts > r.score) p.push("putts can't exceed score");
-  if (r.three_putts > r.holes || r.three_putts * 3 > r.putts) p.push("three-putts don't fit the putt total");
-  if (sum(Object.values(r.fir_miss).filter(v => v)) > r.fir_total - r.fir_hit) p.push("fairway-miss directions exceed fairways missed");
-  if (sum(Object.values(r.gir_miss).filter(v => v)) > r.gir_total - r.gir_hit) p.push("green-miss directions exceed greens missed");
+function normalizeRound(r) {
+  const holes = Math.trunc(r.holes || 18), direct = hasDirectSg(r);
+  const rawSrc = String(r.source || "").trim().toLowerCase();
+  const src = SG_SOURCES.includes(rawSrc) ? rawSrc : (direct ? "manual" : "proxy");
+  const sgOut = direct ? {driving: +r.sg.driving, approach: +r.sg.approach, short_game: +r.sg.short_game, putting: +r.sg.putting} : null;
+  const opt = (k, d = 0) => direct ? (r[k] ?? null) : (r[k] ?? d);
+  const fm = r.fir_miss || {}, gm = r.gir_miss || {};
+  return {id: r.id ?? null, date: r.date ?? null, course_id: r.course_id ?? null, holes,
+    par: Math.trunc(r.par || (holes === 18 ? 72 : holes * 4)), score: r.score ?? null,
+    source: src, sg: sgOut,
+    fir_hit: opt("fir_hit"), fir_total: opt("fir_total"), penalties: opt("penalties"),
+    gir_hit: opt("gir_hit"), gir_total: r.gir_total != null ? r.gir_total : (direct && r.gir_hit == null ? null : holes),
+    up_and_down_hit: opt("up_and_down_hit"), up_and_down_total: opt("up_and_down_total"),
+    up_and_down_pct: r.up_and_down_pct ?? null,
+    putts: opt("putts"), three_putts: opt("three_putts"), blowups: r.blowups ?? null,
+    fir_miss: {left: fm.left ?? null, right: fm.right ?? null},
+    gir_miss: {left: gm.left ?? null, right: gm.right ?? null, short: gm.short ?? null, long: gm.long ?? null},
+    example: !!r.example};
+}
+function validateRound(r) {
+  r = normalizeRound(r); const p = [];
+  if (r.score == null || r.score < 40 || r.score > 200) p.push("score must be 40-200");
+  if (hasDirectSg(r)) {
+    for (const k of SG_KEYS) if (r.sg[k] < -20 || r.sg[k] > 15) p.push(k + " SG must be between -20 and +15");
+  }
+  if (r.fir_hit != null && r.fir_total != null && r.fir_hit > r.fir_total) p.push("fairways hit can't exceed fairways in play");
+  if (r.gir_hit != null && r.gir_total != null && r.gir_hit > r.gir_total) p.push("greens hit can't exceed greens");
+  if (r.up_and_down_hit != null && r.up_and_down_total != null && r.up_and_down_hit > r.up_and_down_total) p.push("up-and-downs made can't exceed attempts");
+  if (r.up_and_down_total != null && r.gir_hit != null && r.gir_total != null && r.up_and_down_total > r.gir_total - r.gir_hit) p.push("up-and-down attempts can't exceed greens missed");
+  if (r.score != null && r.putts != null && r.putts > r.score) p.push("putts can't exceed score");
+  if (r.three_putts != null && r.putts != null && (r.three_putts > r.holes || r.three_putts * 3 > r.putts)) p.push("three-putts don't fit the putt total");
+  const fm = sum(Object.values(r.fir_miss).filter(Boolean));
+  if (fm && r.fir_hit != null && r.fir_total != null && fm > r.fir_total - r.fir_hit) p.push("fairway-miss directions exceed fairways missed");
+  const gm = sum(Object.values(r.gir_miss).filter(Boolean));
+  if (gm && r.gir_hit != null && r.gir_total != null && gm > r.gir_total - r.gir_hit) p.push("green-miss directions exceed greens missed");
   if (r.blowups != null && r.blowups > r.holes) p.push("blow-ups can't exceed holes");
   return p;
 }
-const per18 = (r, k) => r[k] * 18.0 / r.holes;
+function per18(r, k) { return r[k] * 18.0 / r.holes; }
 
-function roundSG(r, bench, vals) {
-  const h = r.holes / 18.0, penGap = bench.penalties_per_round * h - r.penalties, share = vals.tee_penalty_share;
-  const firRate = r.fir_total ? r.fir_hit / r.fir_total : null, girRate = r.gir_total ? r.gir_hit / r.gir_total : null,
-        udRate = r.up_and_down_total ? r.up_and_down_hit / r.up_and_down_total : null;
+function roundSg(r, bench, vals) {
+  if (hasDirectSg(r)) {
+    const sg = {driving: +r.sg.driving, approach: +r.sg.approach, short_game: +r.sg.short_game, putting: +r.sg.putting};
+    return [sg, sg.driving + sg.approach + sg.short_game + sg.putting];
+  }
+  const h = r.holes / 18.0, pen = r.penalties != null ? r.penalties : 0, penGap = bench.penalties_per_round * h - pen, sh = vals.tee_penalty_share;
+  const firR = (r.fir_hit != null && r.fir_total) ? r.fir_hit / r.fir_total : null;
+  const girR = (r.gir_hit != null && r.gir_total) ? r.gir_hit / r.gir_total : null;
+  const udR = (r.up_and_down_hit != null && r.up_and_down_total) ? r.up_and_down_hit / r.up_and_down_total : null;
+  const girSlope = vals.gir_putt_slope != null ? vals.gir_putt_slope : 0.28;
+  const expPutts = bench.putts_per_round * h + (girR != null ? (r.gir_hit - bench.gir_pct * r.gir_total) * girSlope : 0.0);
   const sg = {
-    driving: (firRate != null ? (firRate - bench.fir_pct) * r.fir_total * vals.fir_miss_strokes : 0) + penGap * share * vals.penalty_stroke,
-    approach: (girRate != null ? (girRate - bench.gir_pct) * r.gir_total * vals.gir_miss_strokes : 0) + penGap * (1 - share) * vals.penalty_stroke,
-    short_game: udRate != null ? (udRate - bench.up_and_down_pct) * r.up_and_down_total * vals.up_and_down_fail_strokes : 0,
-    putting: bench.putts_per_round * h - r.putts};
+    driving: (firR != null ? (firR - bench.fir_pct) * r.fir_total * vals.fir_miss_strokes : 0.0) + penGap * sh * vals.penalty_stroke,
+    approach: (girR != null ? (girR - bench.gir_pct) * r.gir_total * vals.gir_miss_strokes : 0.0) + penGap * (1 - sh) * vals.penalty_stroke,
+    short_game: udR != null ? (udR - bench.up_and_down_pct) * r.up_and_down_total * vals.up_and_down_fail_strokes : 0.0,
+    putting: r.putts != null ? expPutts - r.putts : 0.0
+  };
   return [sg, r.score != null ? (r.par + bench.over_par * h) - r.score : null];
+}
+function strokesGained(rounds, target, bm) {
+  const bench = benchFor(bm, target), vals = bm.values, rs = rounds.map(normalizeRound);
+  const directN = rs.filter(hasDirectSg).length, proxyN = rs.length - directN;
+  const sources = [...new Set(rs.map(r => r.source))].sort();
+  const names = [["driving", "Driving"], ["approach", "Approach"], ["short_game", "Short Game"], ["putting", "Putting"]];
+  const out = {target: Math.trunc(target), label: bench.label, n_rounds: rs.length, direct_rounds: directN, proxy_rounds: proxyN, sources,
+    estimate: rs.length ? proxyN > 0 : true, note: bm.estimate_note, categories: [], total: null, other: null, stats: null};
+  if (!rs.length) { out.categories = names.map(([id, name]) => ({id, name, sg: null})); return out; }
+  const acc = {driving: [], approach: [], short_game: [], putting: []}, tots = [];
+  for (const r of rs) {
+    const [sg, tot] = roundSg(r, bench, vals);
+    for (const [k] of names) acc[k].push(sg[k]);
+    if (tot != null) tots.push(tot);
+  }
+  out.categories = names.map(([id, name]) => ({id, name, sg: r2(mean(acc[id]))}));
+  const s4 = sum(names.map(([k]) => mean(acc[k])));
+  if (tots.length === rs.length) { out.total = r2(mean(tots)); out.other = r2(mean(tots) - s4); }
+  out.stats = avgStats(rs); out.trend = scoreTrend(rs, bm);
+  return out;
 }
 function avgStats(rs) {
   const n = rs.length, scored = rs.filter(r => r.score != null);
-  const firT = sum(rs.map(r => r.fir_total)), girT = sum(rs.map(r => r.gir_total)), udT = sum(rs.map(r => r.up_and_down_total));
+  const firRs = rs.filter(r => r.fir_hit != null && r.fir_total);
+  const girRs = rs.filter(r => r.gir_hit != null && r.gir_total);
+  const udRs = rs.filter(r => r.up_and_down_hit != null && r.up_and_down_total);
+  const firT = sum(firRs.map(r => r.fir_total)), girT = sum(girRs.map(r => r.gir_total)), udT = sum(udRs.map(r => r.up_and_down_total));
+  const puttsV = rs.filter(r => r.putts != null).map(r => per18(r, "putts"));
+  const tpV = rs.filter(r => r.three_putts != null).map(r => per18(r, "three_putts"));
+  const penV = rs.filter(r => r.penalties != null).map(r => per18(r, "penalties"));
   const bl = rs.filter(r => r.blowups != null).map(r => per18(r, "blowups"));
+  const udPctDirect = rs.filter(r => r.up_and_down_pct != null).map(r => r.up_and_down_pct / 100.0);
+  const udPct = udT ? rnd(sum(udRs.map(r => r.up_and_down_hit)) / udT, 3) : (udPctDirect.length ? rnd(mean(udPctDirect), 3) : null);
   return {n, score: scored.length ? r1(mean(scored.map(r => r.score * 18.0 / r.holes))) : null,
-    fir_pct: firT ? rnd(sum(rs.map(r => r.fir_hit)) / firT, 3) : null, gir_pct: girT ? rnd(sum(rs.map(r => r.gir_hit)) / girT, 3) : null,
-    up_and_down_pct: udT ? rnd(sum(rs.map(r => r.up_and_down_hit)) / udT, 3) : null,
-    putts: r1(mean(rs.map(r => per18(r, "putts")))), three_putts: r1(mean(rs.map(r => per18(r, "three_putts")))),
-    penalties: r1(mean(rs.map(r => per18(r, "penalties")))), blowups: bl.length ? r1(mean(bl)) : null,
-    fir_total_pr: mean(rs.map(r => r.fir_total)), gir_total_pr: mean(rs.map(r => r.gir_total)), ud_total_pr: mean(rs.map(r => r.up_and_down_total))};
+    fir_pct: firT ? rnd(sum(firRs.map(r => r.fir_hit)) / firT, 3) : null,
+    gir_pct: girT ? rnd(sum(girRs.map(r => r.gir_hit)) / girT, 3) : null,
+    up_and_down_pct: udPct,
+    putts: puttsV.length ? r1(mean(puttsV)) : null,
+    three_putts: tpV.length ? r1(mean(tpV)) : null,
+    penalties: penV.length ? r1(mean(penV)) : null,
+    blowups: bl.length ? r1(mean(bl)) : null,
+    fir_total_pr: firRs.length ? mean(firRs.map(r => r.fir_total)) : null,
+    gir_total_pr: girRs.length ? mean(girRs.map(r => r.gir_total)) : null,
+    ud_total_pr: udRs.length ? mean(udRs.map(r => r.up_and_down_total)) : null};
 }
 function scoreTrend(rs, bm) {
   let sc = rs.filter(r => r.score != null);
@@ -82,11 +142,14 @@ function dispersionEllipse(points, sigma, minCov) {
   const mx = mean(points.map(p => p[0])), my = mean(points.map(p => p[1]));
   const sxx = sum(points.map(p => (p[0] - mx) ** 2)) / (n - 1), syy = sum(points.map(p => (p[1] - my) ** 2)) / (n - 1), sxy = sum(points.map(p => (p[0] - mx) * (p[1] - my))) / (n - 1);
   let a, b, theta, method;
-  if (n >= minCov) { const half = Math.sqrt(Math.max(0, (sxx - syy) ** 2 / 4 + sxy ** 2)), l1 = (sxx + syy) / 2 + half, l2 = (sxx + syy) / 2 - half;
-    a = sigma * Math.sqrt(Math.max(l1, 0)); b = sigma * Math.sqrt(Math.max(l2, 0)); theta = 0.5 * Math.atan2(2 * sxy, sxx - syy); method = "covariance"; }
-  else { a = sigma * Math.sqrt(sxx); b = sigma * Math.sqrt(syy); theta = 0; method = "axis"; }
+  if (n >= minCov) {
+    const half = Math.sqrt(Math.max(0.0, (sxx - syy) ** 2 / 4 + sxy ** 2));
+    a = sigma * Math.sqrt(Math.max((sxx + syy) / 2 + half, 0)); b = sigma * Math.sqrt(Math.max((sxx + syy) / 2 - half, 0));
+    theta = 0.5 * Math.atan2(2 * sxy, sxx - syy); method = "covariance";
+  } else { a = sigma * Math.sqrt(sxx); b = sigma * Math.sqrt(syy); theta = 0.0; method = "axis"; }
   return {n, cx: r1(mx), cy: r1(my), a: r1(a), b: r1(b), theta: r2(theta), method};
 }
+
 function dispersion(shots, bm, clubs) {
   const th = bm.thresholds, by = {}, out = {};
   for (const s of shots) if (s.club && s.carry && s.lateral_ss != null && !s.calibration) (by[s.club] = by[s.club] || []).push([s.lateral_ss, s.carry]);
@@ -96,20 +159,7 @@ function dispersion(shots, bm, clubs) {
   }
   return out;
 }
-function strokesGained(rounds, target, bm) {
-  const bench = benchFor(bm, target), vals = bm.values, rs = rounds.map(normalizeRound);
-  const names = [["driving","Driving"],["approach","Approach"],["short_game","Short Game"],["putting","Putting"]];
-  const out = {target: Math.trunc(target), label: bench.label, n_rounds: rs.length, estimate: true, note: bm.estimate_note, categories: [], total: null, other: null, stats: null};
-  if (!rs.length) { out.categories = names.map(([id, name]) => ({id, name, sg: null})); return out; }
-  const acc = {driving: [], approach: [], short_game: [], putting: []}, tots = [];
-  for (const r of rs) { const [sg, t] = roundSG(r, bench, vals); for (const k in acc) acc[k].push(sg[k]); if (t != null) tots.push(t); }
-  out.categories = names.map(([id, name]) => ({id, name, sg: r2(mean(acc[id]))}));
-  const s4 = sum(names.map(([id]) => mean(acc[id])));
-  if (tots.length && tots.length === rs.length) { out.total = r2(mean(tots)); out.other = r2(mean(tots) - s4); }
-  out.stats = avgStats(rs);
-  out.trend = scoreTrend(rs, bm);
-  return out;
-}
+
 function teeDirectionCounts(rounds, taps) {
   const rs = rounds.map(normalizeRound);
   return [taps.filter(t => t.tap === "Left").length + sum(rs.map(r => r.fir_miss.left || 0)),
@@ -136,7 +186,7 @@ function topOpportunities(rounds, taps, target, bm) {
   add("penalties", (penPr - bench.penalties_per_round) * vals.tee_penalty_share * vals.penalty_stroke, {you: penPr, bench: bench.penalties_per_round, unit: "penalties/round"});
   if (a.fir_pct != null) add("fairways", (bench.fir_pct - a.fir_pct) * a.fir_total_pr * vals.fir_miss_strokes, {you: Math.round(a.fir_pct * 100), bench: Math.round(bench.fir_pct * 100), unit: "% fairways"});
   if (a.gir_pct != null) add("greens", (bench.gir_pct - a.gir_pct) * a.gir_total_pr * vals.gir_miss_strokes, {you: Math.round(a.gir_pct * 100), bench: Math.round(bench.gir_pct * 100), unit: "% greens"});
-  if (a.up_and_down_pct != null) add("short_game", (bench.up_and_down_pct - a.up_and_down_pct) * a.ud_total_pr * vals.up_and_down_fail_strokes, {you: Math.round(a.up_and_down_pct * 100), bench: Math.round(bench.up_and_down_pct * 100), unit: "% up & down"});
+  if (a.up_and_down_pct != null && a.ud_total_pr != null) add("short_game", (bench.up_and_down_pct - a.up_and_down_pct) * a.ud_total_pr * vals.up_and_down_fail_strokes, {you: Math.round(a.up_and_down_pct * 100), bench: Math.round(bench.up_and_down_pct * 100), unit: "% up & down"});
   add("three_putts", (a.three_putts - bench.three_putts_per_round) * vals.three_putt_strokes, {you: a.three_putts, bench: bench.three_putts_per_round, unit: "3-putts/round"});
   if (a.blowups != null) add("blowups", (a.blowups - bench.blowups_per_round) * vals.blowup_extra_strokes * vals.blowup_overlap_discount, {you: a.blowups, bench: bench.blowups_per_round, unit: "blow-ups/round"});
   const order = Object.keys(bm.leaks);
@@ -214,5 +264,5 @@ function normClub(s) {
   if (/^(lw|lobwedge)$/.test(k)) return "LW";
   return null;
 }
-return {TAP_KINDS, CLUB_ORDER, SIDE_LABEL, DIRS, normalizeRound, validateRound, strokesGained, scoreTrend, dispersionEllipse, dispersion, topOpportunities, smartDistances, mevoLean, missPatterns, computeAll, sideOfLateral, normClub, avgStats, dominantSide};
+return {TAP_KINDS, CLUB_ORDER, SIDE_LABEL, DIRS, rnd, r1, r2, hasDirectSg, normalizeRound, validateRound, strokesGained, scoreTrend, dispersionEllipse, dispersion, topOpportunities, smartDistances, mevoLean, missPatterns, computeAll, sideOfLateral, normClub, avgStats, dominantSide};
 });

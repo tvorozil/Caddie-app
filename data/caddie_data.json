@@ -2804,31 +2804,19 @@
  "insights": {
   "schema_version": 1,
   "constants": {
-   "version": 1,
+   "version": 2,
    "default_target": 15,
    "target_options": [
     15,
     10
    ],
-   "estimate_note": "Estimated from your 18Birdies round totals and Caddie hole taps. This is not GPS shot-by-shot Strokes Gained (that needs exact start/end distance and lie on every swing). Positive = better than the benchmark player, negative = losing strokes to them.",
+   "estimate_note": "True SG (Arccos, Shot Scope, or manual) is used directly whenever logged. Scorecard-only rounds fall back to a GIR-adjusted proxy estimate (labeled Estimate). Positive = better than benchmark, negative = losing strokes.",
    "benchmark_sources": [
     "Shot Scope 'Traditional Statistics v Strokes Gained' benchmark table (FIR %, GIR %, up-and-down %, putts, penalties, score to par), as tabulated at golflaunchlab.com/guides/golf-stats-by-handicap (reviewed Nov 27, 2026).",
     "Shot Scope 'Law of Averages' 15hcp and 10hcp posts (three-putt % of holes: 10% and 8%), as tabulated at datatee.golf/golf-stats/by-handicap.",
     "blowups_per_round (double bogey or worse): Caddie planning assumption, no published source."
    ],
    "targets": {
-    "15": {
-     "label": "15 handicap",
-     "milestone": "Year 1 milestone (default)",
-     "fir_pct": 0.48,
-     "gir_pct": 0.24,
-     "up_and_down_pct": 0.21,
-     "putts_per_round": 33.1,
-     "three_putts_per_round": 1.8,
-     "penalties_per_round": 2.45,
-     "blowups_per_round": 3.0,
-     "over_par": 17.38
-    },
     "10": {
      "label": "10 handicap",
      "milestone": "Single-digit gateway",
@@ -2840,19 +2828,32 @@
      "penalties_per_round": 1.62,
      "blowups_per_round": 1.5,
      "over_par": 10.88
+    },
+    "15": {
+     "label": "15 handicap",
+     "milestone": "Year 1 milestone (default)",
+     "fir_pct": 0.48,
+     "gir_pct": 0.24,
+     "up_and_down_pct": 0.21,
+     "putts_per_round": 33.1,
+     "three_putts_per_round": 1.8,
+     "penalties_per_round": 2.45,
+     "blowups_per_round": 3,
+     "over_par": 17.38
     }
    },
    "values": {
     "_note": "Strokes of value per unit (planning constants). Each says how many strokes one unit of that stat is worth.",
     "fir_miss_strokes": 0.3,
     "gir_miss_strokes": 0.5,
-    "up_and_down_fail_strokes": 1.0,
-    "penalty_stroke": 1.0,
+    "up_and_down_fail_strokes": 1,
+    "penalty_stroke": 1,
     "tee_penalty_share": 0.7,
-    "three_putt_strokes": 1.0,
-    "blowup_extra_strokes": 1.0,
+    "three_putt_strokes": 1,
+    "blowup_extra_strokes": 1,
     "blowup_overlap_discount": 0.5,
-    "short_tee_miss_strokes": 0.25
+    "short_tee_miss_strokes": 0.25,
+    "gir_putt_slope": 0.28
    },
    "thresholds": {
     "min_leak_strokes": 0.15,
@@ -2961,6 +2962,18 @@
       "AS02"
      ]
     }
+   },
+   "shrinkage": {
+    "k": 5,
+    "hysteresis_margin": 0.5,
+    "hysteresis_min_rounds": 5,
+    "priors_vs_9": {
+     "driving": 2.6,
+     "approach": 4,
+     "short_game": 2,
+     "putting": 1.4
+    },
+    "_note": "Empirical-Bayes shrinkage weight w = n / (n + k) toward 20-23 HCP vs 9 HCP Broadie/Arccos priors. #1 leak flips only when challenger leads incumbent by >= 0.50 SG/rd across >= 5 rounds."
    }
   },
   "drills": {
@@ -4077,8 +4090,13 @@
     "target": 15,
     "label": "15 handicap",
     "n_rounds": 4,
+    "direct_rounds": 0,
+    "proxy_rounds": 4,
+    "sources": [
+     "proxy"
+    ],
     "estimate": true,
-    "note": "Estimated from your 18Birdies round totals and Caddie hole taps. This is not GPS shot-by-shot Strokes Gained (that needs exact start/end distance and lie on every swing). Positive = better than the benchmark player, negative = losing strokes to them.",
+    "note": "True SG (Arccos, Shot Scope, or manual) is used directly whenever logged. Scorecard-only rounds fall back to a GIR-adjusted proxy estimate (labeled Estimate). Positive = better than benchmark, negative = losing strokes.",
     "categories": [
      {
       "id": "driving",
@@ -4098,11 +4116,11 @@
      {
       "id": "putting",
       "name": "Putting",
-      "sg": -3.15
+      "sg": -3.59
      }
     ],
     "total": -6.62,
-    "other": -0.74,
+    "other": -0.3,
     "stats": {
      "n": 4,
      "score": 96.0,
@@ -4195,7 +4213,7 @@
       "strokes": 0.25,
       "stat": {
        "you": 3.5,
-       "bench": 3.0,
+       "bench": 3,
        "unit": "blow-ups/round"
       },
       "drills": [
@@ -4254,8 +4272,13 @@
     "target": 10,
     "label": "10 handicap",
     "n_rounds": 4,
+    "direct_rounds": 0,
+    "proxy_rounds": 4,
+    "sources": [
+     "proxy"
+    ],
     "estimate": true,
-    "note": "Estimated from your 18Birdies round totals and Caddie hole taps. This is not GPS shot-by-shot Strokes Gained (that needs exact start/end distance and lie on every swing). Positive = better than the benchmark player, negative = losing strokes to them.",
+    "note": "True SG (Arccos, Shot Scope, or manual) is used directly whenever logged. Scorecard-only rounds fall back to a GIR-adjusted proxy estimate (labeled Estimate). Positive = better than benchmark, negative = losing strokes.",
     "categories": [
      {
       "id": "driving",
@@ -4275,11 +4298,11 @@
      {
       "id": "putting",
       "name": "Putting",
-      "sg": -5.05
+      "sg": -6.09
      }
     ],
     "total": -13.12,
-    "other": -1.86,
+    "other": -0.82,
     "stats": {
      "n": 4,
      "score": 96.0,
@@ -4943,7 +4966,8 @@
       "D08"
      ],
      "challenges": [
-      "CH_GATE_DR"
+      "CH_RAND_TEE",
+      "CH_FAIRWAY_14"
      ]
     },
     "tee_right": {
@@ -4958,13 +4982,14 @@
       "D11"
      ],
      "challenges": [
-      "CH_GATE_DR"
+      "CH_RAND_TEE",
+      "CH_FAIRWAY_14"
      ]
     },
     "approach_strike": {
      "area": "approach",
-     "title": "Approach short",
-     "sub": "fat / thin strike",
+     "title": "Approach strike",
+     "sub": "fat / thin contact",
      "faults": [
       "F12",
       "F02",
@@ -4975,14 +5000,14 @@
       "D29"
      ],
      "challenges": [
-      "CH_7I_BOX",
+      "CH_RAND_APP",
       "CH_WEDGE_LADDER"
      ]
     },
     "approach_line": {
      "area": "approach",
-     "title": "Approach offline",
-     "sub": "start line",
+     "title": "Approach start line",
+     "sub": "target dispersion",
      "faults": [
       "F04",
       "F05",
@@ -4995,7 +5020,8 @@
       "AS03"
      ],
      "challenges": [
-      "CH_7I_BOX"
+      "CH_RAND_APP",
+      "CH_WEDGE_LADDER"
      ]
     },
     "short_game": {
@@ -5017,8 +5043,8 @@
     },
     "lag_putting": {
      "area": "putting",
-     "title": "Three-putts",
-     "sub": "lag pace",
+     "title": "Putting & lag pace",
+     "sub": "3-putt avoidance",
      "faults": [
       "PUTT_PACE",
       "PUTT_READ",
@@ -5036,8 +5062,8 @@
     },
     "blowups": {
      "area": "driving",
-     "title": "Blow-up holes",
-     "sub": "setup and safe miss",
+     "title": "Penalty & blow-up control",
+     "sub": "DECADE target & recovery",
      "faults": [
       "SETUP"
      ],
@@ -5046,7 +5072,8 @@
       "AS02"
      ],
      "challenges": [
-      "CH_FAIRWAY_14"
+      "CH_FAIRWAY_14",
+      "CH_RAND_TEE"
      ]
     }
    },
@@ -5060,34 +5087,45 @@
     "blowups"
    ],
    "default_focus": [
-    "tee_left",
     "approach_strike",
-    "lag_putting"
+    "tee_left",
+    "short_game"
    ],
    "challenges": [
     {
-     "id": "CH_GATE_DR",
-     "name": "Driver Start-Line Gate",
+     "id": "CH_RAND_TEE",
+     "name": "Random Tee Transfer 10",
      "area": "driving",
      "src": "mevo",
-     "club": "Dr",
+     "club": "tee",
+     "random": true,
+     "clubs": [
+      "Dr",
+      "3W",
+      "5W"
+     ],
+     "targets": [
+      "right-center",
+      "center",
+      "left-edge"
+     ],
      "balls": 10,
      "max": 10,
      "rule": "window",
-     "unit": "in the window",
+     "unit": "fairway hits",
      "window_yd": [
-      25,
-      20,
+      26,
+      22,
+      19,
       16,
-      13,
-      10
+      14
      ],
      "target": [
-      6,
-      6,
       7,
       7,
-      8
+      7,
+      7,
+      7
      ],
      "bench": [
       3,
@@ -5095,14 +5133,24 @@
       7,
       9
      ],
-     "how": "10 drivers at one target. A ball scores if it finishes inside the window, left or right."
+     "how": "10 tee balls, alternating Dr / 3W / 5W and targets every shot. Full 20s routine. Scores if it finishes inside the fairway window."
     },
     {
      "id": "CH_FAIRWAY_14",
      "name": "Fairway Finder 14",
      "area": "driving",
      "src": "mevo",
-     "club": "Dr",
+     "club": "tee",
+     "random": true,
+     "clubs": [
+      "Dr",
+      "3W"
+     ],
+     "targets": [
+      "right-center",
+      "center",
+      "safe-right"
+     ],
      "balls": 14,
      "max": 14,
      "rule": "window",
@@ -5110,16 +5158,16 @@
      "window_yd": [
       30,
       25,
-      20,
-      17,
+      21,
+      18,
       15
      ],
      "target": [
-      7,
-      8,
-      8,
       9,
-      10
+      10,
+      10,
+      10,
+      11
      ],
      "bench": [
       5,
@@ -5127,37 +5175,50 @@
       9,
       11
      ],
-     "how": "Play the 14 driving holes in your head. Full routine, new target every ball."
+     "how": "Play 14 Beau Chene driving holes in sequence. Change club and aim point every ball; aim away from your left slice."
     },
     {
-     "id": "CH_7I_BOX",
-     "name": "7-Iron Green Box",
+     "id": "CH_RAND_APP",
+     "name": "Random Approach Transfer 10",
      "area": "approach",
      "src": "mevo",
-     "club": "7i",
+     "club": "iron",
+     "random": true,
+     "clubs": [
+      "6i",
+      "7i",
+      "8i",
+      "9i",
+      "PW"
+     ],
+     "targets": [
+      "center-green",
+      "right-center",
+      "left-center"
+     ],
      "balls": 10,
      "max": 10,
      "rule": "box",
-     "unit": "in the box",
+     "unit": "green hits",
      "window_yd": [
-      15,
+      16,
+      14,
       12,
       10,
-      8,
-      7
+      8
      ],
      "depth_yd": [
-      15,
+      16,
+      14,
       12,
       10,
-      8,
-      7
+      8
      ],
      "target": [
-      5,
-      5,
-      6,
-      6,
+      7,
+      7,
+      7,
+      7,
       7
      ],
      "bench": [
@@ -5166,14 +5227,25 @@
       6,
       8
      ],
-     "how": "10 seven-irons at one flag. Scores if it lands inside the box: on line and pin-high to your stock carry."
+     "how": "10 approach shots, switching iron (6i-PW) and target every ball. Scores if it lands inside the green zone (line + carry)."
     },
     {
      "id": "CH_WEDGE_LADDER",
-     "name": "Wedge Ladder 50\u00b770\u00b790",
+     "name": "Random Wedge Ladder 50\u00b770\u00b790",
      "area": "approach",
      "src": "mevo",
      "club": "wedge",
+     "random": true,
+     "clubs": [
+      "PW",
+      "GW",
+      "SW"
+     ],
+     "targets": [
+      "50 yd",
+      "70 yd",
+      "90 yd"
+     ],
      "balls": 9,
      "max": 18,
      "rule": "ladder",
@@ -5198,11 +5270,11 @@
       5
      ],
      "target": [
-      8,
-      9,
-      10,
-      11,
-      12
+      12,
+      12,
+      13,
+      13,
+      14
      ],
      "bench": [
       5,
@@ -5210,23 +5282,24 @@
       11,
       14
      ],
-     "how": "50, 70, 90 carry, three times through. 2 points close, 1 point near."
+     "how": "Change yardage every ball (50, 70, 90 carry, 3x through). 2 pts inside inner ring, 1 pt inside outer ring."
     },
     {
      "id": "CH_CHIP_ZONE",
-     "name": "Chip Zone 10",
+     "name": "Random Chip Zone 10",
      "area": "short_game",
      "src": "manual",
+     "random": true,
      "balls": 10,
      "max": 30,
      "rule": "points",
      "unit": "points",
      "target": [
-      10,
-      12,
-      14,
-      16,
-      18
+      20,
+      21,
+      22,
+      23,
+      24
      ],
      "bench": [
       8,
@@ -5234,23 +5307,24 @@
       16,
       22
      ],
-     "how": "10 chips from the fringe. 3 holed, 2 inside 3 ft, 1 inside 6 ft."
+     "how": "10 chips from 10 different lies/distances around the green (one ball per spot). 3 holed, 2 inside 3 ft, 1 inside 6 ft."
     },
     {
      "id": "CH_UPDOWN_9",
      "name": "Up & Down 9",
      "area": "short_game",
      "src": "manual",
+     "random": true,
      "balls": 9,
      "max": 9,
      "rule": "count",
      "unit": "saves",
      "target": [
-      3,
-      3,
-      4,
-      4,
-      5
+      6,
+      6,
+      6,
+      7,
+      7
      ],
      "bench": [
       2,
@@ -5258,21 +5332,22 @@
       4,
       6
      ],
-     "how": "9 spots round the green, one ball each. Chip and putt out."
+     "how": "9 different spots around the green, one ball each. Chip and putt out."
     },
     {
      "id": "CH_LAG_LADDER",
-     "name": "Lag Ladder 20\u00b730\u00b740",
+     "name": "Random Lag Pace 20\u00b730\u00b740",
      "area": "putting",
      "src": "manual",
+     "random": true,
      "balls": 9,
      "max": 9,
      "rule": "count",
      "unit": "inside 3 ft",
      "target": [
-      5,
       6,
       6,
+      7,
       7,
       8
      ],
@@ -5282,23 +5357,24 @@
       7,
       8
      ],
-     "how": "3 balls each from 20, 30 and 40 ft. Every ball has to stop inside 3 ft."
+     "how": "Alternate 20, 30, and 40 ft every putt (never two from the same distance). Stop every ball inside 3 ft."
     },
     {
      "id": "CH_GATE_4FT",
-     "name": "4-Foot Gate 20",
+     "name": "4-Foot Pressure Gate 20",
      "area": "putting",
      "src": "manual",
+     "random": true,
      "balls": 20,
      "max": 20,
      "rule": "count",
      "unit": "made",
      "target": [
-      12,
       13,
       14,
       15,
-      16
+      16,
+      17
      ],
      "bench": [
       11,
@@ -5306,7 +5382,7 @@
       15,
       18
      ],
-     "how": "20 putts from 4 ft through a tee gate. Count the makes."
+     "how": "20 putts from 4 ft, stepping out and changing break every 2 balls. Count the makes."
     }
    ],
    "bench_hcp": [
@@ -5316,6 +5392,14 @@
     0
    ],
    "level_passes": 2,
+   "pass_pct": 0.65,
+   "retest_days": 14,
+   "retest_sessions": 4,
+   "swap_flat_sessions": 4,
+   "swap_min_move": 0.05,
+   "demote_days": 60,
+   "plateau_drills": 2,
+   "plateau_days": 28,
    "warmup_min": 5,
    "wedges": [
     "PW",
@@ -5323,20 +5407,37 @@
     "SW",
     "LW"
    ],
-   "note": "Challenge targets and the 25/15/9/0 benchmark line are Caddie planning assumptions. The 9-handicap goal benchmark is extrapolated from the 15 and 10 benchmarks."
+   "tee_clubs": [
+    "Dr",
+    "3W",
+    "5W"
+   ],
+   "iron_clubs": [
+    "3H",
+    "4H",
+    "5H",
+    "4i",
+    "5i",
+    "6i",
+    "7i",
+    "8i",
+    "9i",
+    "PW"
+   ],
+   "note": "Random transfer tests target 65-70% pass rate. Leak ranking uses w=n/(n+5) shrinkage and 0.50 SG/rd hysteresis over >=5 rounds."
   },
   "example_attempts": {
-   "CH_GATE_DR": [
+   "CH_RAND_TEE": [
     {
-     "score": 4,
+     "score": 5,
+     "level": 1
+    },
+    {
+     "score": 7,
      "level": 1
     },
     {
      "score": 6,
-     "level": 1
-    },
-    {
-     "score": 5,
      "level": 1
     },
     {
@@ -5352,15 +5453,11 @@
      "level": 2
     },
     {
-     "score": 5,
+     "score": 6,
      "level": 3
     }
    ],
-   "CH_7I_BOX": [
-    {
-     "score": 3,
-     "level": 1
-    },
+   "CH_RAND_APP": [
     {
      "score": 4,
      "level": 1
@@ -5370,21 +5467,25 @@
      "level": 1
     },
     {
-     "score": 6,
+     "score": 7,
      "level": 1
     },
     {
-     "score": 4,
+     "score": 7,
+     "level": 1
+    },
+    {
+     "score": 5,
      "level": 2
     }
    ],
    "CH_LAG_LADDER": [
     {
-     "score": 4,
+     "score": 5,
      "level": 1
     },
     {
-     "score": 5,
+     "score": 6,
      "level": 1
     },
     {
@@ -5394,19 +5495,19 @@
    ],
    "CH_CHIP_ZONE": [
     {
-     "score": 9,
+     "score": 16,
      "level": 1
     },
     {
-     "score": 11,
+     "score": 18,
      "level": 1
     },
     {
-     "score": 12,
+     "score": 20,
      "level": 1
     },
     {
-     "score": 13,
+     "score": 21,
      "level": 1
     }
    ]
@@ -5416,6 +5517,12 @@
     "goal_hcp": 9,
     "goal_score": 81.6,
     "n_rounds": 4,
+    "estimate": true,
+    "direct_rounds": 0,
+    "proxy_rounds": 4,
+    "sources": [
+     "proxy"
+    ],
     "areas": [
      {
       "id": "driving",
@@ -5444,45 +5551,25 @@
      {
       "id": "putting",
       "name": "Putting",
-      "sg": -5.43,
-      "base": -4.68,
-      "now": -6.18,
+      "sg": -6.6,
+      "base": -5.92,
+      "now": -7.28,
       "pct": 0
      }
     ],
-    "total_gap": -12.33,
+    "total_gap": -13.5,
     "score": 96.0,
     "to_go": 14.4
    },
    "miss": {
     "categories": [
      {
-      "id": "short_game",
-      "area": "short_game",
-      "title": "Up & downs",
-      "sub": "chips and pitches",
-      "strokes": 2.03,
-      "side": null,
-      "evidence": [
-       "rounds"
-      ],
-      "drills": [
-       "D24",
-       "D30",
-       "D22",
-       "D23"
-      ],
-      "challenges": [
-       "CH_CHIP_ZONE",
-       "CH_UPDOWN_9"
-      ]
-     },
-     {
       "id": "lag_putting",
       "area": "putting",
-      "title": "Three-putts",
-      "sub": "lag pace",
-      "strokes": 1.63,
+      "title": "Putting & lag pace",
+      "sub": "3-putt avoidance",
+      "strokes": 3.71,
+      "area_blended": 3.71,
       "side": null,
       "evidence": [
        "rounds"
@@ -5498,11 +5585,57 @@
       ]
      },
      {
+      "id": "approach_line",
+      "area": "approach",
+      "title": "Approach start line",
+      "sub": "target dispersion",
+      "strokes": 1.75,
+      "area_blended": 3.45,
+      "side": "left",
+      "evidence": [
+       "rounds",
+       "mevo"
+      ],
+      "drills": [
+       "AS02",
+       "D10",
+       "D08",
+       "D09"
+      ],
+      "challenges": [
+       "CH_RAND_APP",
+       "CH_WEDGE_LADDER"
+      ]
+     },
+     {
+      "id": "approach_strike",
+      "area": "approach",
+      "title": "Approach strike",
+      "sub": "fat / thin contact",
+      "strokes": 1.7,
+      "area_blended": 3.45,
+      "side": null,
+      "evidence": [
+       "rounds"
+      ],
+      "drills": [
+       "D30",
+       "D29",
+       "D31",
+       "D05"
+      ],
+      "challenges": [
+       "CH_RAND_APP",
+       "CH_WEDGE_LADDER"
+      ]
+     },
+     {
       "id": "tee_left",
       "area": "driving",
       "title": "Tee ball left",
       "sub": "slice side",
-      "strokes": 1.45,
+      "strokes": 1.62,
+      "area_blended": 2.38,
       "side": "left",
       "evidence": [
        "rounds",
@@ -5516,15 +5649,17 @@
        "D09"
       ],
       "challenges": [
-       "CH_GATE_DR"
+       "CH_RAND_TEE",
+       "CH_FAIRWAY_14"
       ]
      },
      {
       "id": "blowups",
       "area": "driving",
-      "title": "Blow-up holes",
-      "sub": "setup and safe miss",
-      "strokes": 1.15,
+      "title": "Penalty & blow-up control",
+      "sub": "DECADE target & recovery",
+      "strokes": 1.07,
+      "area_blended": 2.38,
       "side": null,
       "evidence": [
        "rounds"
@@ -5534,49 +5669,8 @@
        "AS02"
       ],
       "challenges": [
-       "CH_FAIRWAY_14"
-      ]
-     },
-     {
-      "id": "approach_line",
-      "area": "approach",
-      "title": "Approach offline",
-      "sub": "start line",
-      "strokes": 1.06,
-      "side": "left",
-      "evidence": [
-       "rounds",
-       "mevo"
-      ],
-      "drills": [
-       "AS02",
-       "D10",
-       "D08",
-       "D09"
-      ],
-      "challenges": [
-       "CH_7I_BOX"
-      ]
-     },
-     {
-      "id": "approach_strike",
-      "area": "approach",
-      "title": "Approach short",
-      "sub": "fat / thin strike",
-      "strokes": 1.02,
-      "side": null,
-      "evidence": [
-       "rounds"
-      ],
-      "drills": [
-       "D30",
-       "D29",
-       "D31",
-       "D05"
-      ],
-      "challenges": [
-       "CH_7I_BOX",
-       "CH_WEDGE_LADDER"
+       "CH_FAIRWAY_14",
+       "CH_RAND_TEE"
       ]
      },
      {
@@ -5584,7 +5678,8 @@
       "area": "driving",
       "title": "Tee ball right",
       "sub": "hook side",
-      "strokes": 0.68,
+      "strokes": 0.76,
+      "area_blended": 2.38,
       "side": "right",
       "evidence": [
        "rounds",
@@ -5598,10 +5693,84 @@
        "D13"
       ],
       "challenges": [
-       "CH_GATE_DR"
+       "CH_RAND_TEE",
+       "CH_FAIRWAY_14"
+      ]
+     },
+     {
+      "id": "short_game",
+      "area": "short_game",
+      "title": "Up & downs",
+      "sub": "chips and pitches",
+      "strokes": 2.01,
+      "area_blended": 2.01,
+      "side": null,
+      "evidence": [
+       "rounds"
+      ],
+      "drills": [
+       "D24",
+       "D30",
+       "D22",
+       "D23"
+      ],
+      "challenges": [
+       "CH_CHIP_ZONE",
+       "CH_UPDOWN_9"
       ]
      }
     ],
+    "ranking": {
+     "n_rounds": 4,
+     "weight": 0.44,
+     "confidence": "Medium",
+     "estimate": true,
+     "sources": [
+      "proxy"
+     ],
+     "incumbent": null,
+     "primary": "putting",
+     "hysteresis_held": false,
+     "flipped": false,
+     "challenger": null,
+     "challenger_margin": 0.0,
+     "hysteresis_margin": 0.5,
+     "hysteresis_min_rounds": 5,
+     "areas": [
+      {
+       "id": "putting",
+       "name": "Putting",
+       "observed": 6.6,
+       "prior": 1.4,
+       "blended": 3.71,
+       "sg": -6.6
+      },
+      {
+       "id": "approach",
+       "name": "Approach",
+       "observed": 2.77,
+       "prior": 4.0,
+       "blended": 3.45,
+       "sg": -2.77
+      },
+      {
+       "id": "driving",
+       "name": "Driving",
+       "observed": 2.1,
+       "prior": 2.6,
+       "blended": 2.38,
+       "sg": -2.1
+      },
+      {
+       "id": "short_game",
+       "name": "Short Game",
+       "observed": 2.03,
+       "prior": 2.0,
+       "blended": 2.01,
+       "sg": -2.03
+      }
+     ]
+    },
     "tee_counts": {
      "left": 36,
      "right": 17
@@ -5622,66 +5791,66 @@
        {
         "key": "w1-s1",
         "week": 1,
-        "cat": "short_game",
-        "minutes": 60,
+        "cat": "lag_putting",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D24"
+          "min": 12,
+          "drill": "PT01"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_CHIP_ZONE"
+          "min": 15,
+          "challenge": "CH_LAG_LADDER"
          }
         ]
        },
        {
         "key": "w1-s2",
         "week": 1,
-        "cat": "lag_putting",
-        "minutes": 60,
+        "cat": "approach_line",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "PT01"
+          "min": 12,
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_LAG_LADDER"
+          "min": 15,
+          "challenge": "CH_RAND_APP"
          }
         ]
        },
        {
         "key": "w1-s3",
         "week": 1,
-        "cat": "tee_left",
-        "minutes": 60,
+        "cat": "approach_strike",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "AS02"
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_DR"
+          "min": 15,
+          "challenge": "CH_RAND_APP"
          }
         ]
        }
@@ -5693,66 +5862,66 @@
        {
         "key": "w2-s1",
         "week": 2,
-        "cat": "short_game",
-        "minutes": 60,
+        "cat": "lag_putting",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D30"
+          "min": 12,
+          "drill": "PT01"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_UPDOWN_9"
+          "min": 15,
+          "challenge": "CH_GATE_4FT"
          }
         ]
        },
        {
         "key": "w2-s2",
         "week": 2,
-        "cat": "lag_putting",
-        "minutes": 60,
+        "cat": "approach_line",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "WG01"
+          "min": 12,
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_4FT"
+          "min": 15,
+          "challenge": "CH_WEDGE_LADDER"
          }
         ]
        },
        {
         "key": "w2-s3",
         "week": 2,
-        "cat": "tee_left",
-        "minutes": 60,
+        "cat": "approach_strike",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D08"
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_DR"
+          "min": 15,
+          "challenge": "CH_WEDGE_LADDER"
          }
         ]
        }
@@ -5764,66 +5933,66 @@
        {
         "key": "w3-s1",
         "week": 3,
-        "cat": "short_game",
-        "minutes": 60,
+        "cat": "lag_putting",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D22"
+          "min": 12,
+          "drill": "PT01"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_CHIP_ZONE"
+          "min": 15,
+          "challenge": "CH_LAG_LADDER"
          }
         ]
        },
        {
         "key": "w3-s2",
         "week": 3,
-        "cat": "lag_putting",
-        "minutes": 60,
+        "cat": "approach_line",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "PT02"
+          "min": 12,
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_LAG_LADDER"
+          "min": 15,
+          "challenge": "CH_RAND_APP"
          }
         ]
        },
        {
         "key": "w3-s3",
         "week": 3,
-        "cat": "tee_left",
-        "minutes": 60,
+        "cat": "approach_strike",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D10"
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_DR"
+          "min": 15,
+          "challenge": "CH_RAND_APP"
          }
         ]
        }
@@ -5835,66 +6004,66 @@
        {
         "key": "w4-s1",
         "week": 4,
-        "cat": "short_game",
-        "minutes": 60,
+        "cat": "lag_putting",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D23"
+          "min": 12,
+          "drill": "PT01"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_UPDOWN_9"
+          "min": 15,
+          "challenge": "CH_GATE_4FT"
          }
         ]
        },
        {
         "key": "w4-s2",
         "week": 4,
-        "cat": "lag_putting",
-        "minutes": 60,
+        "cat": "approach_line",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "PT01"
+          "min": 12,
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_4FT"
+          "min": 15,
+          "challenge": "CH_WEDGE_LADDER"
          }
         ]
        },
        {
         "key": "w4-s3",
         "week": 4,
-        "cat": "tee_left",
-        "minutes": 60,
+        "cat": "approach_strike",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D09"
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_DR"
+          "min": 15,
+          "challenge": "CH_WEDGE_LADDER"
          }
         ]
        }
@@ -5902,9 +6071,629 @@
      }
     ],
     "focus": [
-     "short_game",
      "lag_putting",
-     "tee_left"
+     "approach_line",
+     "approach_strike"
+    ],
+    "alloc": [
+     1,
+     1,
+     1
+    ],
+    "default_focus": false,
+    "sessions_per_week": 3,
+    "minutes": 30,
+    "tech_min": 15,
+    "challenge_min": 15,
+    "sim_min": 0
+   },
+   "plan_15": {
+    "weeks": [
+     {
+      "week": 1,
+      "sessions": [
+       {
+        "key": "w1-s1",
+        "week": 1,
+        "cat": "lag_putting",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w1-s2",
+        "week": 1,
+        "cat": "approach_line",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_RAND_APP"
+         }
+        ]
+       },
+       {
+        "key": "w1-s3",
+        "week": 1,
+        "cat": "approach_strike",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_RAND_APP"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 2,
+      "sessions": [
+       {
+        "key": "w2-s1",
+        "week": 2,
+        "cat": "lag_putting",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       },
+       {
+        "key": "w2-s2",
+        "week": 2,
+        "cat": "approach_line",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_WEDGE_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w2-s3",
+        "week": 2,
+        "cat": "approach_strike",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_WEDGE_LADDER"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 3,
+      "sessions": [
+       {
+        "key": "w3-s1",
+        "week": 3,
+        "cat": "lag_putting",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_LAG_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w3-s2",
+        "week": 3,
+        "cat": "approach_line",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_RAND_APP"
+         }
+        ]
+       },
+       {
+        "key": "w3-s3",
+        "week": 3,
+        "cat": "approach_strike",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_RAND_APP"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 4,
+      "sessions": [
+       {
+        "key": "w4-s1",
+        "week": 4,
+        "cat": "lag_putting",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_GATE_4FT"
+         }
+        ]
+       },
+       {
+        "key": "w4-s2",
+        "week": 4,
+        "cat": "approach_line",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_WEDGE_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w4-s3",
+        "week": 4,
+        "cat": "approach_strike",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_WEDGE_LADDER"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": [
+     "lag_putting",
+     "approach_line",
+     "approach_strike"
+    ],
+    "alloc": [
+     1,
+     1,
+     1
+    ],
+    "default_focus": false,
+    "sessions_per_week": 3,
+    "minutes": 15,
+    "tech_min": 0,
+    "challenge_min": 13,
+    "sim_min": 0
+   },
+   "plan_60": {
+    "weeks": [
+     {
+      "week": 1,
+      "sessions": [
+       {
+        "key": "w1-s1",
+        "week": 1,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_LAG_LADDER"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       },
+       {
+        "key": "w1-s2",
+        "week": 1,
+        "cat": "approach_line",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_RAND_APP"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       },
+       {
+        "key": "w1-s3",
+        "week": 1,
+        "cat": "approach_strike",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_RAND_APP"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 2,
+      "sessions": [
+       {
+        "key": "w2-s1",
+        "week": 2,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_GATE_4FT"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       },
+       {
+        "key": "w2-s2",
+        "week": 2,
+        "cat": "approach_line",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_WEDGE_LADDER"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       },
+       {
+        "key": "w2-s3",
+        "week": 2,
+        "cat": "approach_strike",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_WEDGE_LADDER"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 3,
+      "sessions": [
+       {
+        "key": "w3-s1",
+        "week": 3,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_LAG_LADDER"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       },
+       {
+        "key": "w3-s2",
+        "week": 3,
+        "cat": "approach_line",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_RAND_APP"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       },
+       {
+        "key": "w3-s3",
+        "week": 3,
+        "cat": "approach_strike",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_RAND_APP"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "week": 4,
+      "sessions": [
+       {
+        "key": "w4-s1",
+        "week": 4,
+        "cat": "lag_putting",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "PT01"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_GATE_4FT"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       },
+       {
+        "key": "w4-s2",
+        "week": 4,
+        "cat": "approach_line",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_WEDGE_LADDER"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       },
+       {
+        "key": "w4-s3",
+        "week": 4,
+        "cat": "approach_strike",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "D30"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_WEDGE_LADDER"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "focus": [
+     "lag_putting",
+     "approach_line",
+     "approach_strike"
     ],
     "alloc": [
      1,
@@ -5914,700 +6703,9 @@
     "default_focus": false,
     "sessions_per_week": 3,
     "minutes": 60,
-    "tech_min": 15,
-    "challenge_min": 40
-   },
-   "plan_2x45": {
-    "weeks": [
-     {
-      "week": 1,
-      "sessions": [
-       {
-        "key": "w1-s1",
-        "week": 1,
-        "cat": "short_game",
-        "minutes": 45,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 10,
-          "drill": "D24"
-         },
-         {
-          "kind": "challenge",
-          "min": 30,
-          "challenge": "CH_CHIP_ZONE"
-         }
-        ]
-       },
-       {
-        "key": "w1-s2",
-        "week": 1,
-        "cat": "lag_putting",
-        "minutes": 45,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 10,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 30,
-          "challenge": "CH_LAG_LADDER"
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "week": 2,
-      "sessions": [
-       {
-        "key": "w2-s1",
-        "week": 2,
-        "cat": "short_game",
-        "minutes": 45,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 10,
-          "drill": "D30"
-         },
-         {
-          "kind": "challenge",
-          "min": 30,
-          "challenge": "CH_UPDOWN_9"
-         }
-        ]
-       },
-       {
-        "key": "w2-s2",
-        "week": 2,
-        "cat": "lag_putting",
-        "minutes": 45,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 10,
-          "drill": "WG01"
-         },
-         {
-          "kind": "challenge",
-          "min": 30,
-          "challenge": "CH_GATE_4FT"
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "week": 3,
-      "sessions": [
-       {
-        "key": "w3-s1",
-        "week": 3,
-        "cat": "short_game",
-        "minutes": 45,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 10,
-          "drill": "D22"
-         },
-         {
-          "kind": "challenge",
-          "min": 30,
-          "challenge": "CH_CHIP_ZONE"
-         }
-        ]
-       },
-       {
-        "key": "w3-s2",
-        "week": 3,
-        "cat": "lag_putting",
-        "minutes": 45,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 10,
-          "drill": "PT02"
-         },
-         {
-          "kind": "challenge",
-          "min": 30,
-          "challenge": "CH_LAG_LADDER"
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "week": 4,
-      "sessions": [
-       {
-        "key": "w4-s1",
-        "week": 4,
-        "cat": "short_game",
-        "minutes": 45,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 10,
-          "drill": "D23"
-         },
-         {
-          "kind": "challenge",
-          "min": 30,
-          "challenge": "CH_UPDOWN_9"
-         }
-        ]
-       },
-       {
-        "key": "w4-s2",
-        "week": 4,
-        "cat": "lag_putting",
-        "minutes": 45,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 10,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 30,
-          "challenge": "CH_GATE_4FT"
-         }
-        ]
-       }
-      ]
-     }
-    ],
-    "focus": [
-     "short_game",
-     "lag_putting"
-    ],
-    "alloc": [
-     1,
-     1
-    ],
-    "default_focus": false,
-    "sessions_per_week": 2,
-    "minutes": 45,
-    "tech_min": 10,
-    "challenge_min": 30
-   },
-   "plan_5x90": {
-    "weeks": [
-     {
-      "week": 1,
-      "sessions": [
-       {
-        "key": "w1-s1",
-        "week": 1,
-        "cat": "short_game",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D24"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_CHIP_ZONE"
-         }
-        ]
-       },
-       {
-        "key": "w1-s2",
-        "week": 1,
-        "cat": "lag_putting",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_LAG_LADDER"
-         }
-        ]
-       },
-       {
-        "key": "w1-s3",
-        "week": 1,
-        "cat": "tee_left",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "AS02"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_GATE_DR"
-         }
-        ]
-       },
-       {
-        "key": "w1-s4",
-        "week": 1,
-        "cat": "short_game",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D30"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_UPDOWN_9"
-         }
-        ]
-       },
-       {
-        "key": "w1-s5",
-        "week": 1,
-        "cat": "lag_putting",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "WG01"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_GATE_4FT"
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "week": 2,
-      "sessions": [
-       {
-        "key": "w2-s1",
-        "week": 2,
-        "cat": "short_game",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D30"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_UPDOWN_9"
-         }
-        ]
-       },
-       {
-        "key": "w2-s2",
-        "week": 2,
-        "cat": "lag_putting",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "WG01"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_GATE_4FT"
-         }
-        ]
-       },
-       {
-        "key": "w2-s3",
-        "week": 2,
-        "cat": "tee_left",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D08"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_GATE_DR"
-         }
-        ]
-       },
-       {
-        "key": "w2-s4",
-        "week": 2,
-        "cat": "short_game",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D22"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_CHIP_ZONE"
-         }
-        ]
-       },
-       {
-        "key": "w2-s5",
-        "week": 2,
-        "cat": "lag_putting",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "PT02"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_LAG_LADDER"
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "week": 3,
-      "sessions": [
-       {
-        "key": "w3-s1",
-        "week": 3,
-        "cat": "short_game",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D22"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_CHIP_ZONE"
-         }
-        ]
-       },
-       {
-        "key": "w3-s2",
-        "week": 3,
-        "cat": "lag_putting",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "PT02"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_LAG_LADDER"
-         }
-        ]
-       },
-       {
-        "key": "w3-s3",
-        "week": 3,
-        "cat": "tee_left",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D10"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_GATE_DR"
-         }
-        ]
-       },
-       {
-        "key": "w3-s4",
-        "week": 3,
-        "cat": "short_game",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D23"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_UPDOWN_9"
-         }
-        ]
-       },
-       {
-        "key": "w3-s5",
-        "week": 3,
-        "cat": "lag_putting",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_GATE_4FT"
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "week": 4,
-      "sessions": [
-       {
-        "key": "w4-s1",
-        "week": 4,
-        "cat": "short_game",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D23"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_UPDOWN_9"
-         }
-        ]
-       },
-       {
-        "key": "w4-s2",
-        "week": 4,
-        "cat": "lag_putting",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_GATE_4FT"
-         }
-        ]
-       },
-       {
-        "key": "w4-s3",
-        "week": 4,
-        "cat": "tee_left",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D09"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_GATE_DR"
-         }
-        ]
-       },
-       {
-        "key": "w4-s4",
-        "week": 4,
-        "cat": "short_game",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "D24"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_CHIP_ZONE"
-         }
-        ]
-       },
-       {
-        "key": "w4-s5",
-        "week": 4,
-        "cat": "lag_putting",
-        "minutes": 90,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 5
-         },
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "WG01"
-         },
-         {
-          "kind": "challenge",
-          "min": 65,
-          "challenge": "CH_LAG_LADDER"
-         }
-        ]
-       }
-      ]
-     }
-    ],
-    "focus": [
-     "short_game",
-     "lag_putting",
-     "tee_left"
-    ],
-    "alloc": [
-     2,
-     2,
-     1
-    ],
-    "default_focus": false,
-    "sessions_per_week": 5,
-    "minutes": 90,
     "tech_min": 20,
-    "challenge_min": 65
+    "challenge_min": 20,
+    "sim_min": 20
    },
    "plan_default": {
     "weeks": [
@@ -6617,66 +6715,66 @@
        {
         "key": "w1-s1",
         "week": 1,
-        "cat": "tee_left",
-        "minutes": 60,
+        "cat": "approach_strike",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "AS02"
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_DR"
+          "min": 15,
+          "challenge": "CH_RAND_APP"
          }
         ]
        },
        {
         "key": "w1-s2",
         "week": 1,
-        "cat": "approach_strike",
-        "minutes": 60,
+        "cat": "tee_left",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D30"
+          "min": 12,
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_7I_BOX"
+          "min": 15,
+          "challenge": "CH_RAND_TEE"
          }
         ]
        },
        {
         "key": "w1-s3",
         "week": 1,
-        "cat": "lag_putting",
-        "minutes": 60,
+        "cat": "short_game",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "PT01"
+          "min": 12,
+          "drill": "D24"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_LAG_LADDER"
+          "min": 15,
+          "challenge": "CH_CHIP_ZONE"
          }
         ]
        }
@@ -6688,66 +6786,66 @@
        {
         "key": "w2-s1",
         "week": 2,
-        "cat": "tee_left",
-        "minutes": 60,
+        "cat": "approach_strike",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D08"
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_DR"
+          "min": 15,
+          "challenge": "CH_WEDGE_LADDER"
          }
         ]
        },
        {
         "key": "w2-s2",
         "week": 2,
-        "cat": "approach_strike",
-        "minutes": 60,
+        "cat": "tee_left",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D29"
+          "min": 12,
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_WEDGE_LADDER"
+          "min": 15,
+          "challenge": "CH_FAIRWAY_14"
          }
         ]
        },
        {
         "key": "w2-s3",
         "week": 2,
-        "cat": "lag_putting",
-        "minutes": 60,
+        "cat": "short_game",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "WG01"
+          "min": 12,
+          "drill": "D24"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_4FT"
+          "min": 15,
+          "challenge": "CH_UPDOWN_9"
          }
         ]
        }
@@ -6759,66 +6857,66 @@
        {
         "key": "w3-s1",
         "week": 3,
-        "cat": "tee_left",
-        "minutes": 60,
+        "cat": "approach_strike",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D10"
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_DR"
+          "min": 15,
+          "challenge": "CH_RAND_APP"
          }
         ]
        },
        {
         "key": "w3-s2",
         "week": 3,
-        "cat": "approach_strike",
-        "minutes": 60,
+        "cat": "tee_left",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D31"
+          "min": 12,
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_7I_BOX"
+          "min": 15,
+          "challenge": "CH_RAND_TEE"
          }
         ]
        },
        {
         "key": "w3-s3",
         "week": 3,
-        "cat": "lag_putting",
-        "minutes": 60,
+        "cat": "short_game",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "PT02"
+          "min": 12,
+          "drill": "D24"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_LAG_LADDER"
+          "min": 15,
+          "challenge": "CH_CHIP_ZONE"
          }
         ]
        }
@@ -6830,66 +6928,66 @@
        {
         "key": "w4-s1",
         "week": 4,
-        "cat": "tee_left",
-        "minutes": 60,
+        "cat": "approach_strike",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D09"
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_DR"
+          "min": 15,
+          "challenge": "CH_WEDGE_LADDER"
          }
         ]
        },
        {
         "key": "w4-s2",
         "week": 4,
-        "cat": "approach_strike",
-        "minutes": 60,
+        "cat": "tee_left",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "D05"
+          "min": 12,
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_WEDGE_LADDER"
+          "min": 15,
+          "challenge": "CH_FAIRWAY_14"
          }
         ]
        },
        {
         "key": "w4-s3",
         "week": 4,
-        "cat": "lag_putting",
-        "minutes": 60,
+        "cat": "short_game",
+        "minutes": 30,
         "steps": [
          {
           "kind": "warmup",
-          "min": 5
+          "min": 3
          },
          {
           "kind": "technique",
-          "min": 15,
-          "drill": "PT01"
+          "min": 12,
+          "drill": "D24"
          },
          {
           "kind": "challenge",
-          "min": 40,
-          "challenge": "CH_GATE_4FT"
+          "min": 15,
+          "challenge": "CH_UPDOWN_9"
          }
         ]
        }
@@ -6897,9 +6995,9 @@
      }
     ],
     "focus": [
-     "tee_left",
      "approach_strike",
-     "lag_putting"
+     "tee_left",
+     "short_game"
     ],
     "alloc": [
      1,
@@ -6908,9 +7006,10 @@
     ],
     "default_focus": true,
     "sessions_per_week": 3,
-    "minutes": 60,
+    "minutes": 30,
     "tech_min": 15,
-    "challenge_min": 40
+    "challenge_min": 15,
+    "sim_min": 0
    },
    "miss_mevo_only": {
     "categories": [
@@ -6920,6 +7019,7 @@
       "title": "Tee ball left",
       "sub": "slice side",
       "strokes": null,
+      "area_blended": 2.6,
       "side": "left",
       "evidence": [
        "mevo"
@@ -6931,15 +7031,17 @@
        "D09"
       ],
       "challenges": [
-       "CH_GATE_DR"
+       "CH_RAND_TEE",
+       "CH_FAIRWAY_14"
       ]
      },
      {
       "id": "approach_line",
       "area": "approach",
-      "title": "Approach offline",
-      "sub": "start line",
+      "title": "Approach start line",
+      "sub": "target dispersion",
       "strokes": null,
+      "area_blended": 4.0,
       "side": "left",
       "evidence": [
        "mevo"
@@ -6951,10 +7053,60 @@
        "D09"
       ],
       "challenges": [
-       "CH_7I_BOX"
+       "CH_RAND_APP",
+       "CH_WEDGE_LADDER"
       ]
      }
     ],
+    "ranking": {
+     "n_rounds": 0,
+     "weight": 0.0,
+     "confidence": "None",
+     "estimate": true,
+     "sources": [],
+     "incumbent": null,
+     "primary": "approach",
+     "hysteresis_held": false,
+     "flipped": false,
+     "challenger": null,
+     "challenger_margin": 0.0,
+     "hysteresis_margin": 0.5,
+     "hysteresis_min_rounds": 5,
+     "areas": [
+      {
+       "id": "approach",
+       "name": "Approach",
+       "observed": null,
+       "prior": 4.0,
+       "blended": 4.0,
+       "sg": null
+      },
+      {
+       "id": "driving",
+       "name": "Driving",
+       "observed": null,
+       "prior": 2.6,
+       "blended": 2.6,
+       "sg": null
+      },
+      {
+       "id": "short_game",
+       "name": "Short Game",
+       "observed": null,
+       "prior": 2.0,
+       "blended": 2.0,
+       "sg": null
+      },
+      {
+       "id": "putting",
+       "name": "Putting",
+       "observed": null,
+       "prior": 1.4,
+       "blended": 1.4,
+       "sg": null
+      }
+     ]
+    },
     "tee_counts": {
      "left": 0,
      "right": 0
@@ -6968,192 +7120,231 @@
     "n_shots": 84
    },
    "mevo_scores": {
-    "CH_GATE_DR": [
+    "CH_RAND_TEE": [
      {
-      "id": "CH_GATE_DR",
+      "id": "CH_RAND_TEE",
       "level": 1,
       "n": 10,
       "balls": 10,
       "complete": true,
       "score": 10,
       "max": 10,
+      "pct": 1.0,
+      "proximity_yd": 11.9,
+      "dispersion_yd": 29.0,
       "shots": [
        {
+        "club": "Dr",
         "carry": 203.6,
         "lat": 2.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 223.9,
         "lat": 22.9,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 223.4,
         "lat": 2.9,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 204.4,
         "lat": 19.0,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 193.9,
         "lat": 20.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 204.7,
         "lat": -3.4,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 184.8,
         "lat": 24.5,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 220.7,
         "lat": -4.0,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 216.7,
         "lat": 14.7,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 209.4,
         "lat": -4.5,
         "pts": 1
        }
       ],
-      "window": 25
+      "window": 26
      },
      {
-      "id": "CH_GATE_DR",
+      "id": "CH_RAND_TEE",
       "level": 3,
       "n": 10,
       "balls": 10,
       "complete": true,
-      "score": 6,
+      "score": 7,
       "max": 10,
+      "pct": 0.7,
+      "proximity_yd": 11.9,
+      "dispersion_yd": 29.0,
       "shots": [
        {
+        "club": "Dr",
         "carry": 203.6,
         "lat": 2.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 223.9,
         "lat": 22.9,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 223.4,
         "lat": 2.9,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 204.4,
         "lat": 19.0,
-        "pts": 0
+        "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 193.9,
         "lat": 20.3,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 204.7,
         "lat": -3.4,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 184.8,
         "lat": 24.5,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 220.7,
         "lat": -4.0,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 216.7,
         "lat": 14.7,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 209.4,
         "lat": -4.5,
         "pts": 1
        }
       ],
-      "window": 16
+      "window": 19
      },
      {
-      "id": "CH_GATE_DR",
+      "id": "CH_RAND_TEE",
       "level": 5,
       "n": 10,
       "balls": 10,
       "complete": true,
       "score": 5,
       "max": 10,
+      "pct": 0.5,
+      "proximity_yd": 11.9,
+      "dispersion_yd": 29.0,
       "shots": [
        {
+        "club": "Dr",
         "carry": 203.6,
         "lat": 2.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 223.9,
         "lat": 22.9,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 223.4,
         "lat": 2.9,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 204.4,
         "lat": 19.0,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 193.9,
         "lat": 20.3,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 204.7,
         "lat": -3.4,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 184.8,
         "lat": 24.5,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 220.7,
         "lat": -4.0,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 216.7,
         "lat": 14.7,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 209.4,
         "lat": -4.5,
         "pts": 1
        }
       ],
-      "window": 10
+      "window": 14
      }
     ],
     "CH_FAIRWAY_14": [
@@ -7165,73 +7356,90 @@
       "complete": true,
       "score": 14,
       "max": 14,
+      "pct": 1.0,
+      "proximity_yd": 11.5,
+      "dispersion_yd": 33.9,
       "shots": [
        {
+        "club": "Dr",
         "carry": 203.6,
         "lat": 2.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 223.9,
         "lat": 22.9,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 223.4,
         "lat": 2.9,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 204.4,
         "lat": 19.0,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 193.9,
         "lat": 20.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 204.7,
         "lat": -3.4,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 184.8,
         "lat": 24.5,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 220.7,
         "lat": -4.0,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 216.7,
         "lat": 14.7,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 209.4,
         "lat": -4.5,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 210.1,
         "lat": -0.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 213.2,
         "lat": 19.5,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 223.2,
         "lat": 13.8,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 178.5,
         "lat": -9.4,
         "pts": 1
@@ -7245,81 +7453,98 @@
       "n": 14,
       "balls": 14,
       "complete": true,
-      "score": 11,
+      "score": 12,
       "max": 14,
+      "pct": 0.86,
+      "proximity_yd": 11.5,
+      "dispersion_yd": 33.9,
       "shots": [
        {
+        "club": "Dr",
         "carry": 203.6,
         "lat": 2.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 223.9,
         "lat": 22.9,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 223.4,
         "lat": 2.9,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 204.4,
         "lat": 19.0,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 193.9,
         "lat": 20.3,
-        "pts": 0
+        "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 204.7,
         "lat": -3.4,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 184.8,
         "lat": 24.5,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 220.7,
         "lat": -4.0,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 216.7,
         "lat": 14.7,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 209.4,
         "lat": -4.5,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 210.1,
         "lat": -0.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 213.2,
         "lat": 19.5,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 223.2,
         "lat": 13.8,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 178.5,
         "lat": -9.4,
         "pts": 1
        }
       ],
-      "window": 20
+      "window": 21
      },
      {
       "id": "CH_FAIRWAY_14",
@@ -7329,73 +7554,90 @@
       "complete": true,
       "score": 9,
       "max": 14,
+      "pct": 0.64,
+      "proximity_yd": 11.5,
+      "dispersion_yd": 33.9,
       "shots": [
        {
+        "club": "Dr",
         "carry": 203.6,
         "lat": 2.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 223.9,
         "lat": 22.9,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 223.4,
         "lat": 2.9,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 204.4,
         "lat": 19.0,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 193.9,
         "lat": 20.3,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 204.7,
         "lat": -3.4,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 184.8,
         "lat": 24.5,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 220.7,
         "lat": -4.0,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 216.7,
         "lat": 14.7,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 209.4,
         "lat": -4.5,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 210.1,
         "lat": -0.3,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 213.2,
         "lat": 19.5,
         "pts": 0
        },
        {
+        "club": "Dr",
         "carry": 223.2,
         "lat": 13.8,
         "pts": 1
        },
        {
+        "club": "Dr",
         "carry": 178.5,
         "lat": -9.4,
         "pts": 1
@@ -7404,198 +7646,237 @@
       "window": 15
      }
     ],
-    "CH_7I_BOX": [
+    "CH_RAND_APP": [
      {
-      "id": "CH_7I_BOX",
+      "id": "CH_RAND_APP",
       "level": 1,
       "n": 10,
       "balls": 10,
       "complete": true,
-      "score": 9,
+      "score": 7,
       "max": 10,
+      "pct": 0.7,
+      "proximity_yd": 8.2,
+      "dispersion_yd": 31.9,
       "shots": [
        {
-        "carry": 144.4,
-        "lat": 10.0,
+        "club": "5i",
+        "carry": 159.6,
+        "lat": 0.6,
         "pts": 1
        },
        {
-        "carry": 134.7,
-        "lat": 9.2,
+        "club": "5i",
+        "carry": 161.1,
+        "lat": -2.3,
         "pts": 1
        },
        {
-        "carry": 139.0,
-        "lat": 2.6,
+        "club": "5i",
+        "carry": 159.6,
+        "lat": 2.1,
         "pts": 1
        },
        {
-        "carry": 137.5,
-        "lat": -2.9,
+        "club": "5i",
+        "carry": 159.1,
+        "lat": -2.1,
         "pts": 1
        },
        {
-        "carry": 114.7,
-        "lat": -4.8,
+        "club": "5i",
+        "carry": 136.4,
+        "lat": -10.7,
         "pts": 0
        },
        {
-        "carry": 134.2,
-        "lat": -0.5,
+        "club": "5i",
+        "carry": 166.0,
+        "lat": -24.0,
+        "pts": 0
+       },
+       {
+        "club": "5i",
+        "carry": 168.8,
+        "lat": -16.6,
+        "pts": 0
+       },
+       {
+        "club": "5i",
+        "carry": 161.3,
+        "lat": -4.9,
         "pts": 1
        },
        {
-        "carry": 137.3,
-        "lat": 13.7,
+        "club": "5i",
+        "carry": 148.0,
+        "lat": -10.6,
         "pts": 1
        },
        {
-        "carry": 141.9,
-        "lat": -8.4,
-        "pts": 1
-       },
-       {
-        "carry": 134.9,
-        "lat": 1.5,
-        "pts": 1
-       },
-       {
-        "carry": 140.7,
-        "lat": 7.5,
+        "club": "5i",
+        "carry": 155.6,
+        "lat": 7.9,
         "pts": 1
        }
       ],
-      "window": 15,
-      "depth": 15,
-      "stock": 137.4
+      "window": 16,
+      "depth": 16,
+      "stock": 159.6
      },
      {
-      "id": "CH_7I_BOX",
+      "id": "CH_RAND_APP",
       "level": 3,
       "n": 10,
       "balls": 10,
       "complete": true,
-      "score": 8,
+      "score": 7,
       "max": 10,
+      "pct": 0.7,
+      "proximity_yd": 8.2,
+      "dispersion_yd": 31.9,
       "shots": [
        {
-        "carry": 144.4,
-        "lat": 10.0,
+        "club": "5i",
+        "carry": 159.6,
+        "lat": 0.6,
         "pts": 1
        },
        {
-        "carry": 134.7,
-        "lat": 9.2,
+        "club": "5i",
+        "carry": 161.1,
+        "lat": -2.3,
         "pts": 1
        },
        {
-        "carry": 139.0,
-        "lat": 2.6,
+        "club": "5i",
+        "carry": 159.6,
+        "lat": 2.1,
         "pts": 1
        },
        {
-        "carry": 137.5,
-        "lat": -2.9,
+        "club": "5i",
+        "carry": 159.1,
+        "lat": -2.1,
         "pts": 1
        },
        {
-        "carry": 114.7,
-        "lat": -4.8,
+        "club": "5i",
+        "carry": 136.4,
+        "lat": -10.7,
         "pts": 0
        },
        {
-        "carry": 134.2,
-        "lat": -0.5,
-        "pts": 1
-       },
-       {
-        "carry": 137.3,
-        "lat": 13.7,
+        "club": "5i",
+        "carry": 166.0,
+        "lat": -24.0,
         "pts": 0
        },
        {
-        "carry": 141.9,
-        "lat": -8.4,
+        "club": "5i",
+        "carry": 168.8,
+        "lat": -16.6,
+        "pts": 0
+       },
+       {
+        "club": "5i",
+        "carry": 161.3,
+        "lat": -4.9,
         "pts": 1
        },
        {
-        "carry": 134.9,
-        "lat": 1.5,
+        "club": "5i",
+        "carry": 148.0,
+        "lat": -10.6,
         "pts": 1
        },
        {
-        "carry": 140.7,
-        "lat": 7.5,
+        "club": "5i",
+        "carry": 155.6,
+        "lat": 7.9,
         "pts": 1
        }
       ],
-      "window": 10,
-      "depth": 10,
-      "stock": 137.4
+      "window": 12,
+      "depth": 12,
+      "stock": 159.6
      },
      {
-      "id": "CH_7I_BOX",
+      "id": "CH_RAND_APP",
       "level": 5,
       "n": 10,
       "balls": 10,
       "complete": true,
-      "score": 4,
+      "score": 6,
       "max": 10,
+      "pct": 0.6,
+      "proximity_yd": 8.2,
+      "dispersion_yd": 31.9,
       "shots": [
        {
-        "carry": 144.4,
-        "lat": 10.0,
-        "pts": 0
-       },
-       {
-        "carry": 134.7,
-        "lat": 9.2,
-        "pts": 0
-       },
-       {
-        "carry": 139.0,
-        "lat": 2.6,
+        "club": "5i",
+        "carry": 159.6,
+        "lat": 0.6,
         "pts": 1
        },
        {
-        "carry": 137.5,
-        "lat": -2.9,
+        "club": "5i",
+        "carry": 161.1,
+        "lat": -2.3,
         "pts": 1
        },
        {
-        "carry": 114.7,
-        "lat": -4.8,
-        "pts": 0
-       },
-       {
-        "carry": 134.2,
-        "lat": -0.5,
+        "club": "5i",
+        "carry": 159.6,
+        "lat": 2.1,
         "pts": 1
        },
        {
-        "carry": 137.3,
-        "lat": 13.7,
-        "pts": 0
-       },
-       {
-        "carry": 141.9,
-        "lat": -8.4,
-        "pts": 0
-       },
-       {
-        "carry": 134.9,
-        "lat": 1.5,
+        "club": "5i",
+        "carry": 159.1,
+        "lat": -2.1,
         "pts": 1
        },
        {
-        "carry": 140.7,
-        "lat": 7.5,
+        "club": "5i",
+        "carry": 136.4,
+        "lat": -10.7,
         "pts": 0
+       },
+       {
+        "club": "5i",
+        "carry": 166.0,
+        "lat": -24.0,
+        "pts": 0
+       },
+       {
+        "club": "5i",
+        "carry": 168.8,
+        "lat": -16.6,
+        "pts": 0
+       },
+       {
+        "club": "5i",
+        "carry": 161.3,
+        "lat": -4.9,
+        "pts": 1
+       },
+       {
+        "club": "5i",
+        "carry": 148.0,
+        "lat": -10.6,
+        "pts": 0
+       },
+       {
+        "club": "5i",
+        "carry": 155.6,
+        "lat": 7.9,
+        "pts": 1
        }
       ],
-      "window": 7,
-      "depth": 7,
-      "stock": 137.4
+      "window": 8,
+      "depth": 8,
+      "stock": 159.6
      }
     ],
     "CH_WEDGE_LADDER": [
@@ -7607,56 +7888,68 @@
       "complete": true,
       "score": 2,
       "max": 18,
+      "pct": 0.11,
+      "proximity_yd": 3.0,
+      "dispersion_yd": 9.3,
       "shots": [
        {
+        "club": "PW",
         "carry": 107.9,
         "lat": 5.1,
         "target": 50,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 106.9,
         "lat": -3.5,
         "target": 70,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 109.2,
         "lat": 1.5,
         "target": 90,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 102.7,
         "lat": 1.2,
         "target": 50,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 71.3,
         "lat": 5.8,
         "target": 70,
         "pts": 2
        },
        {
+        "club": "PW",
         "carry": 104.4,
         "lat": 5.0,
         "target": 90,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 99.3,
         "lat": -3.0,
         "target": 50,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 105.0,
         "lat": -0.5,
         "target": 70,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 102.2,
         "lat": 1.2,
         "target": 90,
@@ -7674,56 +7967,68 @@
       "complete": true,
       "score": 2,
       "max": 18,
+      "pct": 0.11,
+      "proximity_yd": 3.0,
+      "dispersion_yd": 9.3,
       "shots": [
        {
+        "club": "PW",
         "carry": 107.9,
         "lat": 5.1,
         "target": 50,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 106.9,
         "lat": -3.5,
         "target": 70,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 109.2,
         "lat": 1.5,
         "target": 90,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 102.7,
         "lat": 1.2,
         "target": 50,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 71.3,
         "lat": 5.8,
         "target": 70,
         "pts": 2
        },
        {
+        "club": "PW",
         "carry": 104.4,
         "lat": 5.0,
         "target": 90,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 99.3,
         "lat": -3.0,
         "target": 50,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 105.0,
         "lat": -0.5,
         "target": 70,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 102.2,
         "lat": 1.2,
         "target": 90,
@@ -7741,56 +8046,68 @@
       "complete": true,
       "score": 2,
       "max": 18,
+      "pct": 0.11,
+      "proximity_yd": 3.0,
+      "dispersion_yd": 9.3,
       "shots": [
        {
+        "club": "PW",
         "carry": 107.9,
         "lat": 5.1,
         "target": 50,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 106.9,
         "lat": -3.5,
         "target": 70,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 109.2,
         "lat": 1.5,
         "target": 90,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 102.7,
         "lat": 1.2,
         "target": 50,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 71.3,
         "lat": 5.8,
         "target": 70,
         "pts": 2
        },
        {
+        "club": "PW",
         "carry": 104.4,
         "lat": 5.0,
         "target": 90,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 99.3,
         "lat": -3.0,
         "target": 50,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 105.0,
         "lat": -0.5,
         "target": 70,
         "pts": 0
        },
        {
+        "club": "PW",
         "carry": 102.2,
         "lat": 1.2,
         "target": 90,
@@ -7803,27 +8120,27 @@
     ]
    },
    "levels": {
-    "CH_GATE_DR": {
-     "id": "CH_GATE_DR",
-     "level": 3,
+    "CH_RAND_TEE": {
+     "id": "CH_RAND_TEE",
+     "level": 2,
+     "passes": 1,
+     "need": 2,
+     "target": 7,
+     "pb": 7,
+     "last": 6,
+     "avg5": 6.4,
+     "n": 7,
+     "leveled_up": false
+    },
+    "CH_RAND_APP": {
+     "id": "CH_RAND_APP",
+     "level": 2,
      "passes": 0,
      "need": 2,
      "target": 7,
      "pb": 7,
      "last": 5,
-     "avg5": 6.0,
-     "n": 7,
-     "leveled_up": false
-    },
-    "CH_7I_BOX": {
-     "id": "CH_7I_BOX",
-     "level": 2,
-     "passes": 0,
-     "need": 2,
-     "target": 5,
-     "pb": 6,
-     "last": 4,
-     "avg5": 4.4,
+     "avg5": 5.6,
      "n": 5,
      "leveled_up": false
     },
@@ -7835,7 +8152,7 @@
      "target": 6,
      "pb": 6,
      "last": 6,
-     "avg5": 5.0,
+     "avg5": 5.7,
      "n": 3,
      "leveled_up": true
     },
@@ -7844,38 +8161,38 @@
      "level": 2,
      "passes": 0,
      "need": 2,
-     "target": 12,
-     "pb": 13,
-     "last": 13,
-     "avg5": 11.3,
+     "target": 21,
+     "pb": 21,
+     "last": 21,
+     "avg5": 18.8,
      "n": 4,
-     "leveled_up": false
+     "leveled_up": true
     }
    },
    "index": {
-    "index": 14.4,
+    "index": 9.7,
     "rows": [
      {
-      "id": "CH_GATE_DR",
-      "plays_like": 12.0,
-      "level": 3,
+      "id": "CH_RAND_TEE",
+      "plays_like": 10.8,
+      "level": 2,
       "pb": 7
      },
      {
-      "id": "CH_7I_BOX",
-      "plays_like": 13.8,
+      "id": "CH_RAND_APP",
+      "plays_like": 10.2,
       "level": 2,
-      "pb": 6
+      "pb": 7
      },
      {
       "id": "CH_CHIP_ZONE",
-      "plays_like": 16.8,
+      "plays_like": 4.8,
       "level": 2,
-      "pb": 13
+      "pb": 21
      },
      {
       "id": "CH_LAG_LADDER",
-      "plays_like": 15.0,
+      "plays_like": 12.9,
       "level": 2,
       "pb": 6
      }
@@ -7942,22 +8259,22 @@
    ],
    "plays_like": [
     [
-     "CH_GATE_DR",
+     "CH_RAND_TEE",
      0,
      25.0
     ],
     [
-     "CH_GATE_DR",
+     "CH_RAND_TEE",
      5,
      15.0
     ],
     [
-     "CH_GATE_DR",
+     "CH_RAND_TEE",
      7.5,
      6.8
     ],
     [
-     "CH_GATE_DR",
+     "CH_RAND_TEE",
      10,
      0.0
     ],
@@ -7982,22 +8299,22 @@
      0.0
     ],
     [
-     "CH_7I_BOX",
+     "CH_RAND_APP",
      0,
      25.0
     ],
     [
-     "CH_7I_BOX",
+     "CH_RAND_APP",
      4,
      15.0
     ],
     [
-     "CH_7I_BOX",
+     "CH_RAND_APP",
      6.5,
      6.8
     ],
     [
-     "CH_7I_BOX",
+     "CH_RAND_APP",
      10,
      0.0
     ],
@@ -8102,17 +8419,160 @@
      0.0
     ]
    ],
-   "goal_bench": {
-    "label": "9 handicap",
-    "milestone": "Goal",
-    "fir_pct": 0.492,
-    "gir_pct": 0.384,
-    "up_and_down_pct": 0.33,
-    "putts_per_round": 30.82,
-    "three_putts_per_round": 1.368,
-    "penalties_per_round": 1.454,
-    "blowups_per_round": 1.2,
-    "over_par": 9.58
+   "hyst_hold": {
+    "n_rounds": 1,
+    "weight": 0.17,
+    "confidence": "Low",
+    "estimate": true,
+    "sources": [
+     "proxy"
+    ],
+    "incumbent": "driving",
+    "primary": "driving",
+    "hysteresis_held": true,
+    "flipped": false,
+    "challenger": "approach",
+    "challenger_margin": 1.31,
+    "hysteresis_margin": 0.5,
+    "hysteresis_min_rounds": 5,
+    "areas": [
+     {
+      "id": "driving",
+      "name": "Driving",
+      "observed": 2.35,
+      "prior": 2.6,
+      "blended": 2.56,
+      "sg": -2.35
+     },
+     {
+      "id": "approach",
+      "name": "Approach",
+      "observed": 3.22,
+      "prior": 4.0,
+      "blended": 3.87,
+      "sg": -3.22
+     },
+     {
+      "id": "putting",
+      "name": "Putting",
+      "observed": 6.56,
+      "prior": 1.4,
+      "blended": 2.26,
+      "sg": -6.56
+     },
+     {
+      "id": "short_game",
+      "name": "Short Game",
+      "observed": 2.28,
+      "prior": 2.0,
+      "blended": 2.05,
+      "sg": -2.28
+     }
+    ]
+   },
+   "hyst_5": {
+    "n_rounds": 4,
+    "weight": 0.44,
+    "confidence": "Medium",
+    "estimate": true,
+    "sources": [
+     "proxy"
+    ],
+    "incumbent": "putting",
+    "primary": "putting",
+    "hysteresis_held": false,
+    "flipped": false,
+    "challenger": null,
+    "challenger_margin": 0.0,
+    "hysteresis_margin": 0.5,
+    "hysteresis_min_rounds": 5,
+    "areas": [
+     {
+      "id": "putting",
+      "name": "Putting",
+      "observed": 6.6,
+      "prior": 1.4,
+      "blended": 3.71,
+      "sg": -6.6
+     },
+     {
+      "id": "approach",
+      "name": "Approach",
+      "observed": 2.77,
+      "prior": 4.0,
+      "blended": 3.45,
+      "sg": -2.77
+     },
+     {
+      "id": "driving",
+      "name": "Driving",
+      "observed": 2.1,
+      "prior": 2.6,
+      "blended": 2.38,
+      "sg": -2.1
+     },
+     {
+      "id": "short_game",
+      "name": "Short Game",
+      "observed": 2.03,
+      "prior": 2.0,
+      "blended": 2.01,
+      "sg": -2.03
+     }
+    ]
+   },
+   "loop_esc": {
+    "decision": "ESCALATE",
+    "locked": false,
+    "cur_level": 1,
+    "next_level": 2,
+    "window_tighten_pct": 15,
+    "drill_id": "AS02",
+    "retest_due": false,
+    "needs_lesson_packet": false,
+    "reason": "Passed 2 straight transfer retests at L1 (>=65%). Advancing to L2 (15% tighter window)."
+   },
+   "loop_swap": {
+    "decision": "SWAP_DRILL",
+    "locked": false,
+    "demote_drill": "AS02",
+    "demote_until": "2027-03-19",
+    "next_drill": "D08",
+    "improvement_pct": 2.0,
+    "retest_due": true,
+    "needs_lesson_packet": false,
+    "reason": "4 sessions on AS02 with <5% movement (2.0%). Swapping to D08 (60-day demotion)."
+   },
+   "loop_plat": {
+    "decision": "PLATEAU_COACH",
+    "locked": false,
+    "drill_id": "D10",
+    "demoted_count": 2,
+    "retest_due": false,
+    "needs_lesson_packet": true,
+    "reason": "2 drills failed or 0d flat on driving. Time for a coach lesson \u2014 1-page packet ready."
+   },
+   "loop_lock": {
+    "decision": "COACH_LOCK",
+    "locked": true,
+    "priority_area": "approach",
+    "priority_text": "Low point control",
+    "drill_id": "D30",
+    "next_lesson_date": "2027-03-01",
+    "retest_due": false,
+    "needs_lesson_packet": false,
+    "reason": "Coach Lock active until 2027-03-01. Noisy rounds will not override your lesson plan."
+   },
+   "sim_sample": {
+    "holes": 2,
+    "shots": 4,
+    "hits": 2,
+    "misses": 1,
+    "penalties": 1,
+    "hit_pct": 50,
+    "par": 8,
+    "score": 9,
+    "to_par": 1
    }
   }
  },
