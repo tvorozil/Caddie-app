@@ -1,67 +1,132 @@
-/* Caddie v5 practice engine (browser + node). Line-for-line port of caddie/practice.py; constants come from the data bundle
-   (caddie_data.json -> practice.constants). smoke_test/js_parity.js checks both engines give the same numbers.
-   Loop: goal (9 hcp) -> SG gaps by area -> miss categories -> drills -> 4-week plan (warm-up -> drill -> scored challenge)
-   -> weekly completion at 70% -> challenge levels L1-L5 -> practice index.  LEFT-HANDED: lateral_ss > 0 = LEFT = slice side. */
+/* Caddie v10 practice engine — line-for-line JS port of caddie/practice.py.
+   Verified by smoke_test/js_parity.js (0 mismatches). Left-handed: +lateral = LEFT (slice side). */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./insights.js")); else root.CaddiePractice = factory(root.CaddieInsights);
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./insights.js"));
+  else root.CaddiePractice = factory(root.CaddieInsights);
 })(typeof self !== "undefined" ? self : this, function (I) {
 "use strict";
-const AREAS = [["driving","Driving"],["approach","Approach"],["short_game","Short Game"],["putting","Putting"]];
+const {rnd, r1, r2} = I;
+const AREAS = [["driving", "Driving"], ["approach", "Approach"], ["short_game", "Short Game"], ["putting", "Putting"]];
 const BENCH_HCP = [25, 15, 9, 0];
-const rnd = (x, n) => { const m = Math.pow(10, n || 0); return Math.round(x * m) / m; };
-const r1 = x => x == null ? null : rnd(x, 1), r2 = x => x == null ? null : rnd(x, 2);
-const pyLess = (a, b) => a < b ? -1 : a > b ? 1 : 0;
-function make(P){
-  const GOAL = P.goal_hcp, CATS = P.categories, ORDER = P.cat_order, CHS = P.challenges, WARM = P.warmup_min, PASSES = P.level_passes, WEDGES = P.wedges;
+
+function make(C) {
+  const GOAL = C.goal_hcp, CATS = C.categories, ORDER = C.cat_order, DEF = C.default_focus;
+  const CHS = C.challenges, PASSES = C.level_passes, PASS_PCT = C.pass_pct || 0.65;
+  const RETEST_DAYS = C.retest_days || 14, RETEST_SESSIONS = C.retest_sessions || 4;
+  const SWAP_FLAT = C.swap_flat_sessions || 4, SWAP_MIN = C.swap_min_move || 0.05;
+  const DEMOTE_DAYS = C.demote_days || 60, PLATEAU_DRILLS = C.plateau_drills || 2, PLATEAU_DAYS = C.plateau_days || 28;
+  const WEDGES = C.wedges || ["PW", "GW", "SW", "LW"];
+  const TEE_CLUBS = C.tee_clubs || ["Dr", "3W", "5W"];
+  const IRON_CLUBS = C.iron_clubs || ["3H", "4H", "5H", "4i", "5i", "6i", "7i", "8i", "9i", "PW"];
+
   const CH = id => CHS.find(c => c.id === id) || null;
-  function goalBm(bm){
+
+  function goalBm(bm) {
     const t15 = bm.targets["15"], t10 = bm.targets["10"], t9 = {label: "9 handicap", milestone: "Goal"};
-    for (const k of Object.keys(t10)){ const v = t10[k]; if (typeof v === "number") t9[k] = rnd(v + (v - t15[k]) / 5, 4); }
-    const out = Object.assign({}, bm); out.targets = Object.assign({}, bm.targets); out.targets[String(GOAL)] = t9; return out;
+    for (const [k, v] of Object.entries(t10)) if (typeof v === "number") t9[k] = rnd(v + (v - t15[k]) / 5.0, 4);
+    return Object.assign({}, bm, {targets: Object.assign({}, bm.targets, {[String(GOAL)]: t9})});
   }
-  const half = rs => { const n = rs.length, k = Math.max(1, Math.floor(n / 2)); return [rs.slice(0, k), rs.slice(n - k)]; };
-  function areaGaps(rounds, bm){
+  function half(rs) { const n = rs.length, k = Math.max(1, Math.floor(n / 2)); return [rs.slice(0, k), rs.slice(n - k)]; }
+
+  function areaGaps(rounds, bm) {
     const g = goalBm(bm), sg = I.strokesGained(rounds, GOAL, g), goalScore = rnd(72 + g.targets[String(GOAL)].over_par, 1);
-    const out = {goal_hcp: GOAL, goal_score: goalScore, n_rounds: sg.n_rounds, areas: [], total_gap: null, score: null, to_go: null};
-    if (!rounds.length){ out.areas = AREAS.map(([k, n]) => ({id: k, name: n, sg: null, base: null, now: null, pct: 0})); return out; }
+    const out = {goal_hcp: GOAL, goal_score: goalScore, n_rounds: sg.n_rounds,
+      estimate: sg.estimate, direct_rounds: sg.direct_rounds, proxy_rounds: sg.proxy_rounds, sources: sg.sources,
+      areas: [], total_gap: null, score: null, to_go: null};
+    if (!rounds.length) { out.areas = AREAS.map(([id, name]) => ({id, name, sg: null, base: null, now: null, pct: 0})); return out; }
     const [early, late] = half(rounds), sa = I.strokesGained(early, GOAL, g), sb = I.strokesGained(late, GOAL, g);
-    AREAS.forEach(([k, n], i) => { const v = sg.categories[i].sg, a = sa.categories[i].sg, b = sb.categories[i].sg;
-      const pct = (a != null && a < -0.05) ? rnd(Math.min(1, Math.max(0, (b - a) / (0 - a))) * 100) : ((b != null && b >= 0) ? 100 : 0);
-      out.areas.push({id: k, name: n, sg: v, base: a, now: b, pct}); });
-    out.total_gap = r2(out.areas.reduce((s, a) => s + Math.min(0, a.sg), 0));
+    AREAS.forEach(([id, name], i) => {
+      const v = sg.categories[i].sg, a = sa.categories[i].sg, b = sb.categories[i].sg;
+      const pct = (a != null && a < -0.05) ? rnd(Math.min(1.0, Math.max(0.0, (b - a) / (0.0 - a))) * 100) : (b != null && b >= 0 ? 100 : 0);
+      out.areas.push({id, name, sg: v, base: a, now: b, pct});
+    });
+    out.total_gap = r2(out.areas.reduce((s, a) => s + Math.min(0.0, a.sg), 0));
     out.score = sg.stats ? sg.stats.score : null;
-    out.to_go = out.score != null ? r1(Math.max(0, out.score - goalScore)) : null;
+    out.to_go = out.score != null ? r1(Math.max(0.0, out.score - goalScore)) : null;
     return out;
   }
-  function sideOfClubs(lean, clubs){ let L = 0, R = 0; lean.clubs.forEach(c => { if (clubs.includes(c.club)){ L += c.left_n; R += c.right_n; } });
-    if (L + R === 0) return [null, 0]; return [L >= R ? "left" : "right", L + R]; }
-  function drillsForCategory(cid, drills, side){
-    const c = CATS[cid], ids = new Set(drills.map(d => d.id));
+
+  function confidenceLabel(n) { return n <= 0 ? "None" : n < 3 ? "Low" : n < 5 ? "Medium" : "High"; }
+
+  function rankLeaks(rounds, bm, incumbentArea) {
+    const sh = bm.shrinkage || {}, k = sh.k != null ? +sh.k : 5;
+    const hMargin = sh.hysteresis_margin != null ? +sh.hysteresis_margin : 0.50;
+    const hMin = sh.hysteresis_min_rounds != null ? Math.trunc(sh.hysteresis_min_rounds) : 5;
+    const priors = sh.priors_vs_9 || {driving: 2.6, approach: 4.0, short_game: 2.0, putting: 1.4};
+    const g = goalBm(bm), sg = I.strokesGained(rounds, GOAL, g), n = sg.n_rounds;
+    const w = n > 0 ? n / (n + k) : 0.0;
+    const obsMap = {};
+    sg.categories.forEach(c => { obsMap[c.id] = c.sg == null ? null : r2(Math.max(0.0, -c.sg)); });
+    const areaIds = AREAS.map(a => a[0]);
+    const rows = AREAS.map(([aid, name], idx) => {
+      const prior = +(priors[aid] != null ? priors[aid] : 2.0), obs = obsMap[aid];
+      const blended = obs != null ? r2(w * obs + (1.0 - w) * prior) : r2(prior);
+      return {id: aid, name, observed: obs, prior: r2(prior), blended, sg: sg.categories[idx].sg};
+    });
+    rows.sort((a, b) => (b.blended - a.blended) || (areaIds.indexOf(a.id) - areaIds.indexOf(b.id)));
+
+    let hysteresisHeld = false, flipped = false, challenger = null, challengerMargin = 0.0;
+    if (incumbentArea && rows.some(r => r.id === incumbentArea)) {
+      const topId = rows[0].id;
+      if (topId !== incumbentArea) {
+        const incIdx = rows.findIndex(r => r.id === incumbentArea), inc = rows[incIdx];
+        const margin = r2(rows[0].blended - inc.blended);
+        challenger = topId; challengerMargin = margin;
+        if (n < hMin || margin < hMargin) { rows.splice(incIdx, 1); rows.unshift(inc); hysteresisHeld = true; }
+        else flipped = true;
+      }
+    }
+    return {
+      n_rounds: n, weight: r2(w), confidence: confidenceLabel(n), estimate: sg.estimate, sources: sg.sources,
+      incumbent: incumbentArea || null, primary: rows[0].id,
+      hysteresis_held: hysteresisHeld, flipped, challenger, challenger_margin: challengerMargin,
+      hysteresis_margin: hMargin, hysteresis_min_rounds: hMin, areas: rows
+    };
+  }
+
+  function sideOfClubs(lean, clubs) {
+    let L = 0, R = 0;
+    for (const c of lean.clubs) if (clubs.includes(c.club)) { L += c.left_n; R += c.right_n; }
+    return L + R === 0 ? [null, 0] : [L >= R ? "left" : "right", L + R];
+  }
+
+  function drillsForCategory(cid, drills, side, demoted) {
+    const c = CATS[cid], dem = new Set(demoted || []);
+    const ids = new Set(drills.filter(d => !dem.has(d.id)).map(d => d.id));
     const lead = (side === "right" && c.lead_right) ? c.lead_right.slice() : c.lead.slice();
-    let faults = c.faults.slice(); if (cid === "approach_line") faults = side === "right" ? ["F05","F03"] : ["F04","F03"];
-    const out = lead.filter(x => ids.has(x));
-    const pool = drills.filter(d => faults.includes(d.fault_id) && !out.includes(d.id))
-      .sort((a, b) => (faults.indexOf(a.fault_id) - faults.indexOf(b.fault_id)) || ((b.rank_score || 0) - (a.rank_score || 0)) || pyLess(a.id, b.id));
-    for (const d of pool){ if (out.length >= 4) break; out.push(d.id); }
+    const faults = cid === "approach_line" ? (side === "right" ? ["F05", "F03"] : ["F04", "F03"]) : c.faults.slice();
+    let out = lead.filter(x => ids.has(x));
+    const pool = drills.filter(d => faults.includes(d.fault_id) && ids.has(d.id) && !out.includes(d.id))
+      .sort((a, b) => (faults.indexOf(a.fault_id) - faults.indexOf(b.fault_id)) || ((b.rank_score || 0) - (a.rank_score || 0)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    for (const d of pool) { if (out.length >= 4) break; out.push(d.id); }
+    if (!out.length) { const allIds = new Set(drills.map(d => d.id)); out = lead.filter(x => allIds.has(x)); }
     return out.slice(0, 4);
   }
-  function missCategories(rounds, taps, shots, drills, bm){
-    const g = goalBm(bm), opp = I.topOpportunities(rounds, taps, GOAL, g), lean = I.mevoLean(shots, bm);
-    const leak = {}; opp.leaks.forEach(x => leak[x.id] = x.strokes);
+
+  function missCategories(rounds, taps, shots, drills, bm, incumbentArea, demoted) {
+    const g = goalBm(bm), rk = rankLeaks(rounds, bm, incumbentArea), opp = I.topOpportunities(rounds, taps, GOAL, g), lean = I.mevoLean(shots, bm);
     const L = opp.tee_counts.left, R = opp.tee_counts.right;
-    const [drSide, drN] = sideOfClubs(lean, ["Dr","3W","5W"]);
-    const [irSide, irN] = sideOfClubs(lean, ["4i","5i","6i","7i","8i","9i","PW","GW","SW","LW","3H","4H","5H"]);
-    const lshare = L + R > 0 ? L / (L + R) : drN ? (drSide === "left" ? 1 : 0) : 0.5;
+    const [drSide, drN] = sideOfClubs(lean, TEE_CLUBS);
+    const [irSide, irN] = sideOfClubs(lean, IRON_CLUBS.concat(WEDGES));
+    const lshare = (L + R > 0) ? L / (L + R) : (drN ? (drSide === "left" ? 1.0 : 0.0) : 0.65);
     const gm = {left: 0, right: 0, short: 0, long: 0};
-    rounds.forEach(r => { const m = I.normalizeRound(r).gir_miss || {}; for (const k of Object.keys(gm)) gm[k] += (m[k] || 0); });
-    const tot = gm.left + gm.right + gm.short + gm.long, strike = tot ? (gm.short + gm.long) / tot : 0.5;
-    const appSide = gm.left + gm.right > 0 ? (gm.left >= gm.right ? "left" : "right") : irSide;
-    const hasR = rounds.length > 0, lk = k => leak[k] || 0, tee = hasR ? lk("penalties") + lk("fairways") : null;
-    const raw = {tee_left: [hasR ? tee * lshare : null, "left"], tee_right: [hasR ? tee * (1 - lshare) : null, "right"],
-      approach_strike: [hasR ? lk("greens") * strike : null, null], approach_line: [hasR ? lk("greens") * (1 - strike) : null, appSide],
-      short_game: [hasR ? lk("short_game") : null, null], lag_putting: [hasR ? lk("three_putts") : null, null], blowups: [hasR ? lk("blowups") : null, null]};
+    for (const r of rounds) { const m = I.normalizeRound(r).gir_miss || {}; for (const k of Object.keys(gm)) gm[k] += (m[k] || 0); }
+    const tot = gm.left + gm.right + gm.short + gm.long, strike = tot ? (gm.short + gm.long) / tot : 0.55;
+    const appSide = (gm.left + gm.right > 0) ? (gm.left >= gm.right ? "left" : "right") : (irSide || "left");
+    const areaBlended = {}, areaRank = {};
+    rk.areas.forEach((a, i) => { areaBlended[a.id] = a.blended; areaRank[a.id] = i; });
+    const hasR = rounds.length > 0;
+    const raw = {
+      tee_left: [areaBlended.driving * lshare, "left"],
+      tee_right: [areaBlended.driving * (1.0 - lshare), "right"],
+      approach_strike: [areaBlended.approach * strike, null],
+      approach_line: [areaBlended.approach * (1.0 - strike), appSide],
+      short_game: [areaBlended.short_game, null],
+      lag_putting: [areaBlended.putting, null],
+      blowups: [areaBlended.driving * 0.45, null]
+    };
     const out = [];
-    for (const cid of ORDER){
+    for (const cid of ORDER) {
       const c = CATS[cid], [st, side] = raw[cid], ev = [];
       if (hasR) ev.push("rounds");
       if ((cid === "tee_left" || cid === "tee_right") && taps.length) ev.push("taps");
@@ -69,85 +134,304 @@ function make(P){
       if (cid === "approach_line" && irN) ev.push("mevo");
       const mevoOnly = !hasR && ((cid === "tee_left" && drSide === "left") || (cid === "tee_right" && drSide === "right") || (cid === "approach_line" && irN > 0));
       if (!hasR && !mevoOnly) continue;
-      out.push({id: cid, area: c.area, title: c.title, sub: c.sub, strokes: st != null ? r2(Math.max(0, st)) : null,
+      out.push({id: cid, area: c.area, title: c.title, sub: c.sub,
+        strokes: hasR ? r2(Math.max(0.0, st)) : null, area_blended: areaBlended[c.area],
         side: cid === "approach_line" ? side : (cid.startsWith("tee_") ? side : null), evidence: ev,
-        drills: drillsForCategory(cid, drills, cid === "approach_line" ? side : null), challenges: c.challenges.slice()});
+        drills: drillsForCategory(cid, drills, cid === "approach_line" ? side : null, demoted),
+        challenges: c.challenges.slice()});
     }
-    const sv = x => x.strokes != null ? x.strokes : -1;
-    out.sort((a, b) => (sv(b) - sv(a)) || (ORDER.indexOf(a.id) - ORDER.indexOf(b.id)));
-    return {categories: out, tee_counts: {left: L, right: R}, mevo_side: {driver: drSide, irons: irSide}, has_rounds: hasR, n_rounds: rounds.length, n_shots: shots.length};
+    out.sort((a, b) => {
+      if (!hasR) return ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
+      const pa = a.area === rk.primary ? 0 : 1, pb = b.area === rk.primary ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+      if (areaRank[a.area] !== areaRank[b.area]) return areaRank[a.area] - areaRank[b.area];
+      const sa = a.strokes != null ? a.strokes : -1, sb = b.strokes != null ? b.strokes : -1;
+      if (sb !== sa) return sb - sa;
+      return ORDER.indexOf(a.id) - ORDER.indexOf(b.id);
+    });
+    return {categories: out, ranking: rk, tee_counts: {left: L, right: R}, mevo_side: {driver: drSide, irons: irSide},
+      has_rounds: hasR, n_rounds: rounds.length, n_shots: shots.length};
   }
-  const focusOf = mc => mc.categories.filter(c => c.strokes == null || c.strokes >= 0.15).slice(0, 3);
-  function buildPlan(mc, drills, sessionsPerWeek, minutes){
-    sessionsPerWeek = sessionsPerWeek == null ? 3 : sessionsPerWeek; minutes = minutes == null ? 60 : minutes;
+
+  function focusOf(mc) { return mc.categories.filter(c => c.strokes == null || c.strokes >= 0.15).slice(0, 3); }
+
+  function buildPlan(mc, drills, spw, minutes, demoted) {
+    spw = spw == null ? 3 : spw; minutes = minutes == null ? 30 : minutes;
     let top = focusOf(mc), def = false;
-    if (!top.length){ def = true; top = P.default_focus.map(cid => ({id: cid, strokes: null, drills: drillsForCategory(cid, drills, null), challenges: CATS[cid].challenges.slice()})); }
-    const n = Math.max(1, Math.trunc(sessionsPerWeek)), k = Math.min(n, top.length); top = top.slice(0, k);
-    const w = top.map(t => t.strokes != null ? t.strokes : 0);
-    let alloc = new Array(k).fill(1); const rest = n - k;
-    if (rest > 0){ const tw = w.reduce((a, b) => a + b, 0), shares = w.map(x => tw > 0 ? rest * (x / tw) : rest / k), base = shares.map(s => Math.floor(s + 1e-9));
-      const left = rest - base.reduce((a, b) => a + b, 0), order = [...Array(k).keys()].sort((i, j) => (-(shares[i] - base[i]) + (shares[j] - base[j])) || (i - j));
-      order.slice(0, left).forEach(i => base[i] += 1); alloc = alloc.map((a, i) => a + base[i]); }
+    if (!top.length) { def = true; top = DEF.map(cid => ({id: cid, strokes: null, drills: drillsForCategory(cid, drills, null, demoted), challenges: CATS[cid].challenges.slice()})); }
+    const n = Math.max(1, Math.trunc(spw)), k = Math.min(n, top.length); top = top.slice(0, k);
+    const w = top.map(t => t.strokes != null ? t.strokes : 0.0);
+    let alloc = Array(k).fill(1); const rest = n - k;
+    if (rest > 0) {
+      const tw = w.reduce((a, b) => a + b, 0);
+      const shares = w.map(x => tw > 0 ? rest * (x / tw) : rest / k);
+      const base = shares.map(s => Math.floor(s + 1e-9)), left = rest - base.reduce((a, b) => a + b, 0);
+      const order = Array.from({length: k}, (_, i) => i).sort((a, b) => ((shares[b] - base[b]) - (shares[a] - base[a])) || (a - b));
+      for (let t = 0; t < left; t++) base[order[t]]++;
+      alloc = alloc.map((a, i) => a + base[i]);
+    }
     const seq = [], cnt = alloc.slice();
-    while (cnt.reduce((a, b) => a + b, 0)){ for (let i = 0; i < k; i++) if (cnt[i]){ seq.push(i); cnt[i]--; } }
-    const m = Math.trunc(minutes), tech = Math.max(10, Math.trunc(rnd((m - WARM) * 0.25 / 5)) * 5), chal = m - WARM - tech, weeks = [];
-    for (let wk = 1; wk <= 4; wk++){
-      const seen = new Array(k).fill(0), ss = [];
-      seq.forEach((i, j) => { const t = top[i], dl = t.drills, cl = t.challenges;
-        const drill = dl.length ? dl[(wk - 1 + seen[i]) % dl.length] : null, ch = cl[(wk - 1 + seen[i]) % cl.length]; seen[i]++;
-        ss.push({key: "w" + wk + "-s" + (j + 1), week: wk, cat: t.id, minutes: m,
-          steps: [{kind: "warmup", min: WARM}, {kind: "technique", min: tech, drill}, {kind: "challenge", min: chal, challenge: ch}]}); });
+    while (cnt.reduce((a, b) => a + b, 0)) for (let i = 0; i < k; i++) if (cnt[i]) { seq.push(i); cnt[i]--; }
+    const m = Math.trunc(minutes);
+    const [warm, tech, chal, sim] = m <= 15 ? [2, 0, 13, 0] : m <= 35 ? [0, 15, m - 15, 0] : [0, 20, 20, m - 40];
+    const weeks = [];
+    for (let wk = 1; wk <= 4; wk++) {
+      const seen = Array(k).fill(0), ss = [];
+      seq.forEach((i, j) => {
+        const t = top[i], dl = t.drills, cl = t.challenges;
+        const drill = dl.length ? dl[0] : null;
+        const ch = cl.length ? cl[(wk - 1 + seen[i]) % cl.length] : "CH_RAND_APP";
+        seen[i]++;
+        const steps = m <= 15
+          ? [{kind: "warmup", min: warm}, {kind: "technique", min: 0, drill}, {kind: "challenge", min: chal, challenge: ch}]
+          : m <= 35
+            ? [{kind: "warmup", min: 3}, {kind: "technique", min: tech - 3, drill}, {kind: "challenge", min: chal, challenge: ch}]
+            : [{kind: "technique", min: tech, drill}, {kind: "challenge", min: chal, challenge: ch}, {kind: "sim", min: sim, course: "beau_chene_magnolia"}];
+        ss.push({key: "w" + wk + "-s" + (j + 1), week: wk, cat: t.id, minutes: m, steps});
+      });
       weeks.push({week: wk, sessions: ss});
     }
-    return {weeks, focus: top.map(t => t.id), alloc, default_focus: def, sessions_per_week: n, minutes: m, tech_min: tech, challenge_min: chal};
+    return {weeks, focus: top.map(t => t.id), alloc, default_focus: def, sessions_per_week: n, minutes: m, tech_min: tech, challenge_min: chal, sim_min: sim};
   }
-  function weekProgress(done, planned, pct){ pct = pct == null ? P.complete_pct : pct;
+
+  function weekProgress(done, planned, pct) {
+    pct = pct == null ? C.complete_pct : pct;
     const need = planned ? Math.ceil(planned * pct - 1e-9) : 0;
-    return {done, planned, need, pct: planned ? rnd(100 * done / planned) : 0, complete: planned > 0 && done >= need}; }
-  const clubOk = (ch, club) => ch.club === "wedge" ? WEDGES.includes(club) : club === ch.club;
-  function scoreMevo(ch, shots, level){
-    const li = Math.max(1, Math.min(5, Math.trunc(level || 1))) - 1;
+    return {done, planned, need, pct: planned ? rnd(100.0 * done / planned) : 0, complete: planned > 0 && done >= need};
+  }
+
+  function clubOk(ch, club) {
+    if (ch.club === "wedge") return WEDGES.includes(club);
+    if (ch.club === "tee") return TEE_CLUBS.includes(club);
+    if (ch.club === "iron") return IRON_CLUBS.includes(club);
+    return club === ch.club;
+  }
+
+  function randomTestSequence(ch, seed) {
+    const clubs = ch.clubs || [ch.club || "7i"], targets = ch.targets || ["left-edge", "center", "right-edge"];
+    let x = (seed == null ? 10 : seed) >>> 0;
+    const next = () => { x = (Math.imul(1664525, x) + 1013904223) >>> 0; return x / 4294967296; };
+    const seq = []; let last = "";
+    for (let i = 0; i < ch.balls; i++) {
+      const opts = [];
+      for (const c of clubs) for (const t of targets) if (c + "|" + t !== last) opts.push([c, t]);
+      const pick = opts[Math.floor(next() * opts.length)];
+      last = pick[0] + "|" + pick[1];
+      seq.push({club: pick[0], target: pick[1]});
+    }
+    return seq;
+  }
+
+  function scoreMevo(ch, shots, level) {
+    const li = Math.max(1, Math.min(5, Math.trunc(level == null ? 1 : level))) - 1;
     let pool = shots.filter(s => s.club && clubOk(ch, s.club) && s.carry && !s.calibration);
     if (ch.rule === "window" || ch.rule === "box") pool = pool.filter(s => s.lateral_ss != null);
     const use = pool.slice(0, ch.balls);
-    const out = {id: ch.id, level: li + 1, n: use.length, balls: ch.balls, complete: use.length >= ch.balls, score: 0, max: ch.max, shots: []};
+    const out = {id: ch.id, level: li + 1, n: use.length, balls: ch.balls, complete: use.length >= ch.balls,
+      score: 0, max: ch.max, pct: 0.0, proximity_yd: null, dispersion_yd: null, shots: []};
     if (!use.length) return out;
-    if (ch.rule === "window"){ const w = ch.window_yd[li];
-      use.forEach(s => { const hit = Math.abs(s.lateral_ss) <= w; out.score += hit ? 1 : 0; out.shots.push({carry: s.carry, lat: s.lateral_ss, pts: hit ? 1 : 0}); }); out.window = w; }
-    else if (ch.rule === "box"){ const w = ch.window_yd[li], dpt = ch.depth_yd[li], cs = use.map(s => s.carry).sort((a, b) => a - b), n = cs.length;
-      const med = n % 2 ? cs[(n - 1) / 2] : (cs[n / 2 - 1] + cs[n / 2]) / 2;
-      use.forEach(s => { const hit = Math.abs(s.lateral_ss) <= w && Math.abs(s.carry - med) <= dpt; out.score += hit ? 1 : 0; out.shots.push({carry: s.carry, lat: s.lateral_ss, pts: hit ? 1 : 0}); });
-      out.window = w; out.depth = dpt; out.stock = r1(med); }
-    else if (ch.rule === "ladder"){ const inn = ch.inner_yd[li], outr = ch.outer_yd[li];
-      use.forEach((s, j) => { const tgt = ch.distances[j % ch.distances.length], e = Math.abs(s.carry - tgt), p = e <= inn ? 2 : e <= outr ? 1 : 0;
-        out.score += p; out.shots.push({carry: s.carry, lat: s.lateral_ss == null ? null : s.lateral_ss, target: tgt, pts: p}); });
-      out.inner = inn; out.outer = outr; }
+    const lats = use.filter(s => s.lateral_ss != null).map(s => s.lateral_ss);
+    if (lats.length) {
+      out.proximity_yd = r1(lats.reduce((a, b) => a + Math.abs(b), 0) / lats.length);
+      out.dispersion_yd = lats.length >= 2 ? r1(Math.max(...lats) - Math.min(...lats)) : 0.0;
+    }
+    if (ch.rule === "window") {
+      const w = ch.window_yd[li];
+      for (const s of use) { const hit = Math.abs(s.lateral_ss) <= w ? 1 : 0; out.score += hit; out.shots.push({club: s.club, carry: s.carry, lat: s.lateral_ss, pts: hit}); }
+      out.window = w;
+    } else if (ch.rule === "box") {
+      const w = ch.window_yd[li], dpt = ch.depth_yd[li], byC = {};
+      for (const s of use) (byC[s.club] = byC[s.club] || []).push(s.carry);
+      const medC = {};
+      for (const [cl, cs] of Object.entries(byC)) { cs.sort((a, b) => a - b); const nc = cs.length; medC[cl] = nc % 2 ? cs[(nc - 1) >> 1] : (cs[nc / 2 - 1] + cs[nc / 2]) / 2.0; }
+      for (const s of use) { const hit = (Math.abs(s.lateral_ss) <= w && Math.abs(s.carry - medC[s.club]) <= dpt) ? 1 : 0; out.score += hit; out.shots.push({club: s.club, carry: s.carry, lat: s.lateral_ss, pts: hit}); }
+      out.window = w; out.depth = dpt;
+      const allC = use.map(s => s.carry).sort((a, b) => a - b), nc = allC.length;
+      out.stock = r1(nc % 2 ? allC[(nc - 1) >> 1] : (allC[nc / 2 - 1] + allC[nc / 2]) / 2.0);
+    } else if (ch.rule === "ladder") {
+      const inn = ch.inner_yd[li], outr = ch.outer_yd[li];
+      use.forEach((s, j) => {
+        const tgt = ch.distances[j % ch.distances.length], e = Math.abs(s.carry - tgt);
+        const p = e <= inn ? 2 : e <= outr ? 1 : 0; out.score += p;
+        out.shots.push({club: s.club, carry: s.carry, lat: s.lateral_ss ?? null, target: tgt, pts: p});
+      });
+      out.inner = inn; out.outer = outr;
+    }
+    out.pct = out.max ? r2(out.score / out.max) : 0.0;
     return out;
   }
-  function levelState(ch, attempts){
+
+  function levelState(ch, attempts) {
     let lv = 1, passes = 0, pb = null, up = false;
-    for (const a of attempts){ up = false; const sc = a.score; pb = (pb == null || sc > pb) ? sc : pb;
-      if ((a.level == null ? 1 : a.level) === lv && sc >= ch.target[lv - 1]){ passes++; if (passes >= PASSES && lv < 5){ lv++; passes = 0; up = true; } } }
+    for (const a of attempts) { up = false; const sc = a.score; pb = (pb == null || sc > pb) ? sc : pb;
+      if ((a.level == null ? 1 : a.level) === lv && sc >= ch.target[lv - 1]) { passes++; if (passes >= PASSES && lv < 5) { lv++; passes = 0; up = true; } } }
     const last5 = attempts.slice(-5).map(a => a.score);
     return {id: ch.id, level: lv, passes, need: PASSES, target: ch.target[lv - 1], pb, last: attempts.length ? attempts[attempts.length - 1].score : null,
       avg5: last5.length ? r1(last5.reduce((a, b) => a + b, 0) / last5.length) : null, n: attempts.length, leveled_up: up};
   }
-  function playsLike(ch, score){
+
+  function daysBetween(d1, d2) {
+    if (!d1 || !d2) return 0;
+    const a = Date.parse(String(d1).slice(0, 10) + "T00:00:00Z"), b = Date.parse(String(d2).slice(0, 10) + "T00:00:00Z");
+    return Math.round((b - a) / 86400000);
+  }
+  function addDays(d1, days) {
+    const dt = new Date(Date.parse(String(d1).slice(0, 10) + "T00:00:00Z") + days * 86400000);
+    return dt.toISOString().slice(0, 10);
+  }
+  function activeDemoted(demList, today) {
+    const out = [];
+    for (const item of (demList || [])) {
+      if (typeof item === "string") out.push(item);
+      else if (item && item.drill_id && (!item.until || String(item.until) >= String(today))) out.push(item.drill_id);
+    }
+    return out;
+  }
+
+  function evaluateLoop(loopState, catId, drills, today) {
+    const ls = loopState || {}, lock = ls.coach_lock || {};
+    const retests = (ls.retests || []).slice(), sessions = (ls.drill_sessions || []).slice(), demRaw = (ls.demoted || []).slice();
+    const demIds = activeDemoted(demRaw, today);
+
+    if (lock.active) {
+      const nxt = lock.next_lesson_date || null;
+      if (!nxt || String(today) < String(nxt)) {
+        return {decision: "COACH_LOCK", locked: true, priority_area: lock.priority_area || null,
+          priority_text: lock.priority_text || "Instructor priority active", drill_id: lock.drill_id || null,
+          next_lesson_date: nxt, retest_due: false, needs_lesson_packet: false,
+          reason: "Coach Lock active" + (nxt ? " until " + nxt : "") + ". Noisy rounds will not override your lesson plan."};
+      }
+    }
+
+    const cat = CATS[catId] || CATS.approach_strike, area = cat.area;
+    const avail = drillsForCategory(catId, drills, null, demIds);
+    const curDrill = ls.active_drill || (avail.length ? avail[0] : null);
+    const areaRetests = retests.filter(r => !r.area || r.area === area);
+    const lastRt = areaRetests.length ? areaRetests[areaRetests.length - 1] : null;
+    const daysSinceRt = (lastRt && lastRt.date) ? daysBetween(lastRt.date, today) : null;
+    const sessSinceRt = sessions.filter(s => !lastRt || !lastRt.date || String(s.date || "") > String(lastRt.date)).length;
+    const retestDue = (daysSinceRt != null && daysSinceRt >= RETEST_DAYS) || (sessSinceRt >= RETEST_SESSIONS);
+
+    if (areaRetests.length >= PASSES) {
+      const last2 = areaRetests.slice(-PASSES);
+      const sameLv = new Set(last2.map(r => r.level == null ? 1 : r.level)).size === 1;
+      const bothPass = last2.every(r => (r.pct || 0) >= PASS_PCT || r.passed === true);
+      const curLv = last2[last2.length - 1].level == null ? 1 : last2[last2.length - 1].level;
+      if (sameLv && bothPass && curLv < 5) {
+        return {decision: "ESCALATE", locked: false, cur_level: curLv, next_level: curLv + 1, window_tighten_pct: 15,
+          drill_id: curDrill, retest_due: false, needs_lesson_packet: false,
+          reason: "Passed 2 straight transfer retests at L" + curLv + " (>=65%). Advancing to L" + (curLv + 1) + " (15% tighter window)."};
+      }
+    }
+
+    const demArea = demRaw.filter(d => d && typeof d === "object" && d.area === area && (!d.until || String(d.until) >= String(today)));
+    const failedRt = areaRetests.filter(r => !((r.pct || 0) >= PASS_PCT || r.passed === true));
+    const spanDays = (areaRetests.length >= 2 && areaRetests[0].date) ? daysBetween(areaRetests[0].date, today) : 0;
+    const last2Failed = areaRetests.length >= 2 && areaRetests.slice(-2).every(r => failedRt.includes(r));
+    if (demArea.length >= PLATEAU_DRILLS || (spanDays >= PLATEAU_DAYS && failedRt.length >= 2 && last2Failed)) {
+      return {decision: "PLATEAU_COACH", locked: false, drill_id: curDrill, demoted_count: demArea.length,
+        retest_due: retestDue, needs_lesson_packet: true,
+        reason: demArea.length + " drills failed or " + spanDays + "d flat on " + area.replace("_", " ") + ". Time for a coach lesson — 1-page packet ready."};
+    }
+
+    const dSess = sessions.filter(s => s.drill_id === curDrill && (s.completed == null ? true : !!s.completed));
+    if (dSess.length >= SWAP_FLAT) {
+      const win = dSess.slice(-SWAP_FLAT), vals = win.filter(s => s.metric != null).map(s => +s.metric);
+      if (vals.length >= SWAP_FLAT) {
+        const first = vals[0], last = vals[vals.length - 1], dir = win[win.length - 1].metric_dir || "up";
+        const denom = Math.max(1.0, Math.abs(first));
+        const imp = dir === "down" ? (first - last) / denom : (last - first) / denom;
+        if (imp < SWAP_MIN) {
+          const nextPool = drillsForCategory(catId, drills, null, demIds.concat(curDrill ? [curDrill] : []));
+          const nxtDrill = nextPool.find(x => x !== curDrill) || null;
+          return {decision: "SWAP_DRILL", locked: false, demote_drill: curDrill, demote_until: addDays(today, DEMOTE_DAYS),
+            next_drill: nxtDrill, improvement_pct: r1(imp * 100), retest_due: retestDue, needs_lesson_packet: false,
+            reason: SWAP_FLAT + " sessions on " + curDrill + " with <5% movement (" + r1(imp * 100).toFixed(1) + "%). Swapping to " + (nxtDrill || "next drill") + " (60-day demotion)."};
+        }
+      }
+    }
+
+    if (retestDue) {
+      return {decision: "RETEST_DUE", locked: false, drill_id: curDrill, days_since_retest: daysSinceRt,
+        sessions_since_retest: sessSinceRt, retest_due: true, needs_lesson_packet: false,
+        reason: "Bi-weekly random transfer retest is due. Score 10 alternating shots to check progress."};
+    }
+
+    return {decision: "KEEP", locked: false, drill_id: curDrill, days_since_retest: daysSinceRt,
+      sessions_since_retest: sessSinceRt, retest_due: false, needs_lesson_packet: false,
+      reason: "Stay on the current drill until the next bi-weekly transfer retest."};
+  }
+
+  function buildLessonPacket(rounds, shots, loopState, catId, drills, bm, today) {
+    const rk = rankLeaks(rounds, bm), lean = I.mevoLean(shots, bm), ls = loopState || {};
+    const retests = (ls.retests || []).slice(-6), dem = ls.demoted || [];
+    const dmap = {}; drills.forEach(d => { dmap[d.id] = d.drill_name; });
+    const prim = rk.areas[0];
+    const sgLines = rk.areas.map(a => "- " + a.name + ": SG " + (a.sg != null ? a.sg : "n/a") + " | Blended leak " + a.blended.toFixed(2) + " str/rd");
+    const rtLines = retests.length ? retests.map(r => "- " + (r.date || "?") + ": " + (r.challenge_id || "Test") + " L" + (r.level || 1) + " — " + r.score + "/" + r.max + " (" + rnd((r.pct || 0) * 100) + "%)") : ["- No scored retests logged yet."];
+    const mevoLines = lean.clubs.length ? lean.clubs.slice(0, 5).map(c => "- " + c.club + " (" + c.n + " shots): bias " + (c.bias || "balanced") + " (L " + c.left_n + (c.left_yd != null ? " avg " + c.left_yd + "yd" : "") + " / R " + c.right_n + (c.right_yd != null ? " avg " + c.right_yd + "yd" : "") + ")") : ["- No Mevo shots logged yet."];
+    const demNames = dem.filter(d => d && typeof d === "object").map(d => d.drill_id + " (" + (dmap[d.drill_id] || "") + ")");
+    const question = "My #1 leak is " + prim.name + " (" + prim.blended.toFixed(2) + " str/rd, " + rk.confidence + " confidence over " + rk.n_rounds + " rounds). "
+      + (demNames.length ? "Drills tried without movement: " + demNames.join(", ") + ". " : "")
+      + "What is the single root mechanical priority I should lock in for the next 30 days?";
+    const md = [
+      "# Caddie Coach Lesson Packet — " + today,
+      "Player: Thad (Left-handed, 50, ~23 HCP -> Goal 9 HCP | Slice goes LEFT)",
+      "Data: " + rk.n_rounds + " round(s) (" + (rk.sources.join(", ") || "none") + ") · Confidence: " + rk.confidence,
+      "", "## 1. Current Strokes Gained vs 9 HCP", ...sgLines,
+      "", "## 2. Bi-Weekly Transfer Retest Trend", ...rtLines,
+      "", "## 3. Mevo Gen 2 Dispersion (Lefty: + = Left/Slice, - = Right/Hook)", ...mevoLines,
+      "", "## 4. Question for Coach", question
+    ].join("\n");
+    return {date: today, primary_area: prim.id, confidence: rk.confidence, n_rounds: rk.n_rounds, question, markdown: md};
+  }
+
+  function decadeRule(hole) {
+    const par = Math.trunc(hole.par || 4), hcp = Math.trunc(hole.hcp || hole.hcp_men || 9);
+    if (par === 3) return "Aim dead center of the green — ignore tucked pins. Take enough club to clear front trouble.";
+    if (par === 5) return "Aim right-center to give your left slice room. Lay up to your favorite wedge — zero hero shots.";
+    if (hcp <= 6) return "Tight hole: aim right-center for your left slice, or club down to 3W/hybrid. Take the punch-out if in trouble.";
+    if (hcp <= 12) return "Give your left slice room off the tee; play your approach to the fat middle of the green.";
+    return "Pick a conservative right-center target off the tee and play middle-of-the-green for an easy par.";
+  }
+
+  function scoreSim(holes) {
+    let totalShots = 0, hits = 0, misses = 0, penalties = 0, parSum = 0, scoreSum = 0;
+    for (const h of holes) {
+      const par = Math.trunc(h.par || 4); parSum += par;
+      const sh = h.shots || []; let hPen = 0;
+      for (const s of sh) {
+        if (s.result === "hit") { hits++; totalShots++; }
+        else if (s.result === "miss") { misses++; totalShots++; }
+        else if (s.result === "penalty") { penalties++; hPen++; totalShots++; }
+      }
+      scoreSum += (h.score != null ? h.score : sh.length + hPen + 2);
+    }
+    const hitPct = totalShots ? rnd(100.0 * hits / totalShots) : 0;
+    return {holes: holes.length, shots: totalShots, hits, misses, penalties, hit_pct: hitPct, par: parSum, score: scoreSum, to_par: scoreSum - parSum};
+  }
+
+  function playsLike(ch, score) {
     const b = ch.bench; if (score == null) return null;
     if (score <= b[0]) return BENCH_HCP[0]; if (score >= b[b.length - 1]) return BENCH_HCP[BENCH_HCP.length - 1];
-    for (let i = 0; i < b.length - 1; i++) if (b[i] <= score && score <= b[i + 1]){ const f = b[i + 1] !== b[i] ? (score - b[i]) / (b[i + 1] - b[i]) : 0; return r1(BENCH_HCP[i] + (BENCH_HCP[i + 1] - BENCH_HCP[i]) * f); }
+    for (let i = 0; i < b.length - 1; i++) if (b[i] <= score && score <= b[i + 1]) { const f = b[i + 1] !== b[i] ? (score - b[i]) / (b[i + 1] - b[i]) : 0; return r1(BENCH_HCP[i] + (BENCH_HCP[i + 1] - BENCH_HCP[i]) * f); }
     return null;
   }
-  function practiceIndex(byId){
+
+  function practiceIndex(byId) {
     const rows = [];
     CHS.forEach(c => { const at = byId[c.id] || []; if (!at.length) return; const st = levelState(c, at); rows.push({id: c.id, plays_like: playsLike(c, st.avg5), level: st.level, pb: st.pb}); });
     return {index: rows.length ? r1(rows.reduce((a, r) => a + r.plays_like, 0) / rows.length) : null, rows, goal: GOAL};
   }
-  function computeAll(rounds, taps, shots, drills, bm, spw, minutes){
-    const mc = missCategories(rounds, taps, shots, drills, bm);
-    return {gaps: areaGaps(rounds, bm), miss: mc, plan: buildPlan(mc, drills, spw, minutes)};
+
+  function computeAll(rounds, taps, shots, drills, bm, spw, minutes, incumbentArea, demoted) {
+    const mc = missCategories(rounds, taps, shots, drills, bm, incumbentArea, demoted);
+    return {gaps: areaGaps(rounds, bm), miss: mc, plan: buildPlan(mc, drills, spw, minutes, demoted)};
   }
-  return {CH, goalBm, areaGaps, drillsForCategory, missCategories, focusOf, buildPlan, weekProgress, scoreMevo, levelState, playsLike, practiceIndex, computeAll, BENCH_HCP};
+
+  return {CH, goalBm, areaGaps, confidenceLabel, rankLeaks, drillsForCategory, missCategories, focusOf, buildPlan,
+    weekProgress, randomTestSequence, scoreMevo, levelState, activeDemoted, evaluateLoop, buildLessonPacket,
+    decadeRule, scoreSim, playsLike, practiceIndex, computeAll, BENCH_HCP};
 }
 return {make, AREAS, BENCH_HCP};
 });
