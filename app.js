@@ -1216,7 +1216,7 @@ window.addEventListener("resize",fitHoleMaps);
 
 function replanFromYd(yd){
   const n = Math.round(Number(yd));
-  if (!Number.isFinite(n) || n < 15 || n > 340) return "";
+  if (!Number.isFinite(n) || n < 15 || n > 340) return '<div id="replan-slot"></div>';
   const bag = resolvedBag(data().shots);
   const pick = pickApproachFromBag(n, bag);
   const cl = pick.club;

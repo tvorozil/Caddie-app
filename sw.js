@@ -1,5 +1,5 @@
 // Caddie service worker (v10 Adaptive SG): network-first for HTML, JS, CSS and data; cache-first for icons and photo. Relative paths for GitHub Pages /Caddie-app/.
-const CACHE = "caddie-v13-16";
+const CACHE = "caddie-v13-16-1";
 const SHELL = [
   "./",
   "./index.html",
