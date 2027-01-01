@@ -1,0 +1,661 @@
+{
+ "magnolia-1": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.6,
+    0.62
+   ],
+   [
+    0.62,
+    0.42
+   ],
+   [
+    0.56,
+    0.22
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.4569,
+  "len_yd_line": 412,
+  "white_yd": 403,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.402111238466354,
+   -90.10713571240984
+  ],
+  "green": [
+   30.401648914167314,
+   -90.10324477962536
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-2": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.4,
+    0.65
+   ],
+   [
+    0.37,
+    0.46
+   ],
+   [
+    0.43,
+    0.26
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.5515,
+  "len_yd_line": 498,
+  "white_yd": 488,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.401242733530403,
+   -90.10275211800983
+  ],
+  "green": [
+   30.404614833790315,
+   -90.10007086154256
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-3": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.1554,
+  "len_yd_line": 140,
+  "white_yd": 133,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.405044932832986,
+   -90.09914368198197
+  ],
+  "green": [
+   30.404007760776246,
+   -90.09856259521719
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-4": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.6,
+    0.6
+   ],
+   [
+    0.63,
+    0.4
+   ],
+   [
+    0.61,
+    0.22
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.384,
+  "len_yd_line": 347,
+  "white_yd": 342,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.403520620683103,
+   -90.09831669680818
+  ],
+  "green": [
+   30.401286246578543,
+   -90.10036283374508
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-5": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.74,
+    0.46
+   ],
+   [
+    0.73,
+    0.36
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.4179,
+  "len_yd_line": 377,
+  "white_yd": 409,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.400751669103936,
+   -90.10077407650535
+  ],
+  "green": [
+   30.40154668226755,
+   -90.09730156836761
+  ],
+  "bend": [
+   30.400423162324607,
+   -90.0984258025128
+  ],
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-6": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.47,
+    0.54
+   ],
+   [
+    0.48,
+    0.32
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.4003,
+  "len_yd_line": 361,
+  "white_yd": 344,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.400983188875035,
+   -90.0951405727
+  ],
+  "green": [
+   30.398325384256207,
+   -90.09667306657546
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-7": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.44,
+    0.58
+   ],
+   [
+    0.49,
+    0.4
+   ],
+   [
+    0.58,
+    0.24
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.5952,
+  "len_yd_line": 537,
+  "white_yd": 512,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.398020986137595,
+   -90.09712320143439
+  ],
+  "green": [
+   30.39731109051212,
+   -90.09207355440651
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-8": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.22,
+    0.45
+   ],
+   [
+    0.22,
+    0.36
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.3806,
+  "len_yd_line": 344,
+  "white_yd": 375,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.398564828448226,
+   -90.09208917140985
+  ],
+  "green": [
+   30.401307770070883,
+   -90.09285991788931
+  ],
+  "bend": [
+   30.400207382550015,
+   -90.09351610660578
+  ],
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-9": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.1946,
+  "len_yd_line": 176,
+  "white_yd": 164,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.401928741694498,
+   -90.09273605996927
+  ],
+  "green": [
+   30.400885748108248,
+   -90.09157963930734
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-10": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.22,
+    0.5
+   ],
+   [
+    0.25,
+    0.38
+   ],
+   [
+    0.35,
+    0.24
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.5118,
+  "len_yd_line": 462,
+  "white_yd": 490,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.399572696013383,
+   -90.09097566607377
+  ],
+  "green": [
+   30.40273896069082,
+   -90.08855056048765
+  ],
+  "bend": [
+   30.40167791469774,
+   -90.09066989424608
+  ],
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-11": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.1719,
+  "len_yd_line": 155,
+  "white_yd": 147,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.403376115576197,
+   -90.08790098961353
+  ],
+  "green": [
+   30.404269428095102,
+   -90.08684649298931
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-12": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.43,
+    0.54
+   ],
+   [
+    0.43,
+    0.36
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.4146,
+  "len_yd_line": 374,
+  "white_yd": 363,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.40446819572795,
+   -90.08725907682788
+  ],
+  "green": [
+   30.4054655998619,
+   -90.09063022500334
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-13": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.69,
+    0.44
+   ],
+   [
+    0.67,
+    0.34
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.3909,
+  "len_yd_line": 353,
+  "white_yd": 357,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.4059882263,
+   -90.0912681145
+  ],
+  "green": [
+   30.404938342726318,
+   -90.09440054599264
+  ],
+  "bend": [
+   30.405791595596053,
+   -90.09366064494128
+  ],
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-14": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.44,
+    0.6
+   ],
+   [
+    0.45,
+    0.36
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.4655,
+  "len_yd_line": 420,
+  "white_yd": 398,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.404946259249616,
+   -90.0936544157
+  ],
+  "green": [
+   30.40172525665414,
+   -90.0950916910935
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-15": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.1946,
+  "len_yd_line": 176,
+  "white_yd": 168,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.40230458422341,
+   -90.09706666178481
+  ],
+  "green": [
+   30.403611997551863,
+   -90.09635816999833
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-16": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.58,
+    0.64
+   ],
+   [
+    0.67,
+    0.46
+   ],
+   [
+    0.62,
+    0.26
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.5596,
+  "len_yd_line": 505,
+  "white_yd": 505,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.404032848400018,
+   -90.0959030593
+  ],
+  "green": [
+   30.406715499845625,
+   -90.09957327381235
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-17": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.72,
+    0.45
+   ],
+   [
+    0.68,
+    0.35
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.3934,
+  "len_yd_line": 355,
+  "white_yd": 372,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.40636254193136,
+   -90.10019506996396
+  ],
+  "green": [
+   30.40454810800956,
+   -90.10284336278647
+  ],
+  "bend": [
+   30.405640792408793,
+   -90.10242666786435
+  ],
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ },
+ "magnolia-18": {
+  "pts": [
+   [
+    0.5,
+    0.8889
+   ],
+   [
+    0.55,
+    0.58
+   ],
+   [
+    0.6,
+    0.36
+   ],
+   [
+    0.59,
+    0.22
+   ],
+   [
+    0.5,
+    0.0952
+   ]
+  ],
+  "m_per_outpx": 0.432,
+  "len_yd_line": 390,
+  "white_yd": 368,
+  "confidence": "lower",
+  "geometry": "inferred",
+  "tee": [
+   30.4041384670417,
+   -90.10333775412788
+  ],
+  "green": [
+   30.402537976550764,
+   -90.10655467525828
+  ],
+  "bend": null,
+  "source": "USGS NAIP aerial; centerline inferred from published tee/green coordinates and scorecard yardage because OpenStreetMap has no Magnolia hole lines",
+  "verified_aerial": true
+ }
+}

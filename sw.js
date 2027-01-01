@@ -1,20 +1,22 @@
 // Caddie service worker (v10 Adaptive SG): network-first for HTML, JS, CSS and data; cache-first for icons and photo. Relative paths for GitHub Pages /Caddie-app/.
-const CACHE = "caddie-v10-2";
+const CACHE = "caddie-v13-16";
 const SHELL = [
   "./",
   "./index.html",
-  "./app.css?v=16",
-  "./insights.js?v=16",
-  "./practice.js?v=16",
-  "./demos.js?v=16",
-  "./app.js?v=16",
-  "./data/caddie_data.json?v=16",
+  "./app.css?v=35",
+  "./insights.js?v=35",
+  "./practice.js?v=35",
+  "./demos.js?v=35",
+  "./app.js?v=35",
+  "./data/caddie_data.json?v=35",
+  "./data/arccos_sync.json?v=35",
+  "./data/shot_plans.json?v=35",
   "./manifest.webmanifest",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./images/hero-fairway.jpg"
+  "./images/hero-practice.webp", "./images/hero-today.webp", "./images/hero-progress.webp", "./fonts/instrument-serif.woff"
 ];
 
 self.addEventListener("install", e => {

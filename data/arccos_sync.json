@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "not_connected",
+  "connected": false,
+  "message": "Arccos not connected yet. Set ARCCOS_EMAIL and ARCCOS_PASSWORD in your vault.",
+  "last_synced": null,
+  "last_round_date": null,
+  "rounds_count": 0,
+  "rounds": [],
+  "taps": [],
+  "shots": [],
+  "club_yardages": []
+}
