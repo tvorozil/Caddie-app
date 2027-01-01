@@ -74,13 +74,24 @@ function roundSg(r, bench, vals) {
   const firR = (r.fir_hit != null && r.fir_total) ? r.fir_hit / r.fir_total : null;
   const girR = (r.gir_hit != null && r.gir_total) ? r.gir_hit / r.gir_total : null;
   const udR = (r.up_and_down_hit != null && r.up_and_down_total) ? r.up_and_down_hit / r.up_and_down_total : null;
-  const girSlope = vals.gir_putt_slope != null ? vals.gir_putt_slope : 0.28;
-  const expPutts = bench.putts_per_round * h + (girR != null ? (r.gir_hit - bench.gir_pct * r.gir_total) * girSlope : 0.0);
+  const girSlope = vals.gir_putt_slope != null ? vals.gir_putt_slope : 0.25;
+  const udCreditW = vals.ud_putt_credit != null ? vals.ud_putt_credit : 0.85;
+  const tpW = vals.three_putt_sg_weight != null ? vals.three_putt_sg_weight : 0.60;
+  const resW = vals.residual_putt_weight != null ? vals.residual_putt_weight : 0.20;
+  const girAdj = girR != null ? (r.gir_hit - bench.gir_pct * r.gir_total) * girSlope : 0.0;
+  const udCredit = udR != null ? (bench.up_and_down_pct - udR) * r.up_and_down_total * udCreditW : 0.0;
+  const expPutts = bench.putts_per_round * h + girAdj + udCredit;
+  let puttSg = 0.0;
+  if (r.putts != null && r.three_putts != null) {
+    puttSg = (bench.three_putts_per_round * h - r.three_putts) * tpW + (expPutts - r.putts) * resW;
+  } else if (r.putts != null) {
+    puttSg = (expPutts - r.putts) * 0.45;
+  }
   const sg = {
     driving: (firR != null ? (firR - bench.fir_pct) * r.fir_total * vals.fir_miss_strokes : 0.0) + penGap * sh * vals.penalty_stroke,
     approach: (girR != null ? (girR - bench.gir_pct) * r.gir_total * vals.gir_miss_strokes : 0.0) + penGap * (1 - sh) * vals.penalty_stroke,
     short_game: udR != null ? (udR - bench.up_and_down_pct) * r.up_and_down_total * vals.up_and_down_fail_strokes : 0.0,
-    putting: r.putts != null ? expPutts - r.putts : 0.0
+    putting: puttSg
   };
   return [sg, r.score != null ? (r.par + bench.over_par * h) - r.score : null];
 }
@@ -247,9 +258,83 @@ function missPatterns(rounds, taps, shots, bm, courses) {
   const mv = mevoLean(shots, bm), teeSide = scopes.all.tee_side, mvSide = mv.overall ? mv.overall.bias : null;
   return {scopes, mevo: mv, range_vs_course_agree: (teeSide && (mvSide === "left" || mvSide === "right")) ? teeSide === mvSide : null};
 }
+
+function trajectory(rounds, bm) {
+  const rs = rounds.map(normalizeRound).filter(r => r.score != null);
+  const t15 = bm.targets["15"], t10 = bm.targets["10"];
+  const g9Over = rnd(t10.over_par + (t10.over_par - t15.over_par) / 5.0, 2);
+  const m15Score = rnd(72.0 + t15.over_par, 1), g9Score = rnd(72.0 + g9Over, 1);
+  const pts = rs.map((r, i) => {
+    const sc18 = r1(per18(r, "score")), over = r1(sc18 - 72.0);
+    return {idx: i + 1, date: r.date, score: sc18, over_par: over, est_index: r1(Math.max(0.0, over * 0.88))};
+  });
+  const avgSc = pts.length ? r1(mean(pts.map(p => p.score))) : null;
+  const estIdx = avgSc != null ? r1(Math.max(0.0, (avgSc - 72.0) * 0.88)) : null;
+  const to15 = avgSc != null ? r1(Math.max(0.0, avgSc - m15Score)) : null;
+  const to9 = avgSc != null ? r1(Math.max(0.0, avgSc - g9Score)) : null;
+  let trend = null;
+  if (pts.length >= 2) {
+    const k = Math.max(1, Math.floor(pts.length / 2));
+    const early = mean(pts.slice(0, k).map(p => p.score)), late = mean(pts.slice(-k).map(p => p.score));
+    const diff = r1(late - early);
+    trend = diff <= -0.5 ? "improving" : (diff >= 0.5 ? "rising" : "flat");
+  }
+  const t9 = {label: "9 handicap", milestone: "Goal"};
+  for (const [k, v] of Object.entries(t10)) if (typeof v === "number") t9[k] = rnd(v + (v - t15[k]) / 5.0, 4);
+  const gBm = Object.assign({}, bm, {targets: Object.assign({}, bm.targets, {"9": t9})});
+  const sg9 = rounds.length ? strokesGained(rounds, 9, gBm) : {categories: []};
+  const losses = sg9.categories.map(c => ({id: c.id, name: c.name, sg: c.sg, loss: r2(Math.max(0.0, -(c.sg || 0.0)))}));
+  losses.sort((a, b) => (b.loss - a.loss) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const totLoss = sum(losses.map(x => x.loss));
+  losses.forEach(x => { x.share_pct = totLoss > 0 ? rnd(100.0 * x.loss / totLoss) : 0; });
+  const top2Pct = losses.length >= 2 ? losses[0].share_pct + losses[1].share_pct : (losses.length ? losses[0].share_pct : 0);
+  return {
+    n_rounds: pts.length, avg_score: avgSc, est_index: estIdx,
+    milestone_15_score: m15Score, goal_9_score: g9Score,
+    to_15: to15, to_9: to9, trend,
+    points: pts.slice(-12), pareto: losses, top2_share_pct: top2Pct
+  };
+}
+function diagnosticFusion(rounds, taps, shots, bm) {
+  const mp = missPatterns(rounds, taps, shots, bm);
+  const teeSide = mp.scopes.all.tee_side, mvAll = mp.mevo.overall, mvSide = mvAll ? mvAll.bias : null;
+  const agree = mp.range_vs_course_agree;
+  let status, summary;
+  if (agree === true) {
+    status = "confirmed";
+    const sideTxt = teeSide === "left" ? "left (slice side)" : "right (hook side)";
+    summary = "Confirmed mechanical pattern: both radar and course miss " + sideTxt + ". Prioritize face-to-path drills.";
+  } else if (agree === false) {
+    status = "divergent";
+    summary = "Divergent pattern: range dispersion differs from course miss. Prioritize aim, DECADE target, and 20s routine.";
+  } else if (teeSide || mvSide) {
+    status = "partial";
+    if (mvSide === "left" || mvSide === "right") summary = "Radar shows a " + mvSide + " (" + (mvSide === "left" ? "slice" : "hook") + ") lean; log rounds to confirm on-course transfer.";
+    else if (teeSide) summary = "Course shows a " + teeSide + " (" + (teeSide === "left" ? "slice" : "hook") + ") miss; import radar CSV to verify face/path.";
+    else summary = "Radar dispersion is balanced; log on-course rounds to pinpoint where strokes drop.";
+  } else {
+    status = "none";
+    summary = "Log a round and radar CSV to fuse range dispersion with on-course misses.";
+  }
+  const bySm = {};
+  for (const s of shots) {
+    if (s.club && !s.calibration && s.ball_speed && s.club_speed && s.club_speed > 0) {
+      (bySm[s.club] = bySm[s.club] || []).push(s.ball_speed / s.club_speed);
+    }
+  }
+  const smash = Object.keys(bySm).sort((a, b) => (clubIdx(a) - clubIdx(b)) || (a < b ? -1 : a > b ? 1 : 0)).map(c => {
+    const vs = bySm[c], targetSm = c === "Dr" ? 1.45 : (/[WH]$/.test(c) ? 1.38 : 1.32), avgSm = r2(mean(vs));
+    return {club: c, n: vs.length, smash: avgSm, target: targetSm, gap: r2(avgSm - targetSm)};
+  });
+  return {
+    status, agree, course_side: teeSide, radar_side: mvSide, summary, smash,
+    speed_note: "Chase center-strike smash first (free yards, zero strain). Any clubhead-speed progression requires physician clearance (PVCs/BP) and coordinates with Steady."
+  };
+}
 function computeAll(rounds, taps, shots, target, bufferPct, bm) {
   return {opportunities: topOpportunities(rounds, taps, target, bm), strokes_gained: strokesGained(rounds, target, bm),
-    miss_patterns: missPatterns(rounds, taps, shots, bm), smart_distances: smartDistances(shots, bufferPct, bm)};
+    miss_patterns: missPatterns(rounds, taps, shots, bm), smart_distances: smartDistances(shots, bufferPct, bm),
+    trajectory: trajectory(rounds, bm), fusion: diagnosticFusion(rounds, taps, shots, bm)};
 }
 function normClub(s) {
   const k = String(s || "").toLowerCase().replace(/[\s\-_.]/g, "");
@@ -264,5 +349,5 @@ function normClub(s) {
   if (/^(lw|lobwedge)$/.test(k)) return "LW";
   return null;
 }
-return {TAP_KINDS, CLUB_ORDER, SIDE_LABEL, DIRS, rnd, r1, r2, hasDirectSg, normalizeRound, validateRound, strokesGained, scoreTrend, dispersionEllipse, dispersion, topOpportunities, smartDistances, mevoLean, missPatterns, computeAll, sideOfLateral, normClub, avgStats, dominantSide};
+return {TAP_KINDS, CLUB_ORDER, SIDE_LABEL, DIRS, rnd, r1, r2, hasDirectSg, normalizeRound, validateRound, strokesGained, scoreTrend, dispersionEllipse, dispersion, topOpportunities, smartDistances, mevoLean, missPatterns, trajectory, diagnosticFusion, computeAll, sideOfLateral, normClub, avgStats, dominantSide};
 });

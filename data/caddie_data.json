@@ -2331,7 +2331,24 @@
       "Green": 387,
       "Green/Blue": 327,
       "Blue": 327
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Slopes back to front",
+     "hazard_summary": "FW bunkers R \u00b7 Back-to-front green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Fairway bunkers guard right side of landing area"
+      }
+     ]
     },
     {
      "hole": 2,
@@ -2343,7 +2360,24 @@
       "Green": 402,
       "Green/Blue": 402,
       "Blue": 369
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Tiered green \u2014 must hit proper shelf",
+     "hazard_summary": "Narrow finish \u00b7 Greenside bunkers \u00b7 Tiered green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "greenside",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Bunkers guard green as fairway narrows"
+      }
+     ]
     },
     {
      "hole": 3,
@@ -2355,7 +2389,31 @@
       "Green": 118,
       "Green/Blue": 118,
       "Blue": 109
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Runs away from left bunker; stay below hole",
+     "hazard_summary": "Water R \u00b7 Severe bunker L \u00b7 Stay below hole",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "R",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Lake protects right side of green"
+      },
+      {
+       "type": "bunker",
+       "side": "L",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Severe bunker left; green runs away from sand"
+      }
+     ]
     },
     {
      "hole": 4,
@@ -2367,7 +2425,31 @@
       "Green": 324,
       "Green/Blue": 324,
       "Blue": 272
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Shallow green; distance can be deceiving",
+     "hazard_summary": "Shallow green \u00b7 Bunkers front-R & back",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Bunker fronting right side of green"
+      },
+      {
+       "type": "bunker",
+       "side": "back",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Bunker behind green"
+      }
+     ]
     },
     {
      "hole": 5,
@@ -2379,7 +2461,31 @@
       "Green": 330,
       "Green/Blue": 297,
       "Blue": 297
-     }
+     },
+     "dogleg": "L",
+     "green_notes": null,
+     "hazard_summary": "Dogleg L \u00b7 Pine tree L \u00b7 Bunker R of green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "trees",
+       "side": "L",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Pine tree guards left of green"
+      },
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Greenside bunker right"
+      }
+     ]
     },
     {
      "hole": 6,
@@ -2391,7 +2497,31 @@
       "Green": 317,
       "Green/Blue": 317,
       "Blue": 277
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Two-tiered green \u2014 lofted approach to proper level",
+     "hazard_summary": "Water R (entire hole) \u00b7 Front bunker \u00b7 2-tier green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Lake borders entire right side; fairway slopes L to R"
+      },
+      {
+       "type": "bunker",
+       "side": "front",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Front greenside bunker"
+      }
+     ]
     },
     {
      "hole": 7,
@@ -2403,7 +2533,24 @@
       "Green": 512,
       "Green/Blue": 430,
       "Blue": 430
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Very shallow green; distance deceiving",
+     "hazard_summary": "Water front of green \u00b7 Very shallow green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "front",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Lake guards front of green"
+      }
+     ]
     },
     {
      "hole": 8,
@@ -2415,7 +2562,31 @@
       "Green": 304,
       "Green/Blue": 304,
       "Blue": 272
-     }
+     },
+     "dogleg": "R",
+     "green_notes": "Slopes back to front",
+     "hazard_summary": "Dogleg R \u00b7 Water R \u00b7 Corner FW bunkers",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Water in play on right side of dogleg"
+      },
+      {
+       "type": "bunker",
+       "side": "center",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Fairway bunkers at dogleg corner"
+      }
+     ]
     },
     {
      "hole": 9,
@@ -2427,7 +2598,24 @@
       "Green": 151,
       "Green/Blue": 131,
       "Blue": 131
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "No bailout area",
+     "hazard_summary": "Forced carry over full front bunker \u00b7 No bailout",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "front",
+       "zone": "carry",
+       "range_yd": null,
+       "note": "Large bunker stretches entire front of green"
+      }
+     ]
     },
     {
      "hole": 10,
@@ -2439,7 +2627,15 @@
       "Green": 406,
       "Green/Blue": 406,
       "Blue": 340
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": null,
+     "hazard_summary": "No mapped hazards (uses Par 5 DECADE rule)",
+     "hazard_sources": [
+      "beauchenecc.com"
+     ],
+     "hazard_confidence": "low",
+     "hazards": []
     },
     {
      "hole": 11,
@@ -2451,7 +2647,31 @@
       "Green": 133,
       "Green/Blue": 112,
       "Blue": 112
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Very shallow, angled L to R; most wind-affected hole",
+     "hazard_summary": "Water R \u00b7 Back bunker \u00b7 Shallow windy green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "R",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Lake protects right of green"
+      },
+      {
+       "type": "bunker",
+       "side": "back",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Bunker behind green"
+      }
+     ]
     },
     {
      "hole": 12,
@@ -2463,7 +2683,31 @@
       "Green": 332,
       "Green/Blue": 332,
       "Blue": 269
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Two-tiered, slopes back to front",
+     "hazard_summary": "3 FW bunkers (L & R) \u00b7 2-tier back-to-front green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "L",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Fairway bunkers guard left side"
+      },
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Fairway bunkers guard right side"
+      }
+     ]
     },
     {
      "hole": 13,
@@ -2475,7 +2719,24 @@
       "Green": 292,
       "Green/Blue": 292,
       "Blue": 255
-     }
+     },
+     "dogleg": "L",
+     "green_notes": "Uphill approach; most severe green on Magnolia",
+     "hazard_summary": "Dogleg L (left blocked) \u00b7 Most severe green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "trees",
+       "side": "L",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Left side blocks uphill approach around dogleg"
+      }
+     ]
     },
     {
      "hole": 14,
@@ -2487,7 +2748,15 @@
       "Green": 384,
       "Green/Blue": 315,
       "Blue": 315
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Very large green",
+     "hazard_summary": "No mapped hazards \u00b7 Generous fairway, large green",
+     "hazard_sources": [
+      "beauchenecc.com"
+     ],
+     "hazard_confidence": "low",
+     "hazards": []
     },
     {
      "hole": 15,
@@ -2499,7 +2768,31 @@
       "Green": 160,
       "Green/Blue": 126,
       "Blue": 126
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Center spine runs across green \u2014 club selection key",
+     "hazard_summary": "Bunkers front-R & L \u00b7 Center-spine green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Large front-right bunker"
+      },
+      {
+       "type": "bunker",
+       "side": "L",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Greenside bunker left"
+      }
+     ]
     },
     {
      "hole": 16,
@@ -2511,7 +2804,31 @@
       "Green": 497,
       "Green/Blue": 416,
       "Blue": 416
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Well-protected green; plays uphill longer than yardage",
+     "hazard_summary": "Water carry off tee \u00b7 Big oak R \u00b7 Plays uphill",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "front",
+       "zone": "carry",
+       "range_yd": null,
+       "note": "Uphill forced carry over lake off tee"
+      },
+      {
+       "type": "trees",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Large oak tree guards right side of fairway"
+      }
+     ]
     },
     {
      "hole": 17,
@@ -2523,7 +2840,24 @@
       "Green": 316,
       "Green/Blue": 316,
       "Blue": 281
-     }
+     },
+     "dogleg": "L",
+     "green_notes": "Very receptive green",
+     "hazard_summary": "Slight dogleg L \u00b7 FW bunker L \u00b7 Receptive green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "L",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Fairway bunker on left side"
+      }
+     ]
     },
     {
      "hole": 18,
@@ -2535,7 +2869,31 @@
       "Green": 321,
       "Green/Blue": 321,
       "Blue": 262
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Slopes back to front \u2014 match pin level",
+     "hazard_summary": "Large FW bunker L \u00b7 2 live oaks R \u00b7 Sloped green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "L",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Large fairway bunker left"
+      },
+      {
+       "type": "trees",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Two large live oaks guard right side of fairway"
+      }
+     ]
     }
    ]
   },
@@ -2592,7 +2950,47 @@
       "Green": 469,
       "Green/Blue": 469,
       "Blue": 409
-     }
+     },
+     "dogleg": "L",
+     "green_notes": "Protected by two large greenside bunkers",
+     "hazard_summary": "FW bunkers R (211\u2013237 yd) \u00b7 GS bunkers L/R",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": [
+        211,
+        237
+       ],
+       "note": "Fairway bunker right in tee landing zone"
+      },
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": [
+        367,
+        397
+       ],
+       "note": "Layup-zone bunker right"
+      },
+      {
+       "type": "bunker",
+       "side": "greenside",
+       "zone": "greenside",
+       "range_yd": [
+        433,
+        479
+       ],
+       "note": "Two large greenside bunkers"
+      }
+     ]
     },
     {
      "hole": 2,
@@ -2604,7 +3002,37 @@
       "Green": 165,
       "Green/Blue": 118,
       "Blue": 118
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Only Beau Chene Par 3 without water",
+     "hazard_summary": "No water \u00b7 Deep bunker front-R \u00b7 Bunker long-L",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "greenside",
+       "range_yd": [
+        157,
+        185
+       ],
+       "note": "Deep bunker fronting right side of green"
+      },
+      {
+       "type": "bunker",
+       "side": "L",
+       "zone": "greenside",
+       "range_yd": [
+        196,
+        207
+       ],
+       "note": "Bunker catches shots long and left"
+      }
+     ]
     },
     {
      "hole": 3,
@@ -2616,7 +3044,34 @@
       "Green": 354,
       "Green/Blue": 295,
       "Blue": 295
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Very large green; more fairway left than apparent",
+     "hazard_summary": "Bunker & oaks R (192\u2013225 yd) \u00b7 Room left",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": [
+        192,
+        225
+       ],
+       "note": "Fairway bunker right"
+      },
+      {
+       "type": "trees",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Oak trees guard right side of fairway"
+      }
+     ]
     },
     {
      "hole": 4,
@@ -2628,7 +3083,24 @@
       "Green": 348,
       "Green/Blue": 348,
       "Blue": 275
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Slightly elevated green",
+     "hazard_summary": "Water L (fairway slopes R\u2192L) \u00b7 Elevated green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "L",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Lake protects left side; fairway slopes right to left"
+      }
+     ]
     },
     {
      "hole": 5,
@@ -2640,7 +3112,38 @@
       "Green": 130,
       "Green/Blue": 130,
       "Blue": 101
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Swirling wind off Tchefuncta River right",
+     "hazard_summary": "River/wind R \u00b7 Bunkers front & back",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "R",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Tchefuncta River right; wind swirls"
+      },
+      {
+       "type": "bunker",
+       "side": "front",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Large bunker fronts green"
+      },
+      {
+       "type": "bunker",
+       "side": "back",
+       "zone": "greenside",
+       "range_yd": null,
+       "note": "Bunker behind green"
+      }
+     ]
     },
     {
      "hole": 6,
@@ -2652,7 +3155,16 @@
       "Green": 483,
       "Green/Blue": 409,
       "Blue": 409
-     }
+     },
+     "dogleg": "L",
+     "green_notes": "Two-tiered green with difficult pin positions",
+     "hazard_summary": "Dogleg L \u00b7 3-shot Par 5 \u00b7 2-tier green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "golftraxx.com"
+     ],
+     "hazard_confidence": "med",
+     "hazards": []
     },
     {
      "hole": 7,
@@ -2664,7 +3176,37 @@
       "Green": 379,
       "Green/Blue": 295,
       "Blue": 295
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Slightly elevated, slopes back to front",
+     "hazard_summary": "FW bunker R (214\u2013247 yd) \u00b7 GS bunkers L",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": [
+        214,
+        247
+       ],
+       "note": "Fairway bunker right"
+      },
+      {
+       "type": "bunker",
+       "side": "L",
+       "zone": "greenside",
+       "range_yd": [
+        374,
+        423
+       ],
+       "note": "Greenside bunkers left"
+      }
+     ]
     },
     {
      "hole": 8,
@@ -2676,7 +3218,37 @@
       "Green": 336,
       "Green/Blue": 336,
       "Blue": 255
-     }
+     },
+     "dogleg": "R",
+     "green_notes": "Forced carry over water; slopes back to front",
+     "hazard_summary": "Dogleg R \u00b7 Water R cutting front of green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": [
+        64,
+        296
+       ],
+       "note": "Lake borders entire right side and cuts in front of green"
+      },
+      {
+       "type": "bunker",
+       "side": "greenside",
+       "zone": "greenside",
+       "range_yd": [
+        288,
+        350
+       ],
+       "note": "Greenside bunkers L & R"
+      }
+     ]
     },
     {
      "hole": 9,
@@ -2688,7 +3260,37 @@
       "Green": 384,
       "Green/Blue": 331,
       "Blue": 331
-     }
+     },
+     "dogleg": "R",
+     "green_notes": "Well-protected green",
+     "hazard_summary": "Dogleg R \u00b7 FW bunkers L (193\u2013267 yd) \u00b7 GS bunkers L/R",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "L",
+       "zone": "fairway",
+       "range_yd": [
+        193,
+        267
+       ],
+       "note": "Fairway bunkers left along dogleg"
+      },
+      {
+       "type": "bunker",
+       "side": "greenside",
+       "zone": "greenside",
+       "range_yd": [
+        364,
+        412
+       ],
+       "note": "Greenside bunkers L & R"
+      }
+     ]
     },
     {
      "hole": 10,
@@ -2700,7 +3302,37 @@
       "Green": 471,
       "Green/Blue": 471,
       "Blue": 405
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Bunkers front & left",
+     "hazard_summary": "Water hazard (277\u2013466 yd) \u00b7 GS bunkers front/L",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "med",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "center",
+       "zone": "fairway",
+       "range_yd": [
+        277,
+        466
+       ],
+       "note": "Lateral water hazard in layup/approach corridor"
+      },
+      {
+       "type": "bunker",
+       "side": "front",
+       "zone": "greenside",
+       "range_yd": [
+        439,
+        491
+       ],
+       "note": "Greenside bunkers front and left"
+      }
+     ]
     },
     {
      "hole": 11,
@@ -2712,7 +3344,27 @@
       "Green": 384,
       "Green/Blue": 333,
       "Blue": 333
-     }
+     },
+     "dogleg": "R",
+     "green_notes": "Very flat green; deep front bunker",
+     "hazard_summary": "Dogleg R \u00b7 Deep front bunker (360\u2013385 yd)",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "front",
+       "zone": "greenside",
+       "range_yd": [
+        360,
+        385
+       ],
+       "note": "Deep bunker fronting green (L/R)"
+      }
+     ]
     },
     {
      "hole": 12,
@@ -2724,7 +3376,27 @@
       "Green": 327,
       "Green/Blue": 327,
       "Blue": 278
-     }
+     },
+     "dogleg": "R",
+     "green_notes": "Surrounded by bunkers; ideal tee shot ~220 yd left-center",
+     "hazard_summary": "Severe dogleg R (220 yd play) \u00b7 Bunkers ring green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "bunker",
+       "side": "greenside",
+       "zone": "greenside",
+       "range_yd": [
+        277,
+        328
+       ],
+       "note": "Green surrounded by bunkers L & R"
+      }
+     ]
     },
     {
      "hole": 13,
@@ -2736,7 +3408,47 @@
       "Green": 130,
       "Green/Blue": 118,
       "Blue": 118
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Very shallow green; wind generally swirls",
+     "hazard_summary": "Water carry (to 123 yd) \u00b7 Bunkers front & back",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "front",
+       "zone": "carry",
+       "range_yd": [
+        10,
+        123
+       ],
+       "note": "Tee shot carries water"
+      },
+      {
+       "type": "bunker",
+       "side": "front",
+       "zone": "greenside",
+       "range_yd": [
+        132,
+        145
+       ],
+       "note": "Front greenside bunker"
+      },
+      {
+       "type": "bunker",
+       "side": "back",
+       "zone": "greenside",
+       "range_yd": [
+        144,
+        167
+       ],
+       "note": "Rear/right greenside bunker"
+      }
+     ]
     },
     {
      "hole": 14,
@@ -2748,7 +3460,47 @@
       "Green": 328,
       "Green/Blue": 328,
       "Blue": 263
-     }
+     },
+     "dogleg": "L",
+     "green_notes": "Slightly elevated, slopes back to front",
+     "hazard_summary": "Cypress lake L (full hole) \u00b7 FW bunker R (185\u2013220 yd)",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "L",
+       "zone": "fairway",
+       "range_yd": [
+        85,
+        335
+       ],
+       "note": "Cypress lake runs entire length down left side"
+      },
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": [
+        185,
+        220
+       ],
+       "note": "Fairway bunker right"
+      },
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "greenside",
+       "range_yd": [
+        309,
+        332
+       ],
+       "note": "Greenside bunkers front/right"
+      }
+     ]
     },
     {
      "hole": 15,
@@ -2760,7 +3512,47 @@
       "Green": 483,
       "Green/Blue": 425,
       "Blue": 425
-     }
+     },
+     "dogleg": "L",
+     "green_notes": "Protected by front & left greenside bunkers",
+     "hazard_summary": "Water L off tee \u00b7 Dogleg L \u00b7 GS bunkers front/L",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "L",
+       "zone": "tee",
+       "range_yd": [
+        0,
+        114
+       ],
+       "note": "Water hazard left off tee"
+      },
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": [
+        336,
+        368
+       ],
+       "note": "Layup-zone bunker right"
+      },
+      {
+       "type": "bunker",
+       "side": "L",
+       "zone": "greenside",
+       "range_yd": [
+        381,
+        422
+       ],
+       "note": "Front and left greenside bunkers"
+      }
+     ]
     },
     {
      "hole": 16,
@@ -2772,7 +3564,37 @@
       "Green": 142,
       "Green/Blue": 142,
       "Blue": 106
-     }
+     },
+     "dogleg": "straight",
+     "green_notes": "Very deep (up to 3 clubs front to back)",
+     "hazard_summary": "Full carry over water \u00b7 Deep 3-club green",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "front",
+       "zone": "carry",
+       "range_yd": [
+        0,
+        151
+       ],
+       "note": "Entire hole is a forced carry over water"
+      },
+      {
+       "type": "bunker",
+       "side": "greenside",
+       "zone": "greenside",
+       "range_yd": [
+        124,
+        172
+       ],
+       "note": "Greenside bunkers R & L"
+      }
+     ]
     },
     {
      "hole": 17,
@@ -2784,7 +3606,44 @@
       "Green": 326,
       "Green/Blue": 326,
       "Blue": 251
-     }
+     },
+     "dogleg": "L",
+     "green_notes": "Very deep green \u2014 club selection key",
+     "hazard_summary": "Dogleg L \u00b7 Water & big oak L \u00b7 Large bunker R",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "L",
+       "zone": "greenside",
+       "range_yd": [
+        217,
+        346
+       ],
+       "note": "Lake guards left of green"
+      },
+      {
+       "type": "trees",
+       "side": "L",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Large oak tree protects left side of fairway and green"
+      },
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "greenside",
+       "range_yd": [
+        268,
+        319
+       ],
+       "note": "Very large bunker right of green"
+      }
+     ]
     },
     {
      "hole": 18,
@@ -2796,7 +3655,54 @@
       "Green": 372,
       "Green/Blue": 322,
       "Blue": 322
-     }
+     },
+     "dogleg": "R",
+     "green_notes": "Greenside bunkers L & R",
+     "hazard_summary": "Water L (entire hole) \u00b7 FW bunkers L (188\u2013236 yd) & R",
+     "hazard_sources": [
+      "beauchenecc.com",
+      "osm"
+     ],
+     "hazard_confidence": "high",
+     "hazards": [
+      {
+       "type": "water",
+       "side": "L",
+       "zone": "fairway",
+       "range_yd": [
+        0,
+        140
+       ],
+       "note": "Winding water hazard runs entire length of left side"
+      },
+      {
+       "type": "bunker",
+       "side": "L",
+       "zone": "fairway",
+       "range_yd": [
+        188,
+        236
+       ],
+       "note": "Fairway bunkers left"
+      },
+      {
+       "type": "bunker",
+       "side": "R",
+       "zone": "fairway",
+       "range_yd": null,
+       "note": "Fairway bunker right"
+      },
+      {
+       "type": "bunker",
+       "side": "greenside",
+       "zone": "greenside",
+       "range_yd": [
+        338,
+        362
+       ],
+       "note": "Greenside bunkers L & R"
+      }
+     ]
     }
    ]
   }
@@ -2810,7 +3716,7 @@
     15,
     10
    ],
-   "estimate_note": "True SG (Arccos, Shot Scope, or manual) is used directly whenever logged. Scorecard-only rounds fall back to a GIR-adjusted proxy estimate (labeled Estimate). Positive = better than benchmark, negative = losing strokes.",
+   "estimate_note": "True SG (Arccos, Shot Scope, or manual) is used directly whenever logged. Scorecard-only rounds use a Broadie-calibrated GIR-adjusted proxy that prevents short-game/putting double-counting (labeled Estimate). Positive = better than benchmark, negative = losing strokes.",
    "benchmark_sources": [
     "Shot Scope 'Traditional Statistics v Strokes Gained' benchmark table (FIR %, GIR %, up-and-down %, putts, penalties, score to par), as tabulated at golflaunchlab.com/guides/golf-stats-by-handicap (reviewed Nov 27, 2026).",
     "Shot Scope 'Law of Averages' 15hcp and 10hcp posts (three-putt % of holes: 10% and 8%), as tabulated at datatee.golf/golf-stats/by-handicap.",
@@ -2844,16 +3750,19 @@
    },
    "values": {
     "_note": "Strokes of value per unit (planning constants). Each says how many strokes one unit of that stat is worth.",
-    "fir_miss_strokes": 0.3,
-    "gir_miss_strokes": 0.5,
+    "fir_miss_strokes": 0.45,
+    "gir_miss_strokes": 0.75,
     "up_and_down_fail_strokes": 1,
-    "penalty_stroke": 1,
+    "penalty_stroke": 1.15,
     "tee_penalty_share": 0.7,
     "three_putt_strokes": 1,
     "blowup_extra_strokes": 1,
     "blowup_overlap_discount": 0.5,
     "short_tee_miss_strokes": 0.25,
-    "gir_putt_slope": 0.28
+    "gir_putt_slope": 0.4,
+    "ud_putt_credit": 0.25,
+    "three_putt_sg_weight": 0.6,
+    "residual_putt_weight": 0.15
    },
    "thresholds": {
     "min_leak_strokes": 0.15,
@@ -4096,17 +5005,17 @@
      "proxy"
     ],
     "estimate": true,
-    "note": "True SG (Arccos, Shot Scope, or manual) is used directly whenever logged. Scorecard-only rounds fall back to a GIR-adjusted proxy estimate (labeled Estimate). Positive = better than benchmark, negative = losing strokes.",
+    "note": "True SG (Arccos, Shot Scope, or manual) is used directly whenever logged. Scorecard-only rounds use a Broadie-calibrated GIR-adjusted proxy that prevents short-game/putting double-counting (labeled Estimate). Positive = better than benchmark, negative = losing strokes.",
     "categories": [
      {
       "id": "driving",
       "name": "Driving",
-      "sg": -1.35
+      "sg": -1.71
      },
      {
       "id": "approach",
       "name": "Approach",
-      "sg": -1.17
+      "sg": -1.63
      },
      {
       "id": "short_game",
@@ -4116,11 +5025,11 @@
      {
       "id": "putting",
       "name": "Putting",
-      "sg": -3.59
+      "sg": -1.28
      }
     ],
     "total": -6.62,
-    "other": -0.3,
+    "other": -1.8,
     "stats": {
      "n": 4,
      "score": 96.0,
@@ -4166,23 +5075,9 @@
       ]
      },
      {
-      "id": "penalties",
-      "title": "Penalties off the tee",
-      "strokes": 0.94,
-      "stat": {
-       "you": 3.8,
-       "bench": 2.45,
-       "unit": "penalties/round"
-      },
-      "drills": [
-       "D08",
-       "AS02"
-      ]
-     },
-     {
       "id": "greens",
       "title": "Missed greens (approach)",
-      "strokes": 0.78,
+      "strokes": 1.17,
       "stat": {
        "you": 15,
        "bench": 24,
@@ -4194,9 +5089,23 @@
       ]
      },
      {
+      "id": "penalties",
+      "title": "Penalties off the tee",
+      "strokes": 1.09,
+      "stat": {
+       "you": 3.8,
+       "bench": 2.45,
+       "unit": "penalties/round"
+      },
+      "drills": [
+       "D08",
+       "AS02"
+      ]
+     },
+     {
       "id": "fairways",
       "title": "Missed fairways",
-      "strokes": 0.44,
+      "strokes": 0.66,
       "stat": {
        "you": 38,
        "bench": 48,
@@ -4252,17 +5161,17 @@
       ]
      },
      {
-      "id": "penalties",
-      "title": "Penalties off the tee",
-      "strokes": 0.94,
+      "id": "greens",
+      "title": "Missed greens (approach)",
+      "strokes": 1.17,
       "stat": {
-       "you": 3.8,
-       "bench": 2.45,
-       "unit": "penalties/round"
+       "you": 15,
+       "bench": 24,
+       "unit": "% greens"
       },
       "drills": [
-       "D08",
-       "AS02"
+       "D30",
+       "D29"
       ]
      }
     ],
@@ -4278,17 +5187,17 @@
      "proxy"
     ],
     "estimate": true,
-    "note": "True SG (Arccos, Shot Scope, or manual) is used directly whenever logged. Scorecard-only rounds fall back to a GIR-adjusted proxy estimate (labeled Estimate). Positive = better than benchmark, negative = losing strokes.",
+    "note": "True SG (Arccos, Shot Scope, or manual) is used directly whenever logged. Scorecard-only rounds use a Broadie-calibrated GIR-adjusted proxy that prevents short-game/putting double-counting (labeled Estimate). Positive = better than benchmark, negative = losing strokes.",
     "categories": [
      {
       "id": "driving",
       "name": "Driving",
-      "sg": -1.97
+      "sg": -2.44
      },
      {
       "id": "approach",
       "name": "Approach",
-      "sg": -2.5
+      "sg": -3.53
      },
      {
       "id": "short_game",
@@ -4298,11 +5207,11 @@
      {
       "id": "putting",
       "name": "Putting",
-      "sg": -6.09
+      "sg": -1.85
      }
     ],
     "total": -13.12,
-    "other": -0.82,
+    "other": -3.57,
     "stats": {
      "n": 4,
      "score": 96.0,
@@ -4336,7 +5245,7 @@
      {
       "id": "greens",
       "title": "Missed greens (approach)",
-      "strokes": 1.86,
+      "strokes": 2.79,
       "stat": {
        "you": 15,
        "bench": 36,
@@ -4345,6 +5254,20 @@
       "drills": [
        "D30",
        "D29"
+      ]
+     },
+     {
+      "id": "penalties",
+      "title": "Penalties off the tee",
+      "strokes": 1.75,
+      "stat": {
+       "you": 3.8,
+       "bench": 1.62,
+       "unit": "penalties/round"
+      },
+      "drills": [
+       "D08",
+       "AS02"
       ]
      },
      {
@@ -4376,20 +5299,6 @@
       ]
      },
      {
-      "id": "penalties",
-      "title": "Penalties off the tee",
-      "strokes": 1.53,
-      "stat": {
-       "you": 3.8,
-       "bench": 1.62,
-       "unit": "penalties/round"
-      },
-      "drills": [
-       "D08",
-       "AS02"
-      ]
-     },
-     {
       "id": "blowups",
       "title": "Blow-up holes (double bogey or worse)",
       "strokes": 1.0,
@@ -4406,7 +5315,7 @@
      {
       "id": "fairways",
       "title": "Missed fairways",
-      "strokes": 0.48,
+      "strokes": 0.72,
       "stat": {
        "you": 38,
        "bench": 49,
@@ -4422,7 +5331,7 @@
      {
       "id": "greens",
       "title": "Missed greens (approach)",
-      "strokes": 1.86,
+      "strokes": 2.79,
       "stat": {
        "you": 15,
        "bench": 36,
@@ -4434,17 +5343,17 @@
       ]
      },
      {
-      "id": "short_game",
-      "title": "Up-and-downs (short game)",
-      "strokes": 1.72,
+      "id": "penalties",
+      "title": "Penalties off the tee",
+      "strokes": 1.75,
       "stat": {
-       "you": 20,
-       "bench": 31,
-       "unit": "% up & down"
+       "you": 3.8,
+       "bench": 1.62,
+       "unit": "penalties/round"
       },
       "drills": [
-       "D24",
-       "D30"
+       "D08",
+       "AS02"
       ]
      }
     ],
@@ -4469,28 +5378,28 @@
         "label": "Left (slice side)",
         "tee_count": 36,
         "green_count": 19,
-        "strokes": 5.94
+        "strokes": 8.29
        },
        {
         "dir": "right",
         "label": "Right (hook side)",
         "tee_count": 17,
         "green_count": 12,
-        "strokes": 3.18
+        "strokes": 4.48
        },
        {
         "dir": "short",
         "label": "Short",
         "tee_count": 5,
         "green_count": 22,
-        "strokes": 3.17
+        "strokes": 4.54
        },
        {
         "dir": "long",
         "label": "Long",
         "tee_count": 0,
         "green_count": 8,
-        "strokes": 1.0
+        "strokes": 1.5
        }
       ],
       "costliest": "left",
@@ -4514,28 +5423,28 @@
         "label": "Left (slice side)",
         "tee_count": 13,
         "green_count": 8,
-        "strokes": 4.66
+        "strokes": 6.55
        },
        {
         "dir": "right",
         "label": "Right (hook side)",
         "tee_count": 9,
         "green_count": 7,
-        "strokes": 3.59
+        "strokes": 5.09
        },
        {
         "dir": "short",
         "label": "Short",
         "tee_count": 2,
         "green_count": 10,
-        "strokes": 3.0
+        "strokes": 4.25
        },
        {
         "dir": "long",
         "label": "Long",
         "tee_count": 0,
         "green_count": 4,
-        "strokes": 1.0
+        "strokes": 1.5
        }
       ],
       "costliest": "left",
@@ -4559,28 +5468,28 @@
         "label": "Left (slice side)",
         "tee_count": 23,
         "green_count": 11,
-        "strokes": 7.2
+        "strokes": 9.98
        },
        {
         "dir": "right",
         "label": "Right (hook side)",
         "tee_count": 8,
         "green_count": 5,
-        "strokes": 2.8
+        "strokes": 3.91
        },
        {
         "dir": "short",
         "label": "Short",
         "tee_count": 3,
         "green_count": 12,
-        "strokes": 3.38
+        "strokes": 4.88
        },
        {
         "dir": "long",
         "label": "Long",
         "tee_count": 0,
         "green_count": 4,
-        "strokes": 1.0
+        "strokes": 1.5
        }
       ],
       "costliest": "left",
@@ -4940,6 +5849,86 @@
       "low_sample": false
      }
     ]
+   },
+   "trajectory": {
+    "n_rounds": 4,
+    "avg_score": 96.0,
+    "est_index": 21.1,
+    "milestone_15_score": 89.4,
+    "goal_9_score": 81.6,
+    "to_15": 6.6,
+    "to_9": 14.4,
+    "trend": "rising",
+    "points": [
+     {
+      "idx": 1,
+      "date": null,
+      "score": 96.0,
+      "over_par": 24.0,
+      "est_index": 21.1
+     },
+     {
+      "idx": 2,
+      "date": null,
+      "score": 94.0,
+      "over_par": 22.0,
+      "est_index": 19.4
+     },
+     {
+      "idx": 3,
+      "date": null,
+      "score": 99.0,
+      "over_par": 27.0,
+      "est_index": 23.8
+     },
+     {
+      "idx": 4,
+      "date": null,
+      "score": 95.0,
+      "over_par": 23.0,
+      "est_index": 20.2
+     }
+    ],
+    "pareto": [
+     {
+      "id": "approach",
+      "name": "Approach",
+      "sg": -3.91,
+      "loss": 3.91,
+      "share_pct": 37
+     },
+     {
+      "id": "driving",
+      "name": "Driving",
+      "sg": -2.59,
+      "loss": 2.59,
+      "share_pct": 25
+     },
+     {
+      "id": "short_game",
+      "name": "Short Game",
+      "sg": -2.03,
+      "loss": 2.03,
+      "share_pct": 19
+     },
+     {
+      "id": "putting",
+      "name": "Putting",
+      "sg": -1.97,
+      "loss": 1.97,
+      "share_pct": 19
+     }
+    ],
+    "top2_share_pct": 62
+   },
+   "fusion": {
+    "status": "confirmed",
+    "agree": true,
+    "course_side": "left",
+    "radar_side": "left",
+    "summary": "Confirmed mechanical pattern: both radar and course miss left (slice side). Prioritize face-to-path drills.",
+    "smash": [],
+    "speed_note": "Chase center-strike smash first (free yards, zero strain). Any clubhead-speed progression requires physician clearance (PVCs/BP) and coordinates with Steady."
    }
   },
   "schema": {
@@ -5527,18 +6516,18 @@
      {
       "id": "driving",
       "name": "Driving",
-      "sg": -2.1,
-      "base": -1.85,
-      "now": -2.35,
+      "sg": -2.59,
+      "base": -2.27,
+      "now": -2.9,
       "pct": 0
      },
      {
       "id": "approach",
       "name": "Approach",
-      "sg": -2.77,
-      "base": -2.82,
-      "now": -2.72,
-      "pct": 4
+      "sg": -3.91,
+      "base": -4.01,
+      "now": -3.81,
+      "pct": 5
      },
      {
       "id": "short_game",
@@ -5551,46 +6540,25 @@
      {
       "id": "putting",
       "name": "Putting",
-      "sg": -6.6,
-      "base": -5.92,
-      "now": -7.28,
+      "sg": -1.97,
+      "base": -1.59,
+      "now": -2.35,
       "pct": 0
      }
     ],
-    "total_gap": -13.5,
+    "total_gap": -10.5,
     "score": 96.0,
     "to_go": 14.4
    },
    "miss": {
     "categories": [
      {
-      "id": "lag_putting",
-      "area": "putting",
-      "title": "Putting & lag pace",
-      "sub": "3-putt avoidance",
-      "strokes": 3.71,
-      "area_blended": 3.71,
-      "side": null,
-      "evidence": [
-       "rounds"
-      ],
-      "drills": [
-       "PT01",
-       "WG01",
-       "PT02"
-      ],
-      "challenges": [
-       "CH_LAG_LADDER",
-       "CH_GATE_4FT"
-      ]
-     },
-     {
       "id": "approach_line",
       "area": "approach",
       "title": "Approach start line",
       "sub": "target dispersion",
-      "strokes": 1.75,
-      "area_blended": 3.45,
+      "strokes": 2.01,
+      "area_blended": 3.96,
       "side": "left",
       "evidence": [
        "rounds",
@@ -5612,8 +6580,8 @@
       "area": "approach",
       "title": "Approach strike",
       "sub": "fat / thin contact",
-      "strokes": 1.7,
-      "area_blended": 3.45,
+      "strokes": 1.95,
+      "area_blended": 3.96,
       "side": null,
       "evidence": [
        "rounds"
@@ -5634,8 +6602,8 @@
       "area": "driving",
       "title": "Tee ball left",
       "sub": "slice side",
-      "strokes": 1.62,
-      "area_blended": 2.38,
+      "strokes": 1.77,
+      "area_blended": 2.6,
       "side": "left",
       "evidence": [
        "rounds",
@@ -5658,8 +6626,8 @@
       "area": "driving",
       "title": "Penalty & blow-up control",
       "sub": "DECADE target & recovery",
-      "strokes": 1.07,
-      "area_blended": 2.38,
+      "strokes": 1.17,
+      "area_blended": 2.6,
       "side": null,
       "evidence": [
        "rounds"
@@ -5678,8 +6646,8 @@
       "area": "driving",
       "title": "Tee ball right",
       "sub": "hook side",
-      "strokes": 0.76,
-      "area_blended": 2.38,
+      "strokes": 0.83,
+      "area_blended": 2.6,
       "side": "right",
       "evidence": [
        "rounds",
@@ -5718,6 +6686,27 @@
        "CH_CHIP_ZONE",
        "CH_UPDOWN_9"
       ]
+     },
+     {
+      "id": "lag_putting",
+      "area": "putting",
+      "title": "Putting & lag pace",
+      "sub": "3-putt avoidance",
+      "strokes": 1.65,
+      "area_blended": 1.65,
+      "side": null,
+      "evidence": [
+       "rounds"
+      ],
+      "drills": [
+       "PT01",
+       "WG01",
+       "PT02"
+      ],
+      "challenges": [
+       "CH_LAG_LADDER",
+       "CH_GATE_4FT"
+      ]
      }
     ],
     "ranking": {
@@ -5729,7 +6718,7 @@
       "proxy"
      ],
      "incumbent": null,
-     "primary": "putting",
+     "primary": "approach",
      "hysteresis_held": false,
      "flipped": false,
      "challenger": null,
@@ -5738,28 +6727,20 @@
      "hysteresis_min_rounds": 5,
      "areas": [
       {
-       "id": "putting",
-       "name": "Putting",
-       "observed": 6.6,
-       "prior": 1.4,
-       "blended": 3.71,
-       "sg": -6.6
-      },
-      {
        "id": "approach",
        "name": "Approach",
-       "observed": 2.77,
+       "observed": 3.91,
        "prior": 4.0,
-       "blended": 3.45,
-       "sg": -2.77
+       "blended": 3.96,
+       "sg": -3.91
       },
       {
        "id": "driving",
        "name": "Driving",
-       "observed": 2.1,
+       "observed": 2.59,
        "prior": 2.6,
-       "blended": 2.38,
-       "sg": -2.1
+       "blended": 2.6,
+       "sg": -2.59
       },
       {
        "id": "short_game",
@@ -5768,6 +6749,14 @@
        "prior": 2.0,
        "blended": 2.01,
        "sg": -2.03
+      },
+      {
+       "id": "putting",
+       "name": "Putting",
+       "observed": 1.97,
+       "prior": 1.4,
+       "blended": 1.65,
+       "sg": -1.97
       }
      ]
     },
@@ -5791,28 +6780,6 @@
        {
         "key": "w1-s1",
         "week": 1,
-        "cat": "lag_putting",
-        "minutes": 30,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 3
-         },
-         {
-          "kind": "technique",
-          "min": 12,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 15,
-          "challenge": "CH_LAG_LADDER"
-         }
-        ]
-       },
-       {
-        "key": "w1-s2",
-        "week": 1,
         "cat": "approach_line",
         "minutes": 30,
         "steps": [
@@ -5824,6 +6791,28 @@
           "kind": "technique",
           "min": 12,
           "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 15,
+          "challenge": "CH_RAND_APP"
+         }
+        ]
+       },
+       {
+        "key": "w1-s2",
+        "week": 1,
+        "cat": "approach_strike",
+        "minutes": 30,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 3
+         },
+         {
+          "kind": "technique",
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
@@ -5835,7 +6824,7 @@
        {
         "key": "w1-s3",
         "week": 1,
-        "cat": "approach_strike",
+        "cat": "tee_left",
         "minutes": 30,
         "steps": [
          {
@@ -5845,12 +6834,12 @@
          {
           "kind": "technique",
           "min": 12,
-          "drill": "D30"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 15,
-          "challenge": "CH_RAND_APP"
+          "challenge": "CH_RAND_TEE"
          }
         ]
        }
@@ -5862,28 +6851,6 @@
        {
         "key": "w2-s1",
         "week": 2,
-        "cat": "lag_putting",
-        "minutes": 30,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 3
-         },
-         {
-          "kind": "technique",
-          "min": 12,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 15,
-          "challenge": "CH_GATE_4FT"
-         }
-        ]
-       },
-       {
-        "key": "w2-s2",
-        "week": 2,
         "cat": "approach_line",
         "minutes": 30,
         "steps": [
@@ -5895,6 +6862,28 @@
           "kind": "technique",
           "min": 12,
           "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 15,
+          "challenge": "CH_WEDGE_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w2-s2",
+        "week": 2,
+        "cat": "approach_strike",
+        "minutes": 30,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 3
+         },
+         {
+          "kind": "technique",
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
@@ -5906,7 +6895,7 @@
        {
         "key": "w2-s3",
         "week": 2,
-        "cat": "approach_strike",
+        "cat": "tee_left",
         "minutes": 30,
         "steps": [
          {
@@ -5916,12 +6905,12 @@
          {
           "kind": "technique",
           "min": 12,
-          "drill": "D30"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 15,
-          "challenge": "CH_WEDGE_LADDER"
+          "challenge": "CH_FAIRWAY_14"
          }
         ]
        }
@@ -5933,28 +6922,6 @@
        {
         "key": "w3-s1",
         "week": 3,
-        "cat": "lag_putting",
-        "minutes": 30,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 3
-         },
-         {
-          "kind": "technique",
-          "min": 12,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 15,
-          "challenge": "CH_LAG_LADDER"
-         }
-        ]
-       },
-       {
-        "key": "w3-s2",
-        "week": 3,
         "cat": "approach_line",
         "minutes": 30,
         "steps": [
@@ -5966,6 +6933,28 @@
           "kind": "technique",
           "min": 12,
           "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 15,
+          "challenge": "CH_RAND_APP"
+         }
+        ]
+       },
+       {
+        "key": "w3-s2",
+        "week": 3,
+        "cat": "approach_strike",
+        "minutes": 30,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 3
+         },
+         {
+          "kind": "technique",
+          "min": 12,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
@@ -5977,7 +6966,7 @@
        {
         "key": "w3-s3",
         "week": 3,
-        "cat": "approach_strike",
+        "cat": "tee_left",
         "minutes": 30,
         "steps": [
          {
@@ -5987,12 +6976,12 @@
          {
           "kind": "technique",
           "min": 12,
-          "drill": "D30"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 15,
-          "challenge": "CH_RAND_APP"
+          "challenge": "CH_RAND_TEE"
          }
         ]
        }
@@ -6003,28 +6992,6 @@
       "sessions": [
        {
         "key": "w4-s1",
-        "week": 4,
-        "cat": "lag_putting",
-        "minutes": 30,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 3
-         },
-         {
-          "kind": "technique",
-          "min": 12,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 15,
-          "challenge": "CH_GATE_4FT"
-         }
-        ]
-       },
-       {
-        "key": "w4-s2",
         "week": 4,
         "cat": "approach_line",
         "minutes": 30,
@@ -6046,7 +7013,7 @@
         ]
        },
        {
-        "key": "w4-s3",
+        "key": "w4-s2",
         "week": 4,
         "cat": "approach_strike",
         "minutes": 30,
@@ -6066,14 +7033,36 @@
           "challenge": "CH_WEDGE_LADDER"
          }
         ]
+       },
+       {
+        "key": "w4-s3",
+        "week": 4,
+        "cat": "tee_left",
+        "minutes": 30,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 3
+         },
+         {
+          "kind": "technique",
+          "min": 12,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 15,
+          "challenge": "CH_FAIRWAY_14"
+         }
+        ]
        }
       ]
      }
     ],
     "focus": [
-     "lag_putting",
      "approach_line",
-     "approach_strike"
+     "approach_strike",
+     "tee_left"
     ],
     "alloc": [
      1,
@@ -6095,28 +7084,6 @@
        {
         "key": "w1-s1",
         "week": 1,
-        "cat": "lag_putting",
-        "minutes": 15,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 2
-         },
-         {
-          "kind": "technique",
-          "min": 0,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 13,
-          "challenge": "CH_LAG_LADDER"
-         }
-        ]
-       },
-       {
-        "key": "w1-s2",
-        "week": 1,
         "cat": "approach_line",
         "minutes": 15,
         "steps": [
@@ -6128,6 +7095,28 @@
           "kind": "technique",
           "min": 0,
           "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_RAND_APP"
+         }
+        ]
+       },
+       {
+        "key": "w1-s2",
+        "week": 1,
+        "cat": "approach_strike",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
@@ -6139,7 +7128,7 @@
        {
         "key": "w1-s3",
         "week": 1,
-        "cat": "approach_strike",
+        "cat": "tee_left",
         "minutes": 15,
         "steps": [
          {
@@ -6149,12 +7138,12 @@
          {
           "kind": "technique",
           "min": 0,
-          "drill": "D30"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 13,
-          "challenge": "CH_RAND_APP"
+          "challenge": "CH_RAND_TEE"
          }
         ]
        }
@@ -6166,28 +7155,6 @@
        {
         "key": "w2-s1",
         "week": 2,
-        "cat": "lag_putting",
-        "minutes": 15,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 2
-         },
-         {
-          "kind": "technique",
-          "min": 0,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 13,
-          "challenge": "CH_GATE_4FT"
-         }
-        ]
-       },
-       {
-        "key": "w2-s2",
-        "week": 2,
         "cat": "approach_line",
         "minutes": 15,
         "steps": [
@@ -6199,6 +7166,28 @@
           "kind": "technique",
           "min": 0,
           "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_WEDGE_LADDER"
+         }
+        ]
+       },
+       {
+        "key": "w2-s2",
+        "week": 2,
+        "cat": "approach_strike",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
@@ -6210,7 +7199,7 @@
        {
         "key": "w2-s3",
         "week": 2,
-        "cat": "approach_strike",
+        "cat": "tee_left",
         "minutes": 15,
         "steps": [
          {
@@ -6220,12 +7209,12 @@
          {
           "kind": "technique",
           "min": 0,
-          "drill": "D30"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 13,
-          "challenge": "CH_WEDGE_LADDER"
+          "challenge": "CH_FAIRWAY_14"
          }
         ]
        }
@@ -6237,28 +7226,6 @@
        {
         "key": "w3-s1",
         "week": 3,
-        "cat": "lag_putting",
-        "minutes": 15,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 2
-         },
-         {
-          "kind": "technique",
-          "min": 0,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 13,
-          "challenge": "CH_LAG_LADDER"
-         }
-        ]
-       },
-       {
-        "key": "w3-s2",
-        "week": 3,
         "cat": "approach_line",
         "minutes": 15,
         "steps": [
@@ -6270,6 +7237,28 @@
           "kind": "technique",
           "min": 0,
           "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_RAND_APP"
+         }
+        ]
+       },
+       {
+        "key": "w3-s2",
+        "week": 3,
+        "cat": "approach_strike",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "D30"
          },
          {
           "kind": "challenge",
@@ -6281,7 +7270,7 @@
        {
         "key": "w3-s3",
         "week": 3,
-        "cat": "approach_strike",
+        "cat": "tee_left",
         "minutes": 15,
         "steps": [
          {
@@ -6291,12 +7280,12 @@
          {
           "kind": "technique",
           "min": 0,
-          "drill": "D30"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 13,
-          "challenge": "CH_RAND_APP"
+          "challenge": "CH_RAND_TEE"
          }
         ]
        }
@@ -6307,28 +7296,6 @@
       "sessions": [
        {
         "key": "w4-s1",
-        "week": 4,
-        "cat": "lag_putting",
-        "minutes": 15,
-        "steps": [
-         {
-          "kind": "warmup",
-          "min": 2
-         },
-         {
-          "kind": "technique",
-          "min": 0,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 13,
-          "challenge": "CH_GATE_4FT"
-         }
-        ]
-       },
-       {
-        "key": "w4-s2",
         "week": 4,
         "cat": "approach_line",
         "minutes": 15,
@@ -6350,7 +7317,7 @@
         ]
        },
        {
-        "key": "w4-s3",
+        "key": "w4-s2",
         "week": 4,
         "cat": "approach_strike",
         "minutes": 15,
@@ -6370,14 +7337,36 @@
           "challenge": "CH_WEDGE_LADDER"
          }
         ]
+       },
+       {
+        "key": "w4-s3",
+        "week": 4,
+        "cat": "tee_left",
+        "minutes": 15,
+        "steps": [
+         {
+          "kind": "warmup",
+          "min": 2
+         },
+         {
+          "kind": "technique",
+          "min": 0,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 13,
+          "challenge": "CH_FAIRWAY_14"
+         }
+        ]
        }
       ]
      }
     ],
     "focus": [
-     "lag_putting",
      "approach_line",
-     "approach_strike"
+     "approach_strike",
+     "tee_left"
     ],
     "alloc": [
      1,
@@ -6399,18 +7388,18 @@
        {
         "key": "w1-s1",
         "week": 1,
-        "cat": "lag_putting",
+        "cat": "approach_line",
         "minutes": 60,
         "steps": [
          {
           "kind": "technique",
           "min": 20,
-          "drill": "PT01"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 20,
-          "challenge": "CH_LAG_LADDER"
+          "challenge": "CH_RAND_APP"
          },
          {
           "kind": "sim",
@@ -6422,13 +7411,13 @@
        {
         "key": "w1-s2",
         "week": 1,
-        "cat": "approach_line",
+        "cat": "approach_strike",
         "minutes": 60,
         "steps": [
          {
           "kind": "technique",
           "min": 20,
-          "drill": "AS02"
+          "drill": "D30"
          },
          {
           "kind": "challenge",
@@ -6445,18 +7434,18 @@
        {
         "key": "w1-s3",
         "week": 1,
-        "cat": "approach_strike",
+        "cat": "tee_left",
         "minutes": 60,
         "steps": [
          {
           "kind": "technique",
           "min": 20,
-          "drill": "D30"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 20,
-          "challenge": "CH_RAND_APP"
+          "challenge": "CH_RAND_TEE"
          },
          {
           "kind": "sim",
@@ -6473,18 +7462,18 @@
        {
         "key": "w2-s1",
         "week": 2,
-        "cat": "lag_putting",
+        "cat": "approach_line",
         "minutes": 60,
         "steps": [
          {
           "kind": "technique",
           "min": 20,
-          "drill": "PT01"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 20,
-          "challenge": "CH_GATE_4FT"
+          "challenge": "CH_WEDGE_LADDER"
          },
          {
           "kind": "sim",
@@ -6496,13 +7485,13 @@
        {
         "key": "w2-s2",
         "week": 2,
-        "cat": "approach_line",
+        "cat": "approach_strike",
         "minutes": 60,
         "steps": [
          {
           "kind": "technique",
           "min": 20,
-          "drill": "AS02"
+          "drill": "D30"
          },
          {
           "kind": "challenge",
@@ -6519,18 +7508,18 @@
        {
         "key": "w2-s3",
         "week": 2,
-        "cat": "approach_strike",
+        "cat": "tee_left",
         "minutes": 60,
         "steps": [
          {
           "kind": "technique",
           "min": 20,
-          "drill": "D30"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 20,
-          "challenge": "CH_WEDGE_LADDER"
+          "challenge": "CH_FAIRWAY_14"
          },
          {
           "kind": "sim",
@@ -6547,18 +7536,18 @@
        {
         "key": "w3-s1",
         "week": 3,
-        "cat": "lag_putting",
+        "cat": "approach_line",
         "minutes": 60,
         "steps": [
          {
           "kind": "technique",
           "min": 20,
-          "drill": "PT01"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 20,
-          "challenge": "CH_LAG_LADDER"
+          "challenge": "CH_RAND_APP"
          },
          {
           "kind": "sim",
@@ -6570,13 +7559,13 @@
        {
         "key": "w3-s2",
         "week": 3,
-        "cat": "approach_line",
+        "cat": "approach_strike",
         "minutes": 60,
         "steps": [
          {
           "kind": "technique",
           "min": 20,
-          "drill": "AS02"
+          "drill": "D30"
          },
          {
           "kind": "challenge",
@@ -6593,18 +7582,18 @@
        {
         "key": "w3-s3",
         "week": 3,
-        "cat": "approach_strike",
+        "cat": "tee_left",
         "minutes": 60,
         "steps": [
          {
           "kind": "technique",
           "min": 20,
-          "drill": "D30"
+          "drill": "AS02"
          },
          {
           "kind": "challenge",
           "min": 20,
-          "challenge": "CH_RAND_APP"
+          "challenge": "CH_RAND_TEE"
          },
          {
           "kind": "sim",
@@ -6620,29 +7609,6 @@
       "sessions": [
        {
         "key": "w4-s1",
-        "week": 4,
-        "cat": "lag_putting",
-        "minutes": 60,
-        "steps": [
-         {
-          "kind": "technique",
-          "min": 20,
-          "drill": "PT01"
-         },
-         {
-          "kind": "challenge",
-          "min": 20,
-          "challenge": "CH_GATE_4FT"
-         },
-         {
-          "kind": "sim",
-          "min": 20,
-          "course": "beau_chene_magnolia"
-         }
-        ]
-       },
-       {
-        "key": "w4-s2",
         "week": 4,
         "cat": "approach_line",
         "minutes": 60,
@@ -6665,7 +7631,7 @@
         ]
        },
        {
-        "key": "w4-s3",
+        "key": "w4-s2",
         "week": 4,
         "cat": "approach_strike",
         "minutes": 60,
@@ -6686,14 +7652,37 @@
           "course": "beau_chene_magnolia"
          }
         ]
+       },
+       {
+        "key": "w4-s3",
+        "week": 4,
+        "cat": "tee_left",
+        "minutes": 60,
+        "steps": [
+         {
+          "kind": "technique",
+          "min": 20,
+          "drill": "AS02"
+         },
+         {
+          "kind": "challenge",
+          "min": 20,
+          "challenge": "CH_FAIRWAY_14"
+         },
+         {
+          "kind": "sim",
+          "min": 20,
+          "course": "beau_chene_magnolia"
+         }
+        ]
        }
       ]
      }
     ],
     "focus": [
-     "lag_putting",
      "approach_line",
-     "approach_strike"
+     "approach_strike",
+     "tee_left"
     ],
     "alloc": [
      1,
@@ -8432,33 +9421,25 @@
     "hysteresis_held": true,
     "flipped": false,
     "challenger": "approach",
-    "challenger_margin": 1.31,
+    "challenger_margin": 1.44,
     "hysteresis_margin": 0.5,
     "hysteresis_min_rounds": 5,
     "areas": [
      {
       "id": "driving",
       "name": "Driving",
-      "observed": 2.35,
+      "observed": 2.9,
       "prior": 2.6,
-      "blended": 2.56,
-      "sg": -2.35
+      "blended": 2.65,
+      "sg": -2.9
      },
      {
       "id": "approach",
       "name": "Approach",
-      "observed": 3.22,
+      "observed": 4.56,
       "prior": 4.0,
-      "blended": 3.87,
-      "sg": -3.22
-     },
-     {
-      "id": "putting",
-      "name": "Putting",
-      "observed": 6.56,
-      "prior": 1.4,
-      "blended": 2.26,
-      "sg": -6.56
+      "blended": 4.09,
+      "sg": -4.56
      },
      {
       "id": "short_game",
@@ -8467,6 +9448,14 @@
       "prior": 2.0,
       "blended": 2.05,
       "sg": -2.28
+     },
+     {
+      "id": "putting",
+      "name": "Putting",
+      "observed": 1.97,
+      "prior": 1.4,
+      "blended": 1.5,
+      "sg": -1.97
      }
     ]
    },
@@ -8480,36 +9469,36 @@
     ],
     "incumbent": "putting",
     "primary": "putting",
-    "hysteresis_held": false,
+    "hysteresis_held": true,
     "flipped": false,
-    "challenger": null,
-    "challenger_margin": 0.0,
+    "challenger": "approach",
+    "challenger_margin": 2.31,
     "hysteresis_margin": 0.5,
     "hysteresis_min_rounds": 5,
     "areas": [
      {
       "id": "putting",
       "name": "Putting",
-      "observed": 6.6,
+      "observed": 1.97,
       "prior": 1.4,
-      "blended": 3.71,
-      "sg": -6.6
+      "blended": 1.65,
+      "sg": -1.97
      },
      {
       "id": "approach",
       "name": "Approach",
-      "observed": 2.77,
+      "observed": 3.91,
       "prior": 4.0,
-      "blended": 3.45,
-      "sg": -2.77
+      "blended": 3.96,
+      "sg": -3.91
      },
      {
       "id": "driving",
       "name": "Driving",
-      "observed": 2.1,
+      "observed": 2.59,
       "prior": 2.6,
-      "blended": 2.38,
-      "sg": -2.1
+      "blended": 2.6,
+      "sg": -2.59
      },
      {
       "id": "short_game",
@@ -8566,13 +9555,14 @@
    "sim_sample": {
     "holes": 2,
     "shots": 4,
+    "planned_shots": 4,
     "hits": 2,
     "misses": 1,
     "penalties": 1,
     "hit_pct": 50,
     "par": 8,
-    "score": 9,
-    "to_par": 1
+    "score": 10,
+    "to_par": 2
    }
   }
  },

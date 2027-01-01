@@ -211,13 +211,19 @@ function make(C) {
     const clubs = ch.clubs || [ch.club || "7i"], targets = ch.targets || ["left-edge", "center", "right-edge"];
     let x = (seed == null ? 10 : seed) >>> 0;
     const next = () => { x = (Math.imul(1664525, x) + 1013904223) >>> 0; return x / 4294967296; };
-    const seq = []; let last = "";
+    const seq = []; let lastC = "", lastT = "";
     for (let i = 0; i < ch.balls; i++) {
-      const opts = [];
-      for (const c of clubs) for (const t of targets) if (c + "|" + t !== last) opts.push([c, t]);
+      let opts = [];
+      for (const c of clubs) for (const t of targets) {
+        if ((clubs.length <= 1 || c !== lastC) && (targets.length <= 1 || t !== lastT)) opts.push([c, t]);
+      }
+      if (!opts.length) {
+        for (const c of clubs) for (const t of targets) if (c !== lastC || t !== lastT) opts.push([c, t]);
+      }
+      if (!opts.length) opts = [[clubs[0], targets[0]]];
       const pick = opts[Math.floor(next() * opts.length)];
-      last = pick[0] + "|" + pick[1];
-      seq.push({club: pick[0], target: pick[1]});
+      lastC = pick[0]; lastT = pick[1];
+      seq.push({club: lastC, target: lastT});
     }
     return seq;
   }
@@ -388,27 +394,125 @@ function make(C) {
 
   function decadeRule(hole) {
     const par = Math.trunc(hole.par || 4), hcp = Math.trunc(hole.hcp || hole.hcp_men || 9);
-    if (par === 3) return "Aim dead center of the green — ignore tucked pins. Take enough club to clear front trouble.";
-    if (par === 5) return "Aim right-center to give your left slice room. Lay up to your favorite wedge — zero hero shots.";
-    if (hcp <= 6) return "Tight hole: aim right-center for your left slice, or club down to 3W/hybrid. Take the punch-out if in trouble.";
-    if (hcp <= 12) return "Give your left slice room off the tee; play your approach to the fat middle of the green.";
-    return "Pick a conservative right-center target off the tee and play middle-of-the-green for an easy par.";
+    const yRaw = hole.yards;
+    const yd = Math.trunc((yRaw && typeof yRaw === "object" ? yRaw.White : yRaw) || hole.yards_white || 0);
+    const yTag = yd ? " (" + yd + " yd)" : "";
+    const conf = hole.hazard_confidence || "low";
+    const hz = Array.isArray(hole.hazards) ? hole.hazards : [];
+    const dl = hole.dogleg || "straight";
+    const gn = String(hole.green_notes || "");
+    const rng = h => (h && Array.isArray(h.range_yd) && h.range_yd.length === 2) ? " (" + h.range_yd[0] + "–" + h.range_yd[1] + " yd)" : "";
+
+    if (conf !== "low" && (hz.length > 0 || dl !== "straight")) {
+      const findH = (t, s, z) => hz.find(x => x.type === t && (!s || x.side === s) && (!z || x.zone === z));
+      const waterL = findH("water", "L");
+      const waterR = findH("water", "R");
+      const waterCarry = hz.find(x => x.type === "water" && x.zone === "carry");
+      const waterFront = findH("water", "front");
+      const waterCenter = findH("water", "center");
+      const bunkerL = findH("bunker", "L", "fairway");
+      const bunkerR = findH("bunker", "R", "fairway");
+      const bunkerCarry = hz.find(x => x.type === "bunker" && x.zone === "carry");
+      const treesL = findH("trees", "L");
+      const treesR = findH("trees", "R");
+      const gsL = findH("bunker", "L", "greenside");
+      const gsR = findH("bunker", "R", "greenside");
+      const gsFront = findH("bunker", "front", "greenside");
+      const gsBack = findH("bunker", "back", "greenside");
+
+      // Lefty fade curves right-to-left: against a dogleg right, with a dogleg left.
+      if (par !== 3 && dl === "R" && (waterR && gn.includes("Forced carry"))) return "Par 4" + yTag + ": dogleg right — water down the right (your hook side) cuts in front of the green. Club down to 3W/hybrid and play the middle, clear of the water, so your fade can't run through the left side; take enough club on your approach to carry the front.";
+      if (par !== 3 && dl === "R" && (waterR)) return "Par 4" + yTag + ": dogleg right — water down the right (your hook side), so don't start at the corner. Club down to 3W/hybrid and play the middle, clear of the water, so your fade can't run through the left side. Approach to center green and stay below the hole.";
+      if (par !== 3 && dl === "R" && (waterL && bunkerL)) return "Par 4" + yTag + ": dogleg right — water runs the entire left side (your slice side) with bunkers left" + rng(bunkerL) + " and right. Club down to 3W/hybrid, start just right of center and let your fade finish between the bunkers. Approach to center green.";
+      if (par !== 3 && dl === "R" && (bunkerL)) return "Par 4" + yTag + ": dogleg right — fairway bunkers left" + rng(bunkerL) + " (your slice side). Aim at the right side and let your fade come back to center, or club down to 3W/hybrid so it can't run through to the left. Approach to center green.";
+      if (par !== 3 && dl === "R" && ((yd && yd <= 355))) return "Severe dogleg right" + yTag + ": club down to ~210–220 yd, aim at the right side and let your fade come back to center so it can't run through the left side. Green is ringed by bunkers — play dead center.";
+      if (par !== 3 && dl === "R" && (gsFront)) return "Tough Par 4" + yTag + ": dogleg right — aim at the right side and let your fade come back to center, or club down to 3W/hybrid so it can't run through the left side. Take enough club to clear the deep front bunker" + rng(gsFront) + ".";
+      if (par !== 3 && dl === "R") return "Par " + par + yTag + ": dogleg right — aim at the right side and let your fade come back to center, or club down to 3W/hybrid so it can't run through the left side. Approach to center green.";
+      if (par === 4 && dl === "L" && (waterL && bunkerR)) return "Par 4" + yTag + ": dogleg left — your fade runs with the hole toward the water down the left (your slice side). Start right-center with 3W/hybrid and keep the fade small to finish center, clear of the left water and the right bunker. Approach to the middle of the green.";
+      if (par !== 3 && dl === "L" && (waterL && (par === 5))) return "Par 5" + yTag + ": dogleg left — your fade runs with the hole, but water is left off the tee (your slice side). Start right-center or club down to 3W/hybrid, then lay up to a wedge and approach to the middle of the green.";
+      if (par !== 3 && dl === "L" && (waterL && treesL)) return "Par 4" + yTag + ": dogleg left — your fade runs with the hole toward the water and big oak on the left (your slice side). Start right-center and keep the fade small, finishing center. Approach to the middle of the deep green, away from both the water and the right bunker.";
+      if (par !== 3 && dl === "L" && (bunkerL)) return "Par 4" + yTag + ": dogleg left — fairway bunker left" + rng(bunkerL) + " (your slice side). Start right-center and let a gentle fade run with the hole to center, or club down to 3W/hybrid if your slice is running left. Approach to center green.";
+      if (par !== 3 && dl === "L" && (treesL && gn.includes("severe"))) return "Par 4" + yTag + ": dogleg left — start right-center and let a gentle fade run with the hole to center; too far left blocks your approach. Play uphill to the middle of Magnolia's most severe green.";
+      if (par !== 3 && dl === "L" && (treesL)) return "Par 4" + yTag + ": dogleg left — start right-center and let your fade run with the hole to center for an open approach. Aim at the middle of the green, between the pine on the left and the bunker on the right.";
+      if (par !== 3 && dl === "L" && ((par === 5) && bunkerR)) return "Par 5" + yTag + ": dogleg left — fairway bunkers right" + rng(bunkerR) + " (your hook side). Start center and let your fade run with the hole toward left-center, then lay up short of the greenside bunkers.";
+      if (par !== 3 && dl === "L" && ((par === 5) && gn.toLowerCase().includes("two-tier"))) return "Par 5" + yTag + ": dogleg left — start right-center and let your fade run with the hole to center. Play it in three shots and match the pin's tier on the two-tier green.";
+      if (par !== 3 && dl === "L") return "Par " + par + yTag + ": dogleg left — start right-center and let your fade run with the hole to center. Approach to the middle of the green.";
+      if (par === 3) {
+        if (waterCarry) {
+          if (gn.includes("deep")) return "Par 3" + yTag + ", full carry over water: trust the pin depth on this deep 3-club green, take enough club to clear front water, and aim center.";
+          return "Par 3" + yTag + ", forced carry over water" + rng(waterCarry) + ": take enough club to clear the front, aim dead center" + (gsBack ? " — bunkers guard front and back." : ".");
+        }
+        if (waterR && gsL) return "Par 3" + yTag + ": water right (your hook side) and a severe bunker left (your slice side). Start middle-right and let your fade curve left toward center, staying below the hole.";
+        if (waterR) return "Par 3" + yTag + ": water right (your hook side) — aim left-center so a left fade stays dry." + (gsFront && gsBack ? " Bunkers guard front and back; check the river wind." : gsBack ? " Shallow, windy green with a back bunker — trust your club." : "");
+        if (bunkerCarry) return "Par 3" + yTag + ": forced carry over a full front bunker with no bailout. Take one extra club and aim center-right for your left fade.";
+        if (gsR && gsL) return "Par 3" + yTag + ": bunkers guard front-right and left" + (gn.includes("spine") ? " with a center spine dividing the green" : " (no water)") + ". Take enough club for the middle and avoid the left bunker.";
+      }
+      if (par === 5) {
+        if (waterL) return "Par 5" + yTag + ": water left off the tee (your slice side). Aim right-center or club down to 3W/hybrid to keep the left miss dry, then lay up to your wedge number.";
+        if (waterCarry) return "Par 5" + yTag + ": uphill forced carry over water off the tee" + (treesR ? " with a big oak right (your hook side)" : "") + ". Aim left-center to clear water safely, then lay up short of the green to a full wedge.";
+        if (waterCenter) return "Par 5" + yTag + ": water hazard sits in the layup zone" + rng(waterCenter) + ". Aim right-center off the tee, then lay up cleanly short of trouble to your 80–100 yd wedge.";
+        if (waterFront) return "Par 5" + yTag + ": water guards the front of a very shallow green. Aim right-center off the tee and lay up short of the lake to a full wedge — zero hero shots.";
+        if (bunkerR) return "Par 5" + yTag + ": fairway bunkers right" + rng(bunkerR) + " (your hook side). Aim left-center — your left fade works away from sand — then lay up short of the greenside bunkers.";
+        return "Par 5" + yTag + ": fairway narrows into greenside bunkers and a tiered green. Aim right-center off the tee and lay up short of the sand to your favorite wedge.";
+      }
+      if (par === 4) {
+        if (waterL && bunkerL) return "Par 4" + yTag + ": water runs the entire left side (your slice side) with bunkers left" + rng(bunkerL) + ". Club down to 3W/hybrid and favor right-center — keep the left miss dry.";
+        if (waterL && bunkerR) return "Par 4" + yTag + ": water all down the left (your slice side) + bunker right" + rng(bunkerR) + ". Club down to 3W/hybrid and aim right-center — never bring the left lake into play.";
+        if (waterL && treesL) return "Par 4" + yTag + ": water and a big oak guard the left (your slice side), with a large bunker right. Aim right-center off the tee for an open look into the deep green.";
+        if (waterL) return "Par 4" + yTag + ": water down the left (your slice side) and the fairway slopes right-to-left. Club down to 3W/hybrid and start it right-center to stay dry.";
+        if (waterR) return "Par 4" + yTag + ": water all down the right (your hook side). Aim left-center — a left fade is safe here — then hit a lofted approach to the right tier of the 2-tier green.";
+        if (bunkerL && bunkerR) return "Par 4" + yTag + ": fairway bunkers pinch both sides. Club down to 3W/hybrid down the middle, then dial your yardage for the 2-tier back-to-front green.";
+        if (bunkerL && treesR) return "Par 4" + yTag + ": large bunker left (your slice side) and two live oaks right. Club down to 3W/hybrid down right-center, then match the pin level on the sloped green.";
+        if (bunkerL) return "Par 4" + yTag + (dl === "L" ? " dogleg left" : dl === "R" ? " dogleg right" : "") + ": fairway bunker left" + rng(bunkerL) + " (your slice side). Aim right-center or club down to 3W/hybrid to stay out of the sand.";
+        if (treesL) return "Par 4" + yTag + " dogleg left: trouble left (your slice side) blocks the approach. Aim right-center off the tee for an open look" + (gn.includes("severe") ? " into Magnolia's most severe green." : " and play fat center green.");
+        if (bunkerR) return "Par 4" + yTag + ": trouble right" + rng(bunkerR) + " (your hook side) — aim left-center so your left fade works away from it." + (gn.includes("back to front") ? " Play center green and stay below the hole." : " Play your approach to the fat center green.");
+        if (gsR && gsBack) return "Short Par 4" + yTag + ": club down to 3W/hybrid to the widest fairway zone; shallow green with bunkers front-right and back — play dead center.";
+      }
+    }
+
+    if (par === 3) {
+      if (yd && yd <= 155) return "Short Par 3" + yTag + ": aim dead center of the green — ignore tucked pins. Favor slight right-center start for your left fade.";
+      return "Long Par 3" + yTag + ": take enough club to clear front trouble; aim middle-right so a left miss stays dry and playable.";
+    }
+    if (par === 5) return "Par 5" + yTag + ": aim right-center off the tee to give your left slice room. Lay up to your favorite wedge (80–100 yd) — zero hero shots.";
+    if (yd && yd <= 355) return "Short Par 4" + yTag + ": club down to 3W/hybrid to the widest fairway zone; leave a full wedge and play fat center green.";
+    if (hcp <= 6) return "Tough Par 4" + yTag + ", HCP " + hcp + ": aim right-center for your left slice, or club down to 3W/hybrid if trouble pinches left. Punch out cleanly from trees.";
+    if (hcp <= 12) return "Par 4" + yTag + ": give your left slice room off the tee; play your approach to the fat center green and read Bermuda grain on the fringe.";
+    return "Scoring Par 4" + yTag + ": conservative right-center tee target, middle-of-the-green approach, take an easy 2-putt par.";
   }
 
   function scoreSim(holes) {
-    let totalShots = 0, hits = 0, misses = 0, penalties = 0, parSum = 0, scoreSum = 0;
+    let totalShots = 0, hits = 0, misses = 0, penalties = 0, parSum = 0, plannedShots = 0, playedPar = 0, scoreSum = 0;
     for (const h of holes) {
       const par = Math.trunc(h.par || 4); parSum += par;
-      const sh = h.shots || []; let hPen = 0;
+      const sh = h.shots || []; plannedShots += sh.length;
+      let hHits = 0, hMiss = 0, hPen = 0;
       for (const s of sh) {
-        if (s.result === "hit") { hits++; totalShots++; }
-        else if (s.result === "miss") { misses++; totalShots++; }
+        if (s.result === "hit") { hits++; hHits++; totalShots++; }
+        else if (s.result === "miss") { misses++; hMiss++; totalShots++; }
         else if (s.result === "penalty") { penalties++; hPen++; totalShots++; }
       }
-      scoreSum += (h.score != null ? h.score : sh.length + hPen + 2);
+      const hLogged = hHits + hMiss + hPen;
+      if (h.score != null || hLogged > 0) {
+        playedPar += par;
+        scoreSum += (h.score != null ? h.score : par + Math.ceil(hMiss * 0.6) + hPen);
+      }
     }
     const hitPct = totalShots ? rnd(100.0 * hits / totalShots) : 0;
-    return {holes: holes.length, shots: totalShots, hits, misses, penalties, hit_pct: hitPct, par: parSum, score: scoreSum, to_par: scoreSum - parSum};
+    const hasPlayed = playedPar > 0;
+    return {holes: holes.length, shots: totalShots, planned_shots: plannedShots, hits, misses, penalties, hit_pct: hitPct, par: parSum,
+      score: hasPlayed ? scoreSum : null, to_par: hasPlayed ? scoreSum - playedPar : null};
+  }
+
+  function readinessPlan(level) {
+    const lv = String(level || "normal").toLowerCase();
+    const safety = "Any chest discomfort, dizziness, PVC flare, or high BP: stop and check with your doctor. Strength work stays with Steady.";
+    if (lv === "fresh") return {level: "fresh", label: "Fresh", recommended_min: 30, mode: "full_transfer",
+      cue: "Green light: full blocked + random transfer test, plus 6 crisp center-strike driver swings (physician-cleared speed work only).", safety_note: safety};
+    if (lv === "easy") return {level: "easy", label: "Easy / Low-strain", recommended_min: 15, mode: "short_game_only",
+      cue: "Low-strain day: 15-min Bermuda putting & lag-pace ladder only. Zero full-speed swings.", safety_note: safety};
+    return {level: "normal", label: "Normal", recommended_min: 30, mode: "standard",
+      cue: "Standard rhythm: 12-min external-focus drill + 15-min random transfer test.", safety_note: safety};
   }
 
   function playsLike(ch, score) {
@@ -431,7 +535,7 @@ function make(C) {
 
   return {CH, goalBm, areaGaps, confidenceLabel, rankLeaks, drillsForCategory, missCategories, focusOf, buildPlan,
     weekProgress, randomTestSequence, scoreMevo, levelState, activeDemoted, evaluateLoop, buildLessonPacket,
-    decadeRule, scoreSim, playsLike, practiceIndex, computeAll, BENCH_HCP};
+    decadeRule, scoreSim, readinessPlan, playsLike, practiceIndex, computeAll, BENCH_HCP};
 }
 return {make, AREAS, BENCH_HCP};
 });
